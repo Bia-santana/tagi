@@ -1,0 +1,209 @@
+// Textos: preenche os modelos com os dados do perfil e da vaga
+
+// 1. Partes da página que vamos usar
+const escolherModelo = document.querySelector("#escolher-modelo");
+const vagaDoTexto = document.querySelector("#vaga-do-texto");
+const textoPronto = document.querySelector("#texto-pronto");
+const contador = document.querySelector("#contador");
+const faltaPreencher = document.querySelector("#falta-preencher");
+const campoLimite = document.querySelector("#limite");
+const botaoCopiar = document.querySelector("#copiar-texto");
+const avisoCopia = document.querySelector("#aviso-copia");
+const formModelo = document.querySelector("#form-modelo");
+const botaoExcluirModelo = document.querySelector("#excluir-modelo");
+const formPerfil = document.querySelector("#form-perfil");
+const areaPerfil = document.querySelector("#area-perfil");
+
+// 2. Os modelos que já vêm no app. O que está entre colchetes é trocado depois
+const MODELOS_INICIAIS = [
+  {
+    id: "apresentacao",
+    titulo: "Apresentação",
+    texto:
+      "Oi, tudo bem? Meu nome é [nome], sou de [cidade] e estudo [curso].\n\nQuero me candidatar à vaga de [vaga] na [empresa]. Tenho conhecimentos em [habilidades], e um projeto que me ensinou bastante foi [projeto].\n\nBusco um lugar para aprender e contribuir com o time. Fico à disposição para conversar.\n\n[nome]\n[link]",
+  },
+  {
+    id: "recrutador",
+    titulo: "Mensagem ao recrutador",
+    texto:
+      "Oi! Meu nome é [nome] e estudo [curso]. Vi a vaga de [vaga] na [empresa] e tenho conhecimentos em [habilidades]. Podemos conversar sobre a oportunidade?",
+  },
+  {
+    id: "acompanhamento",
+    titulo: "Acompanhamento",
+    texto:
+      "Olá! Eu me candidatei à vaga de [vaga] na [empresa] e gostaria de saber se há alguma novidade. Continuo com muito interesse.\n\nAgradeço desde já,\n[nome]",
+  },
+  {
+    id: "agradecimento",
+    titulo: "Agradecimento",
+    texto:
+      "Olá! Agradeço pela conversa sobre a vaga de [vaga]. Gostei de conhecer melhor a [empresa] e fiquei com ainda mais vontade de fazer parte do time.\n\nUm abraço,\n[nome]",
+  },
+];
+
+// Na primeira vez, copiamos os modelos para a pessoa poder mudar cada um
+if (dados.apresentacoes.length === 0) {
+  dados.apresentacoes = structuredClone(MODELOS_INICIAIS);
+}
+
+// 3. Conta quantos caracteres o texto tem, com espaços e quebras de linha
+function contarCaracteres(texto) {
+  return texto.length;
+}
+
+// 4. Troca cada [campo] pelo dado certo. Sem o dado, o [campo] continua
+//    no texto, para a pessoa ver o que falta
+function preencherTexto(texto, vaga) {
+  const valores = { ...dados.perfil };
+  if (vaga) {
+    valores.vaga = vaga.vaga;
+    valores.empresa = vaga.empresa;
+  }
+
+  return texto.replace(/\[([a-z]+)\]/g, function (campo, nome) {
+    return valores[nome] || campo;
+  });
+}
+
+function modeloEscolhido() {
+  return dados.apresentacoes.find(function (modelo) {
+    return modelo.id === escolherModelo.value;
+  });
+}
+
+// 5. Atualiza a tela inteira: as listas e o texto pronto
+function mostrarTextos() {
+  const modeloAntes = escolherModelo.value;
+  const vagaAntes = vagaDoTexto.value;
+
+  escolherModelo.replaceChildren();
+  dados.apresentacoes.forEach(function (modelo) {
+    escolherModelo.append(new Option(modelo.titulo, modelo.id));
+  });
+  escolherModelo.value = modeloAntes;
+  if (!modeloEscolhido()) {
+    escolherModelo.selectedIndex = 0;
+  }
+
+  preencherVagas(vagaDoTexto, "Nenhuma"); // está no lembretes.js
+  vagaDoTexto.value = buscarVaga(vagaAntes) ? vagaAntes : "";
+
+  mostrarModelo();
+}
+
+// Coloca o modelo escolhido no formulário de edição
+function mostrarModelo() {
+  const modelo = modeloEscolhido();
+  formModelo.elements.titulo.value = modelo.titulo;
+  formModelo.elements.texto.value = modelo.texto;
+  botaoExcluirModelo.disabled = dados.apresentacoes.length === 1;
+  botaoExcluirModelo.textContent = "Excluir modelo";
+  mostrarTextoPronto();
+}
+
+function mostrarTextoPronto() {
+  const texto = preencherTexto(modeloEscolhido().texto, buscarVaga(vagaDoTexto.value));
+  textoPronto.textContent = texto;
+  mostrarContador(contarCaracteres(texto));
+
+  // Junta os campos que sobraram, sem repetir nenhum
+  const sobraram = [...new Set(texto.match(/\[[a-z]+\]/g))];
+  faltaPreencher.textContent =
+    sobraram.length > 0 ? "Falta preencher: " + sobraram.join(", ") + "." : "";
+  avisoCopia.textContent = "";
+}
+
+// Alguns sites têm limite. Se a pessoa disser qual é, avisamos quando passar
+function mostrarContador(total) {
+  const limite = Number(campoLimite.value);
+  const passou = limite > 0 && total > limite;
+
+  contador.classList.toggle("passou", passou);
+  if (passou) {
+    contador.textContent = total + " de " + limite + " caracteres. Tire " + (total - limite) + ".";
+  } else if (limite > 0) {
+    contador.textContent = total + " de " + limite + " caracteres";
+  } else {
+    contador.textContent = total + " caracteres";
+  }
+}
+
+// 6. Copia o texto. Alguns navegadores não deixam, então temos um plano B
+async function copiarTexto() {
+  try {
+    await navigator.clipboard.writeText(textoPronto.textContent);
+    avisoCopia.textContent = "Texto copiado! Agora é só colar.";
+  } catch (erro) {
+    getSelection().selectAllChildren(textoPronto);
+    avisoCopia.textContent = "Deixei o texto selecionado. Copie pelo menu do aparelho.";
+  }
+}
+
+// 7. Perfil: guarda enquanto a pessoa digita
+function mostrarPerfil() {
+  Object.entries(dados.perfil).forEach(function ([nome, valor]) {
+    if (formPerfil.elements[nome]) {
+      formPerfil.elements[nome].value = valor;
+    }
+  });
+  areaPerfil.open = !dados.perfil.nome; // já começa aberto se faltar o nome
+}
+
+function guardarPerfil() {
+  dados.perfil = Object.fromEntries(new FormData(formPerfil));
+  avisoErro.hidden = salvarDados();
+  mostrarTextoPronto();
+}
+
+// 8. Modelos: mudar, criar e excluir
+function salvarModelo(evento) {
+  evento.preventDefault();
+  const respostas = {
+    titulo: formModelo.elements.titulo.value.trim(),
+    texto: formModelo.elements.texto.value,
+  };
+
+  // O formulário tem dois botões de salvar. O submitter diz qual foi clicado
+  if (evento.submitter && evento.submitter.id === "salvar-novo-modelo") {
+    const novo = { id: crypto.randomUUID(), ...respostas };
+    dados.apresentacoes.push(novo);
+    escolherModelo.append(new Option(novo.titulo, novo.id));
+    escolherModelo.value = novo.id;
+  } else {
+    Object.assign(modeloEscolhido(), respostas);
+  }
+
+  avisoErro.hidden = salvarDados();
+  mostrarTextos();
+  avisoCopia.textContent = "Modelo salvo.";
+}
+
+// O primeiro toque pergunta, e o segundo exclui
+function excluirModelo() {
+  if (botaoExcluirModelo.textContent === "Excluir modelo") {
+    botaoExcluirModelo.textContent = "Excluir mesmo?";
+    return;
+  }
+
+  dados.apresentacoes = dados.apresentacoes.filter(function (modelo) {
+    return modelo.id !== escolherModelo.value;
+  });
+  avisoErro.hidden = salvarDados();
+  mostrarTextos();
+}
+
+// 9. Liga cada campo e botão à sua função
+escolherModelo.addEventListener("change", mostrarModelo);
+vagaDoTexto.addEventListener("change", mostrarTextoPronto);
+campoLimite.addEventListener("input", mostrarTextoPronto);
+botaoCopiar.addEventListener("click", copiarTexto);
+formPerfil.addEventListener("input", guardarPerfil);
+formPerfil.addEventListener("submit", function (evento) {
+  evento.preventDefault(); // já está salvo
+});
+formModelo.addEventListener("submit", salvarModelo);
+botaoExcluirModelo.addEventListener("click", excluirModelo);
+
+mostrarPerfil();
+mostrarTextos();

@@ -21,6 +21,8 @@ O nome vem de "es**tági**o" 🐸
 - Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga
 - Leitura do e-mail da empresa, que sugere a nova etapa e só muda com a sua confirmação
+- Textos prontos com os dados do perfil e da vaga, contador de caracteres e botão de copiar
+- Busca de estágio em seis sites de vagas, com a área e o lugar já preenchidos
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -32,7 +34,7 @@ O nome vem de "es**tági**o" 🐸
 | 1 | Base do app: telas, menu e cores | 🟢 Pronta |
 | 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟢 Pronta |
 | 3 | Lembretes, com destaque para os atrasados | 🟢 Pronta |
-| 4 | Textos de apresentação prontos para copiar | ⚪ A fazer |
+| 4 | Textos de apresentação prontos para copiar e busca em sites de vagas | 🟢 Pronta |
 | 5 | Treino de entrevista com perguntas sorteadas e cronômetro | ⚪ A fazer |
 | 6 | Resumo na tela inicial e backup dos dados | ⚪ A fazer |
 | 7 | Testes no celular e publicação do site | ⚪ A fazer |
@@ -65,6 +67,8 @@ tagi/
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
 │   ├── retorno.js       lê o e-mail colado e sugere a etapa
+│   ├── textos.js        preenche, conta e copia os textos
+│   ├── buscar.js        monta os links dos sites de vagas
 │   ├── tagi.js          o pulo do sapinho
 │   └── app.js           a troca de telas
 └── imagens/

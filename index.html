@@ -34,6 +34,7 @@
         <div>
           <h1>Sua busca por estágio, num lugar só</h1>
           <p>Aqui você vai ver seu próximo lembrete e como estão suas candidaturas.</p>
+          <button type="button" class="principal" data-tela="buscar">Buscar vagas</button>
         </div>
         <!-- O desenho fica aqui dentro, e não em um arquivo, para o CSS animar cada parte -->
         <button type="button" id="tagi" aria-label="Tagi, um sapinho verde com crachá rosa. Toque para ele pular">
@@ -74,6 +75,7 @@
       <div class="acoes-da-tela">
         <button type="button" class="principal" id="nova-vaga">Adicionar vaga</button>
         <button type="button" id="recebi-email">Recebi um e-mail</button>
+        <button type="button" data-tela="buscar">Buscar vagas</button>
       </div>
 
       <!-- Cole o e-mail da empresa, e o retorno.js sugere a nova etapa -->
@@ -278,10 +280,123 @@
     </section>
 
     <section class="tela" id="apresentacoes" hidden>
-      <h1>Apresentações</h1>
-      <div class="vazio">
-        <img src="imagens/tagi.svg" alt="" width="72" height="72">
-        <p>Seus textos prontos vão ficar aqui. Eles chegam na Etapa 4.</p>
+      <h1>Textos prontos</h1>
+
+      <div class="escolhas">
+        <div>
+          <label for="escolher-modelo">Tipo de texto</label>
+          <select id="escolher-modelo"></select>
+        </div>
+        <div>
+          <label for="vaga-do-texto">Para a vaga</label>
+          <select id="vaga-do-texto"></select>
+        </div>
+      </div>
+
+      <!-- O textos.js coloca aqui o modelo já preenchido -->
+      <div class="texto-e-contador">
+        <p id="texto-pronto"></p>
+        <p id="contador"></p>
+      </div>
+      <p id="falta-preencher"></p>
+
+      <button type="button" class="principal" id="copiar-texto">Copiar texto</button>
+      <p id="aviso-copia" class="aviso" role="status"></p>
+
+      <details id="area-perfil">
+        <summary>Meu perfil</summary>
+        <form id="form-perfil">
+          <p>Estes dados entram sozinhos nos textos e ficam só neste navegador.</p>
+          <label for="perfil-nome">Nome</label>
+          <input type="text" id="perfil-nome" name="nome" autocomplete="name">
+          <label for="perfil-curso">Curso</label>
+          <input type="text" id="perfil-curso" name="curso">
+          <label for="perfil-cidade">Cidade</label>
+          <input type="text" id="perfil-cidade" name="cidade">
+          <label for="perfil-habilidades">Habilidades</label>
+          <input type="text" id="perfil-habilidades" name="habilidades" placeholder="Ex.: Excel, HTML e atendimento">
+          <label for="perfil-projeto">Um projeto ou experiência</label>
+          <input type="text" id="perfil-projeto" name="projeto" placeholder="Ex.: um site para organizar estudos">
+          <label for="perfil-link">LinkedIn, GitHub ou portfólio</label>
+          <input type="text" id="perfil-link" name="link">
+        </form>
+      </details>
+
+      <details>
+        <summary>Mudar o modelo</summary>
+        <form id="form-modelo">
+          <p>O app troca sozinho [nome], [curso], [cidade], [habilidades], [projeto], [link], [vaga] e [empresa].</p>
+          <label for="titulo-modelo">Nome do modelo</label>
+          <input type="text" id="titulo-modelo" name="titulo" required pattern=".*\S.*" title="Escreva um nome para o modelo">
+          <label for="texto-modelo">Texto</label>
+          <textarea id="texto-modelo" name="texto" rows="8" required></textarea>
+          <div class="acoes">
+            <button type="submit">Salvar mudanças</button>
+            <button type="submit" id="salvar-novo-modelo">Salvar como novo</button>
+            <button type="button" id="excluir-modelo">Excluir modelo</button>
+          </div>
+        </form>
+      </details>
+
+      <details>
+        <summary>O site tem limite de caracteres?</summary>
+        <div>
+          <label for="limite">Limite</label>
+          <input type="number" id="limite" min="1" placeholder="Ex.: 500">
+        </div>
+      </details>
+    </section>
+
+    <!-- Não tem botão no menu. O data-menu diz qual botão fica marcado -->
+    <section class="tela" id="buscar" data-menu="candidaturas" hidden>
+      <h1>Buscar vagas</h1>
+      <p>Escolha a área e o lugar. Cada link abre a busca pronta no site.</p>
+
+      <form id="form-buscar" class="escolhas">
+        <div>
+          <label for="area">Área</label>
+          <select id="area" name="area">
+            <option>Suporte de TI</option>
+            <option>Desenvolvimento</option>
+            <option>Dados</option>
+            <option>Testes de software</option>
+            <option>Design</option>
+            <option>Marketing</option>
+            <option>Administração</option>
+            <option>Recursos humanos</option>
+            <option>Engenharia</option>
+          </select>
+        </div>
+        <div>
+          <label for="outra-area">Outra área (opcional)</label>
+          <input type="text" id="outra-area" name="outraArea" placeholder="Ex.: redes">
+        </div>
+        <div>
+          <label for="lugar">Onde</label>
+          <select id="lugar" name="lugar">
+            <option value="">Brasil todo</option>
+            <option>Remoto</option>
+            <option>São Paulo</option>
+            <option>Rio de Janeiro</option>
+            <option>Belo Horizonte</option>
+            <option>Brasília</option>
+            <option>Campinas</option>
+            <option>Curitiba</option>
+            <option>Florianópolis</option>
+            <option>Fortaleza</option>
+            <option>Porto Alegre</option>
+            <option>Recife</option>
+            <option>Salvador</option>
+          </select>
+        </div>
+      </form>
+
+      <h2 id="titulo-busca"></h2>
+      <ul id="lista-sites"></ul>
+
+      <div class="acoes">
+        <button type="button" class="principal" id="achei-vaga">Achei uma vaga</button>
+        <button type="button" data-tela="candidaturas">Voltar para Vagas</button>
       </div>
     </section>
 
@@ -309,6 +424,8 @@
   <script src="js/candidaturas.js"></script>
   <script src="js/lembretes.js"></script>
   <script src="js/retorno.js"></script>
+  <script src="js/textos.js"></script>
+  <script src="js/buscar.js"></script>
   <script src="js/tagi.js"></script>
   <script src="js/app.js"></script>
 </body>

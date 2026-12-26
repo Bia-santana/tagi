@@ -11,10 +11,12 @@ function lerDados() {
       ...salvo,
       candidaturas: salvo.candidaturas || [],
       lembretes: salvo.lembretes || [],
+      apresentacoes: salvo.apresentacoes || [],
+      perfil: salvo.perfil || {},
     };
   } catch (erro) {
     console.error("Não consegui ler os dados salvos.", erro);
-    return { candidaturas: [], lembretes: [] };
+    return { candidaturas: [], lembretes: [], apresentacoes: [], perfil: {} };
   }
 }
 
