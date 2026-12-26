@@ -2,11 +2,11 @@
 :root {
   color-scheme: light;
   --papel: #ffffff;        /* fundo da página, topo e menu */
-  --lago: #bfe6cb;         /* faixa de boas-vindas */
+  --lago: #bfe6cb;         /* faixa do caminho em cada vaga */
   --verde: #d3efdb;        /* o que está selecionado, e as etiquetas */
   --verde-barra: #58b57a;  /* parte cheia das barras */
   --verde-suave: #eaf6ed;  /* botão com o mouse em cima */
-  --rosa: #ffe3ea;         /* avisos */
+  --rosa: #ffe3ea;         /* boas-vindas, vaga aprovada e avisos */
   --rosa-forte: #bd4169;   /* botão da ação principal */
   --texto: #17352a;
   --texto-suave: #4f6a5b;  /* textos de apoio */
@@ -133,7 +133,7 @@ main {
   stroke-linejoin: round;
 }
 
-/* Boas-vindas: uma faixa de cor lisa, com o Tagi sentado na beira do lago */
+/* Boas-vindas: uma faixa de cor lisa, com o Tagi sentado em uma folha */
 .boas-vindas {
   display: grid;
   grid-template-columns: 1fr 136px;
@@ -141,7 +141,7 @@ main {
   gap: 12px;
   margin: -24px -16px 0; /* a faixa vai de um lado ao outro no celular */
   padding: 28px 12px 0 16px;
-  background: var(--lago);
+  background: var(--rosa);
 }
 
 .boas-vindas > div {
