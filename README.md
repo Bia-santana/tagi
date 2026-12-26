@@ -16,7 +16,7 @@ O nome vem de "es**tági**o" 🐸
 
 - Cadastro de vagas: adicionar, editar e excluir, com confirmação
 - Vagas salvas no navegador, mesmo depois de fechar a página
-- Aba separada para as vagas que não avançaram
+- Aba separada para as vagas que não avançaram, com o motivo
 - Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular

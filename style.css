@@ -175,6 +175,11 @@ main {
   font-size: 15px;
 }
 
+.motivo {
+  color: var(--texto);
+  font-weight: 600;
+}
+
 .observacoes {
   white-space: pre-line; /* respeita as quebras de linha digitadas */
 }
@@ -306,6 +311,11 @@ textarea {
 label {
   font-size: 14px;
   font-weight: 600;
+}
+
+#area-motivo {
+  display: grid;
+  gap: 8px;
 }
 
 .erro {

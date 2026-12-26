@@ -11,6 +11,8 @@ const tituloFormulario = document.querySelector("#titulo-form");
 const filtro = document.querySelector("#filtro-etapa");
 const abaAndamento = document.querySelector("#aba-andamento");
 const abaNaoAvancou = document.querySelector("#aba-nao-avancou");
+const sobreNaoAvancou = document.querySelector("#sobre-nao-avancou");
+const areaMotivo = document.querySelector("#area-motivo");
 const janelaExcluir = document.querySelector("#confirmar-exclusao");
 
 // 2. Guarda o id da vaga que está sendo editada ou excluída.
@@ -64,6 +66,7 @@ function mostrarVagas() {
   abaAndamento.setAttribute("aria-pressed", !vendoNaoAvancou);
   abaNaoAvancou.setAttribute("aria-pressed", vendoNaoAvancou);
   filtro.disabled = vendoNaoAvancou;
+  sobreNaoAvancou.hidden = !vendoNaoAvancou;
 
   lista.replaceChildren(); // limpa a lista antes de desenhar de novo
   vagas.forEach(function (vaga) {
@@ -115,6 +118,10 @@ function criarCartao(vaga) {
     criarElemento("h2", vaga.vaga),
     criarElemento("p", vaga.empresa)
   );
+
+  if (vaga.etapa === "Não avançou" && vaga.motivo) {
+    cartao.append(criarElemento("p", "Motivo: " + vaga.motivo, "motivo"));
+  }
 
   // Só mostramos os detalhes que foram preenchidos
   const detalhes = ["Enviada em " + formatarData(vaga.dataEnvio)];
@@ -168,6 +175,7 @@ function abrirFormulario(vaga) {
     formulario.elements.bolsa.value = vaga.bolsa || "";
     formulario.elements.modelo.value = vaga.modelo;
     formulario.elements.etapa.value = vaga.etapa;
+    formulario.elements.motivo.value = vaga.motivo || "";
     formulario.elements.dataEnvio.value = vaga.dataEnvio;
     formulario.elements.observacoes.value = vaga.observacoes;
   } else {
@@ -176,9 +184,15 @@ function abrirFormulario(vaga) {
     formulario.elements.dataEnvio.value = dataDeHoje();
   }
 
+  mostrarMotivo();
   formulario.hidden = false;
   botaoNova.hidden = true;
   formulario.elements.vaga.focus();
+}
+
+// A pergunta do motivo só faz sentido para vagas que não avançaram
+function mostrarMotivo() {
+  areaMotivo.hidden = formulario.elements.etapa.value !== "Não avançou";
 }
 
 function fecharFormulario() {
@@ -212,6 +226,7 @@ function salvarFormulario(evento) {
     modelo: campos.modelo.value,
     etapa: campos.etapa.value,
     ultimaEtapa: descobrirUltimaEtapa(campos.etapa.value, vagaAntiga),
+    motivo: campos.etapa.value === "Não avançou" ? campos.motivo.value : "",
     dataEnvio: campos.dataEnvio.value,
     observacoes: campos.observacoes.value.trim(),
   };
@@ -281,6 +296,7 @@ botaoNova.addEventListener("click", function () {
   abrirFormulario();
 });
 formulario.addEventListener("submit", salvarFormulario);
+formulario.elements.etapa.addEventListener("change", mostrarMotivo);
 document.querySelector("#cancelar-form").addEventListener("click", fecharFormulario);
 document.querySelector("#sim-excluir").addEventListener("click", excluirVaga);
 document.querySelector("#nao-excluir").addEventListener("click", function () {
