@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tagi</title>
-  <meta name="claude:search" content="App web para quem procura estágio, com telas de início, candidaturas, lembretes, apresentações e treino de entrevista. Primeira versão da estrutura: a pessoa navega entre as telas pelo menu. Visual claro em verde e rosa, pensado para celular.">
+  <meta name="claude:search" content="App web para quem procura estágio, com telas de início, candidaturas, lembretes, apresentações e treino de entrevista. A pessoa já pode cadastrar, editar e excluir vagas. Visual claro em verde e rosa, pensado para celular.">
   <!-- Fonte Nunito, do Google Fonts -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -24,7 +24,81 @@
 
     <section class="tela" id="candidaturas" hidden>
       <h1>Candidaturas</h1>
-      <p>Nenhuma vaga por aqui ainda. O cadastro chega na Etapa 2.</p>
+      <p id="erro-salvar" class="erro" role="alert" hidden>Não consegui salvar neste navegador. Se você fechar a página, as mudanças serão perdidas.</p>
+
+      <button type="button" class="principal" id="nova-vaga">Adicionar vaga</button>
+
+      <!-- O mesmo formulário serve para criar e para editar -->
+      <form id="form-vaga" class="cartao" hidden>
+        <h2 id="titulo-form">Nova vaga</h2>
+
+        <label for="vaga">Vaga</label>
+        <input type="text" id="vaga" name="vaga" required pattern=".*\S.*" title="Escreva o nome da vaga">
+
+        <label for="empresa">Empresa</label>
+        <input type="text" id="empresa" name="empresa" required pattern=".*\S.*" title="Escreva o nome da empresa">
+
+        <label for="etapa">Etapa</label>
+        <select id="etapa" name="etapa">
+          <option>Enviada</option>
+          <option>Teste</option>
+          <option>Entrevista</option>
+          <option>Aprovada</option>
+          <option>Não avançou</option>
+        </select>
+
+        <label for="data-envio">Data de envio</label>
+        <input type="date" id="data-envio" name="dataEnvio" required>
+
+        <label for="modelo">Modelo</label>
+        <select id="modelo" name="modelo">
+          <option value="">Não sei</option>
+          <option>Remoto</option>
+          <option>Híbrido</option>
+          <option>Presencial</option>
+        </select>
+
+        <label for="bolsa">Bolsa em reais (opcional)</label>
+        <input type="number" id="bolsa" name="bolsa" min="0" step="0.01">
+
+        <label for="link">Link do anúncio (opcional)</label>
+        <input type="url" id="link" name="link" placeholder="https://">
+
+        <label for="observacoes">Observações (opcional)</label>
+        <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+
+        <div class="acoes">
+          <button type="submit" class="principal">Salvar</button>
+          <button type="button" id="cancelar-form">Cancelar</button>
+        </div>
+      </form>
+
+      <!-- BEATRIZ FAZ: quando a função filtrarPorEtapa estiver pronta,
+           apague a palavra hidden da linha abaixo para o filtro aparecer -->
+      <div class="filtro" hidden>
+        <label for="filtro-etapa">Mostrar etapa</label>
+        <select id="filtro-etapa">
+          <option>Todas</option>
+          <option>Enviada</option>
+          <option>Teste</option>
+          <option>Entrevista</option>
+          <option>Aprovada</option>
+          <option>Não avançou</option>
+        </select>
+      </div>
+
+      <p id="sem-vagas">Nenhuma vaga por aqui ainda.</p>
+      <ul id="lista-vagas"></ul>
+
+      <dialog id="confirmar-exclusao" aria-labelledby="titulo-excluir">
+        <h2 id="titulo-excluir">Excluir esta vaga?</h2>
+        <p id="nome-excluir"></p>
+        <p>Não dá para desfazer.</p>
+        <div class="acoes">
+          <button type="button" id="nao-excluir">Cancelar</button>
+          <button type="button" id="sim-excluir" class="principal">Excluir</button>
+        </div>
+      </dialog>
     </section>
 
     <section class="tela" id="lembretes" hidden>
@@ -52,6 +126,9 @@
     <!-- BEATRIZ FAZ: crie aqui o botão que abre a tela de treino -->
   </nav>
 
+  <!-- A ordem importa: dados.js vem antes de quem usa os dados -->
+  <script src="js/dados.js"></script>
+  <script src="js/candidaturas.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

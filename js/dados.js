@@ -1,0 +1,30 @@
+// Dados: salva e lê tudo o que fica guardado no navegador (localStorage)
+
+const CHAVE = "tagi";
+
+// Lê o que está salvo. Se for a primeira vez, começa com uma lista vazia
+function lerDados() {
+  try {
+    const texto = localStorage.getItem(CHAVE);
+    const salvo = JSON.parse(texto) || {};
+    return { ...salvo, candidaturas: salvo.candidaturas || [] };
+  } catch (erro) {
+    console.error("Não consegui ler os dados salvos.", erro);
+    return { candidaturas: [] };
+  }
+}
+
+// O localStorage só guarda texto, então transformamos o objeto em JSON.
+// Devolve true se salvou e false se o navegador não deixou
+function salvarDados() {
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify(dados));
+    return true;
+  } catch (erro) {
+    console.error("Não consegui salvar os dados.", erro);
+    return false;
+  }
+}
+
+// Os outros arquivos usam esta variável para ver e mudar os dados
+const dados = lerDados();
