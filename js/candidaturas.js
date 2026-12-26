@@ -8,6 +8,7 @@ const avisoErro = document.querySelector("#erro-salvar");
 const botaoNova = document.querySelector("#nova-vaga");
 const formulario = document.querySelector("#form-vaga");
 const tituloFormulario = document.querySelector("#titulo-form");
+const areaFiltro = document.querySelector(".filtro");
 const filtro = document.querySelector("#filtro-etapa");
 const abaAndamento = document.querySelector("#aba-andamento");
 const abaNaoAvancou = document.querySelector("#aba-nao-avancou");
@@ -23,12 +24,18 @@ let idParaExcluir = null;
 // Qual aba está aberta: false é Candidaturas, true é Não avançou
 let vendoNaoAvancou = false;
 
-// 3. BEATRIZ FAZ: devolver só as vagas da etapa escolhida.
-//    "vagas" é a lista completa, e "etapa" é o texto escolhido no filtro.
-//    Quando a etapa for "Todas", a lista volta inteira.
-//    Por enquanto, a função devolve sempre tudo.
+// 3. Devolve só as vagas da etapa escolhida no filtro.
+//    Em "Todas", a lista volta inteira
 function filtrarPorEtapa(vagas, etapa) {
-  return vagas;
+  if (etapa === "Todas") {
+    return vagas;
+  }
+
+  // O filter passa por cada vaga e fica só com as que têm a etapa igual.
+  // Aqui, etapa vai sem aspas porque é a variável com o que foi escolhido
+  return vagas.filter(function (vaga) {
+    return vaga.etapa === etapa;
+  });
 }
 
 // Separa as vagas em dois grupos, um para cada aba
@@ -65,7 +72,7 @@ function mostrarVagas() {
   abaNaoAvancou.textContent = "Não avançou (" + grupos.naoAvancou.length + ")";
   abaAndamento.setAttribute("aria-pressed", !vendoNaoAvancou);
   abaNaoAvancou.setAttribute("aria-pressed", vendoNaoAvancou);
-  filtro.disabled = vendoNaoAvancou;
+  areaFiltro.hidden = vendoNaoAvancou;
   sobreNaoAvancou.hidden = !vendoNaoAvancou;
 
   lista.replaceChildren(); // limpa a lista antes de desenhar de novo

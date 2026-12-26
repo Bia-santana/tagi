@@ -4,7 +4,7 @@
 
 O **Tagi** é um app web para quem está procurando estágio. A ideia é juntar em um só lugar as candidaturas, os prazos, os textos de apresentação e o treino para entrevistas.
 
-> 🌱 **Em construção:** o cadastro de vagas já funciona, e as outras funções vão chegar uma etapa por vez.
+> 🌱 **Em construção:** a parte de candidaturas já funciona, e as outras funções vão chegar uma etapa por vez.
 
 ## 💡 Por que criei
 
@@ -16,6 +16,7 @@ O nome vem de "es**tági**o" 🐸
 
 - Cadastro de vagas: adicionar, editar e excluir, com confirmação
 - Vagas salvas no navegador, mesmo depois de fechar a página
+- Filtro por etapa
 - Aba separada para as vagas que não avançaram, com o motivo
 - Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Navegação entre as telas pelo menu
@@ -27,7 +28,7 @@ O nome vem de "es**tági**o" 🐸
 | Etapa | O que entra | Situação |
 | :---: | --- | --- |
 | 1 | Base do app: telas, menu e cores | 🟢 Pronta |
-| 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟡 Falta o filtro |
+| 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟢 Pronta |
 | 3 | Lembretes, com destaque para os atrasados | ⚪ A fazer |
 | 4 | Textos de apresentação prontos para copiar | ⚪ A fazer |
 | 5 | Treino de entrevista com perguntas sorteadas e cronômetro | ⚪ A fazer |
