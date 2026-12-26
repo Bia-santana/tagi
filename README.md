@@ -24,7 +24,7 @@ O nome vem de "es**tági**o" 🐸
 
 | Etapa | O que entra | Situação |
 | :---: | --- | --- |
-| 1 | Base do app: telas, menu e cores | 🟡 Quase pronta |
+| 1 | Base do app: telas, menu e cores | 🟢 Pronta |
 | 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟡 Falta o filtro |
 | 3 | Lembretes, com destaque para os atrasados | ⚪ A fazer |
 | 4 | Textos de apresentação prontos para copiar | ⚪ A fazer |
