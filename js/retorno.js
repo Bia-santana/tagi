@@ -3,7 +3,9 @@
 
 const botaoEmail = document.querySelector("#recebi-email");
 const formEmail = document.querySelector("#form-email");
-const areaSugestao = document.querySelector("#sugestao");
+const camposEmail = document.querySelector("#campos-email");
+const botaoConfirmar = document.querySelector("#confirmar-email");
+const botaoCorrigir = document.querySelector("#corrigir-email");
 const explicacao = document.querySelector("#explicacao");
 const areaQuando = document.querySelector("#area-quando");
 const areaMotivoEmail = document.querySelector("#area-motivo-email");
@@ -97,28 +99,59 @@ function descobrirHora(texto) {
   return achado[1].padStart(2, "0") + ":" + (achado[2] || achado[3] || "00");
 }
 
-// 5. Mostra a sugestão. Nada muda até a pessoa confirmar
+// 5. Roda sozinha quando o texto é colado. Nada muda até a pessoa confirmar
 function lerEmail() {
   const campos = formEmail.elements;
   const texto = simplificar(campos.email.value);
-  if (texto.trim() === "") {
-    campos.email.focus();
-    return;
-  }
+  const temTexto = texto.trim() !== "";
 
-  const etapa = descobrirEtapa(texto);
   preencherVagas(campos.vagaDoEmail, "Escolha a vaga");
   campos.vagaDoEmail.value = descobrirVaga(texto);
-  campos.novaEtapa.value = etapa;
+  campos.novaEtapa.value = descobrirEtapa(texto);
   campos.dataEmail.value = descobrirData(texto);
   campos.horaEmail.value = descobrirHora(texto);
-
-  explicacao.textContent = etapa
-    ? "Parece que a nova etapa é " + etapa + ". Confira antes de confirmar, porque posso errar."
-    : "Não descobri a etapa por este texto. Você pode escolher abaixo.";
-  areaSugestao.hidden = false;
   mostrarCamposDaEtapa();
-  explicacao.focus();
+
+  // Se achou a vaga e a etapa, basta confirmar. Se não, abrimos os campos
+  const achouTudo = campos.vagaDoEmail.value !== "" && campos.novaEtapa.value !== "";
+  explicacao.textContent = temTexto ? resumirEmail() : "";
+  camposEmail.hidden = !temTexto || achouTudo;
+  botaoConfirmar.hidden = !temTexto;
+  botaoCorrigir.hidden = !achouTudo;
+}
+
+// Escreve em uma frase o que está nos campos
+function resumirEmail() {
+  const campos = formEmail.elements;
+  const vaga = buscarVaga(campos.vagaDoEmail.value);
+  const etapa = campos.novaEtapa.value;
+
+  if (!vaga && !etapa) {
+    return "Não descobri a vaga nem a etapa. Escolha abaixo.";
+  }
+  if (!vaga) {
+    return "Entendi a etapa: " + etapa + ". Só falta escolher a vaga.";
+  }
+  if (!etapa) {
+    return "É sobre " + vaga.vaga + ", " + vaga.empresa + ". Só falta escolher a etapa.";
+  }
+
+  let frase = vaga.vaga + ", " + vaga.empresa + ": " + etapa;
+  if (!areaQuando.hidden && campos.dataEmail.value) {
+    frase = frase + " em " + formatarData(campos.dataEmail.value);
+    if (campos.horaEmail.value) {
+      frase = frase + ", às " + campos.horaEmail.value;
+    }
+    frase = frase + ". Também vou criar um lembrete";
+  }
+  return frase + ". Está certo?";
+}
+
+// Abre os campos para a pessoa mudar o que o Tagi entendeu errado
+function corrigirEmail() {
+  camposEmail.hidden = false;
+  botaoCorrigir.hidden = true;
+  formEmail.elements.vagaDoEmail.focus();
 }
 
 // Dia e hora servem para teste e entrevista. O motivo, para quem não avançou
@@ -135,7 +168,7 @@ function confirmarEtapa(evento) {
   const campos = formEmail.elements;
   const vaga = buscarVaga(campos.vagaDoEmail.value);
   const etapa = campos.novaEtapa.value;
-  if (areaSugestao.hidden || !vaga) {
+  if (!vaga || !etapa) {
     return;
   }
 
@@ -146,7 +179,7 @@ function confirmarEtapa(evento) {
   let aviso = "Pronto! " + vaga.vaga + " agora está em " + etapa + ".";
   if (!areaQuando.hidden && campos.dataEmail.value) {
     criarLembrete({
-      titulo: etapa === "Teste" ? "Fazer o teste" : "Entrevista",
+      titulo: etapa === "Teste" ? "Fazer o teste da empresa" : "Entrevista",
       data: campos.dataEmail.value,
       hora: campos.horaEmail.value,
       candidaturaId: vaga.id,
@@ -163,7 +196,7 @@ function confirmarEtapa(evento) {
 function abrirEmail() {
   fecharFormulario();
   formEmail.reset();
-  areaSugestao.hidden = true;
+  lerEmail(); // sem texto, esconde o que sobrou do e-mail anterior
   formEmail.hidden = false;
   botaoEmail.hidden = true;
   avisar("");
@@ -179,7 +212,12 @@ function fecharEmail() {
 // 7. Liga cada botão à sua função
 botaoEmail.addEventListener("click", abrirEmail);
 botaoNova.addEventListener("click", fecharEmail);
-document.querySelector("#ler-email").addEventListener("click", lerEmail);
+formEmail.elements.email.addEventListener("input", lerEmail);
+botaoCorrigir.addEventListener("click", corrigirEmail);
 document.querySelector("#cancelar-email").addEventListener("click", fecharEmail);
-formEmail.elements.novaEtapa.addEventListener("change", mostrarCamposDaEtapa);
+// Ao corrigir um campo, a frase acompanha
+camposEmail.addEventListener("change", function () {
+  mostrarCamposDaEtapa();
+  explicacao.textContent = resumirEmail();
+});
 formEmail.addEventListener("submit", confirmarEtapa);

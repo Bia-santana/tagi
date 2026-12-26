@@ -78,20 +78,16 @@
 
       <!-- Cole o e-mail da empresa, e o retorno.js sugere a nova etapa -->
       <form id="form-email" class="cartao" hidden>
-        <h2>Ler um e-mail da empresa</h2>
-        <label for="email">Cole o texto aqui</label>
-        <textarea id="email" name="email" rows="6"></textarea>
+        <h2>O que a empresa respondeu?</h2>
+        <label for="email">Cole o e-mail inteiro, e o Tagi lê sozinho</label>
+        <textarea id="email" name="email" rows="5"></textarea>
         <p>O texto é lido só neste navegador e não fica salvo.</p>
 
-        <div class="acoes">
-          <button type="button" id="ler-email" class="principal">Ler e-mail</button>
-          <button type="button" id="cancelar-email">Cancelar</button>
-        </div>
+        <!-- O que o Tagi entendeu. Aparece assim que o texto é colado -->
+        <p id="explicacao" class="aviso" role="status"></p>
 
-        <!-- Só aparece depois de ler o e-mail -->
-        <div id="sugestao" hidden>
-          <p id="explicacao" tabindex="-1"></p>
-
+        <!-- Os campos só abrem para corrigir ou quando falta alguma informação -->
+        <div id="campos-email" hidden>
           <label for="vaga-do-email">Vaga</label>
           <select id="vaga-do-email" name="vagaDoEmail" required></select>
 
@@ -122,7 +118,12 @@
             </select>
           </div>
 
-          <button type="submit" class="principal">Confirmar</button>
+        </div>
+
+        <div class="acoes">
+          <button type="submit" id="confirmar-email" class="principal" hidden>Confirmar</button>
+          <button type="button" id="corrigir-email" hidden>Corrigir</button>
+          <button type="button" id="cancelar-email">Cancelar</button>
         </div>
       </form>
 
