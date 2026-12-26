@@ -6,20 +6,35 @@
   <title>Tagi</title>
   <meta name="claude:search" content="App web para quem procura estágio, com telas de início, candidaturas, lembretes, apresentações e treino de entrevista. A pessoa já pode cadastrar, editar e excluir vagas. Visual claro em verde e rosa, pensado para celular.">
   <!-- Fonte Nunito, do Google Fonts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Desenhos dos ícones. Ficam escondidos aqui, e o <use> mostra cada um onde precisamos -->
+  <svg hidden>
+    <symbol id="icone-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="icone-maleta" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol>
+    <symbol id="icone-sino" viewBox="0 0 24 24"><path d="M6 16v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+    <symbol id="icone-lapis" viewBox="0 0 24 24"><path d="M5 20l1-4L16.5 5.5a2 2 0 0 1 3 3L9 19zM14 8l3 3"/></symbol>
+    <symbol id="icone-microfone" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 12a6 6 0 0 0 12 0M12 18v3"/></symbol>
+  </svg>
+
   <header class="topo">
+    <img src="imagens/tagi.svg" alt="" width="36" height="36">
     <p class="nome-do-app">Tagi</p>
   </header>
 
   <!-- Cada <section class="tela"> é uma tela. Só uma aparece por vez. -->
   <main>
     <section class="tela" id="inicio">
-      <h1>Sua busca por estágio, num lugar só</h1>
-      <p>Aqui você vai ver seu próximo lembrete e como estão suas candidaturas.</p>
+      <div class="cartao boas-vindas">
+        <img src="imagens/tagi.svg" alt="Tagi, um sapinho verde com crachá rosa" width="120" height="120">
+        <div>
+          <h1>Sua busca por estágio, num lugar só</h1>
+          <p>Aqui você vai ver seu próximo lembrete e como estão suas candidaturas.</p>
+        </div>
+      </div>
     </section>
 
     <section class="tela" id="candidaturas" hidden>
@@ -87,7 +102,10 @@
         </select>
       </div>
 
-      <p id="sem-vagas">Nenhuma vaga por aqui ainda.</p>
+      <div class="cartao vazio" id="sem-vagas">
+        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+        <p>Nenhuma vaga por aqui ainda. Adicione a primeira!</p>
+      </div>
       <ul id="lista-vagas"></ul>
 
       <dialog id="confirmar-exclusao" aria-labelledby="titulo-excluir">
@@ -103,27 +121,37 @@
 
     <section class="tela" id="lembretes" hidden>
       <h1>Lembretes</h1>
-      <p>Nenhum lembrete por aqui ainda. Eles chegam na Etapa 3.</p>
+      <div class="cartao vazio">
+        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+        <p>Nenhum lembrete por aqui ainda. Eles chegam na Etapa 3.</p>
+      </div>
     </section>
 
     <section class="tela" id="apresentacoes" hidden>
       <h1>Apresentações</h1>
-      <p>Seus textos prontos vão ficar aqui. Eles chegam na Etapa 4.</p>
+      <div class="cartao vazio">
+        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+        <p>Seus textos prontos vão ficar aqui. Eles chegam na Etapa 4.</p>
+      </div>
     </section>
 
     <section class="tela" id="treino" hidden>
       <h1>Treino de entrevista</h1>
-      <p>As perguntas e o cronômetro chegam na Etapa 5.</p>
+      <div class="cartao vazio">
+        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+        <p>As perguntas e o cronômetro chegam na Etapa 5.</p>
+      </div>
     </section>
   </main>
 
   <!-- O data-tela de cada botão é igual ao id da tela que ele abre -->
   <nav class="menu" aria-label="Menu principal">
-    <button type="button" data-tela="inicio" aria-current="page">Início</button>
-    <button type="button" data-tela="candidaturas">Vagas</button>
-    <button type="button" data-tela="lembretes">Lembretes</button>
-    <button type="button" data-tela="apresentacoes">Textos</button>
-    <!-- BEATRIZ FAZ: crie aqui o botão que abre a tela de treino -->
+    <button type="button" data-tela="inicio" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#icone-casa"></use></svg>Início</button>
+    <button type="button" data-tela="candidaturas"><svg class="icone" aria-hidden="true"><use href="#icone-maleta"></use></svg>Vagas</button>
+    <button type="button" data-tela="lembretes"><svg class="icone" aria-hidden="true"><use href="#icone-sino"></use></svg>Lembretes</button>
+    <button type="button" data-tela="apresentacoes"><svg class="icone" aria-hidden="true"><use href="#icone-lapis"></use></svg>Textos</button>
+    <!-- BEATRIZ FAZ: crie aqui o botão que abre a tela de treino.
+         O desenho dele já existe e se chama icone-microfone -->
   </nav>
 
   <!-- A ordem importa: dados.js vem antes de quem usa os dados -->

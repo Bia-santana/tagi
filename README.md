@@ -18,7 +18,7 @@ O nome vem de "es**tági**o" 🐸
 - Vagas salvas no navegador, mesmo depois de fechar a página
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
-- No computador, o menu vai para a lateral
+- No computador, o menu vai para o topo
 
 ## 🗺️ O que vem por aí
 
@@ -59,7 +59,8 @@ tagi/
 │   ├── candidaturas.js  o cadastro de vagas
 │   └── app.js           a troca de telas
 └── imagens/
-    └── capa.svg  a capa deste README
+    ├── capa.svg  a capa deste README
+    └── tagi.svg  o mascote
 ```
 
 ## 📚 O que aprendi
