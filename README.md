@@ -60,15 +60,7 @@ tagi/
 
 ## 📚 O que aprendi
 
-<!--
-BIA ESCREVE ESTA PARTE, com as suas palavras. Dicas:
-- O que você não sabia antes e agora sabe explicar?
-- Qual parte foi mais difícil, e como você resolveu?
-- O que você faria diferente se começasse hoje?
-Duas ou três frases já bastam. Depois, apague a linha "Em breve" e estas dicas.
--->
-
-_Em breve, conforme o projeto avança._
+Até aqui, aprendi a criar um repositório no GitHub e entendi que um commit é uma foto do código, com uma mensagem dizendo o que mudou. Também aprendi que o README é a porta de entrada do projeto. Vou atualizar esta parte a cada etapa.
 
 ## 🤖 Uso de IA
 
