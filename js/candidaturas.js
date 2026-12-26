@@ -14,6 +14,8 @@ const abaAndamento = document.querySelector("#aba-andamento");
 const abaNaoAvancou = document.querySelector("#aba-nao-avancou");
 const sobreNaoAvancou = document.querySelector("#sobre-nao-avancou");
 const areaMotivo = document.querySelector("#area-motivo");
+const areaAcompanhar = document.querySelector("#area-acompanhar");
+const avisoVagas = document.querySelector("#aviso-vagas");
 const janelaExcluir = document.querySelector("#confirmar-exclusao");
 
 // 2. Guarda o id da vaga que está sendo editada ou excluída.
@@ -235,6 +237,8 @@ function abrirFormulario(vaga) {
     formulario.elements.dataEnvio.value = dataDeHoje();
   }
 
+  areaAcompanhar.hidden = Boolean(vaga); // só para vaga nova
+  avisar("");
   mostrarMotivo();
   formulario.hidden = false;
   botaoNova.hidden = true;
@@ -252,12 +256,18 @@ function fecharFormulario() {
   botaoNova.focus();
 }
 
-// Devolve a data de hoje no formato que o campo de data usa: "2027-01-10"
+// Devolve a data daqui a alguns dias, no formato que o campo de data usa:
+// "2027-01-10". O JavaScript acerta sozinho a virada do mês
+function dataDaquiA(dias) {
+  const data = new Date();
+  data.setDate(data.getDate() + dias);
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return data.getFullYear() + "-" + mes + "-" + dia;
+}
+
 function dataDeHoje() {
-  const hoje = new Date();
-  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-  const dia = String(hoje.getDate()).padStart(2, "0");
-  return hoje.getFullYear() + "-" + mes + "-" + dia;
+  return dataDaquiA(0);
 }
 
 // 7. Salva o formulário: atualiza a vaga que já existe ou cria uma nova
@@ -291,9 +301,28 @@ function salvarFormulario(evento) {
     dados.candidaturas.unshift(vaga); // a mais nova fica no topo
   }
 
+  // Lê a caixinha antes de fechar, porque ela só vale para vaga nova
+  const querLembrete = !idEmEdicao && campos.acompanhar.checked;
+
   guardarEMostrar();
   fecharFormulario();
   abrirAba(vaga.etapa === "Não avançou"); // mostra a aba onde a vaga ficou
+
+  if (querLembrete) {
+    const dia = dataDaquiA(7);
+    criarLembrete({
+      titulo: "Acompanhar a candidatura",
+      data: dia,
+      hora: "",
+      candidaturaId: vaga.id,
+    });
+    avisar("Vaga salva. Lembrete criado para " + formatarData(dia) + ".");
+  }
+}
+
+// Mostra uma mensagem curta no topo da tela de vagas
+function avisar(texto) {
+  avisoVagas.textContent = texto;
 }
 
 // Quando a vaga não avança, guardamos até onde ela tinha chegado.
@@ -340,6 +369,7 @@ function excluirVaga() {
 
   janelaExcluir.close();
   guardarEMostrar();
+  mostrarLembretes(); // os lembretes desta vaga ficam sem o nome dela
 }
 
 // 9. Liga cada botão à sua função

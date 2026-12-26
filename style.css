@@ -617,14 +617,157 @@ dialog::backdrop {
     font-size: 40px;
   }
 
-  #nova-vaga {
+  #novo-lembrete {
     justify-self: start;
+  }
+
+  #grupos-lembretes {
+    max-width: 640px;
   }
 
   /* Duas vagas por linha */
   #lista-vagas {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Os botões principais de uma tela, lado a lado */
+.acoes-da-tela {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acoes-da-tela button {
+  flex: 1 1 140px;
+}
+
+@media (min-width: 900px) {
+  .acoes-da-tela button {
+    flex: none;
+  }
+}
+
+/* Mensagem curta que confirma o que aconteceu */
+.aviso {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--verde);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+/* Partes de formulário que aparecem só em alguns casos */
+#sugestao,
+#area-quando,
+#area-motivo-email {
+  display: grid;
+  gap: 8px;
+}
+
+#sugestao {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+
+#explicacao {
+  color: var(--texto);
+  font-weight: 600;
+  outline: none; /* recebe o foco só para o leitor de tela ler */
+}
+
+/* Caixinha de marcar */
+input[type="checkbox"] {
+  flex: none;
+  width: 24px;
+  min-height: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: #2f7a4d;
+}
+
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* Lembretes: uma linha separa um do outro */
+#grupos-lembretes {
+  display: grid;
+  gap: 24px;
+}
+
+.grupo ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupo li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linha);
+}
+
+.grupo label {
+  display: flex;
+  flex: 1 1 220px;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.grupo label > span {
+  display: grid;
+  min-width: 0;
+  color: var(--texto-suave);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.grupo strong {
+  color: var(--texto);
+  font-size: 16px;
+}
+
+.grupo .acoes {
+  margin: 0 0 0 36px; /* alinha com o texto, depois da caixinha */
+}
+
+/* Hoje e atrasados ganham cor, porque pedem atenção */
+.grupo.hoje,
+.grupo.atrasados {
+  padding: 16px 16px 4px;
+  border-radius: 14px;
+  background: var(--verde);
+}
+
+.grupo.atrasados {
+  background: var(--rosa);
+}
+
+.grupo.hoje li,
+.grupo.atrasados li {
+  border-color: rgb(23 53 42 / 14%);
+}
+
+.grupo.hoje label > span,
+.grupo.atrasados label > span {
+  color: var(--texto);
+}
+
+.grupo.concluidos strong {
+  color: var(--texto-suave);
+  text-decoration: line-through;
 }
 
 /* Respiro entre o título, as barras e a frase do resumo */

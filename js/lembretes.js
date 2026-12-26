@@ -1,0 +1,234 @@
+// Lembretes: criar, listar, concluir, editar e excluir
+
+// 1. Partes da página que vamos usar
+const formLembrete = document.querySelector("#form-lembrete");
+const tituloFormLembrete = document.querySelector("#titulo-form-lembrete");
+const botaoNovoLembrete = document.querySelector("#novo-lembrete");
+const gruposLembretes = document.querySelector("#grupos-lembretes");
+const semLembretes = document.querySelector("#sem-lembretes");
+const janelaExcluirLembrete = document.querySelector("#confirmar-lembrete");
+
+// 2. Guarda o id do lembrete que está sendo editado ou excluído
+let lembreteEmEdicao = null;
+let lembreteParaExcluir = null;
+
+// 3. Descobre se um lembrete está atrasado.
+//    lembrete.data e hoje são textos no formato "2027-01-10"
+function estaAtrasado(lembrete, hoje) {
+  // O "<" quer dizer "menor que". Nesse formato, a data menor vem antes
+  // no calendário, então o dia do lembrete já passou
+  return lembrete.data < hoje;
+}
+
+// 4. Coloca em ordem: o que vence primeiro fica no topo.
+//    Juntamos data e hora em um texto só. Sem hora, vale o começo do dia
+function ordenarPorData(lembretes) {
+  return lembretes.slice().sort(function (a, b) {
+    const quandoA = a.data + " " + (a.hora || "00:00");
+    const quandoB = b.data + " " + (b.hora || "00:00");
+    return quandoA.localeCompare(quandoB);
+  });
+}
+
+// 5. Coloca cada lembrete em um grupo
+function separarLembretes(hoje) {
+  const grupos = { atrasados: [], hoje: [], proximos: [], concluidos: [] };
+
+  ordenarPorData(dados.lembretes).forEach(function (lembrete) {
+    if (lembrete.concluido) {
+      grupos.concluidos.push(lembrete);
+    } else if (estaAtrasado(lembrete, hoje)) {
+      grupos.atrasados.push(lembrete);
+    } else if (lembrete.data === hoje) {
+      grupos.hoje.push(lembrete);
+    } else {
+      grupos.proximos.push(lembrete);
+    }
+  });
+
+  return grupos;
+}
+
+// 6. Desenha os grupos na tela. Grupo vazio não aparece
+function mostrarLembretes() {
+  const grupos = separarLembretes(dataDeHoje());
+
+  gruposLembretes.replaceChildren();
+  mostrarGrupo("Atrasados", grupos.atrasados, "atrasados");
+  mostrarGrupo("Hoje", grupos.hoje, "hoje");
+  mostrarGrupo("Próximos", grupos.proximos, "proximos");
+  mostrarGrupo("Concluídos", grupos.concluidos, "concluidos");
+
+  semLembretes.hidden = dados.lembretes.length > 0;
+}
+
+function mostrarGrupo(titulo, lembretes, classe) {
+  if (lembretes.length === 0) {
+    return;
+  }
+
+  const itens = document.createElement("ul");
+  lembretes.forEach(function (lembrete) {
+    itens.append(criarItemLembrete(lembrete));
+  });
+
+  const grupo = document.createElement("section");
+  grupo.className = "grupo " + classe;
+  grupo.append(criarElemento("h2", titulo), itens);
+  gruposLembretes.append(grupo);
+}
+
+// 7. Monta a linha de um lembrete
+function criarItemLembrete(lembrete) {
+  const caixinha = document.createElement("input");
+  caixinha.type = "checkbox";
+  caixinha.checked = lembrete.concluido;
+  caixinha.addEventListener("change", function () {
+    lembrete.concluido = caixinha.checked;
+    guardarLembretes();
+  });
+
+  // Dentro da label, tocar no texto também marca a caixinha
+  const quando = formatarData(lembrete.data) + (lembrete.hora ? ", às " + lembrete.hora : "");
+  const texto = document.createElement("span");
+  texto.append(criarElemento("strong", lembrete.titulo), criarElemento("span", quando));
+
+  const vaga = buscarVaga(lembrete.candidaturaId);
+  if (vaga) {
+    texto.append(criarElemento("span", vaga.vaga + ", " + vaga.empresa));
+  }
+
+  const marcar = document.createElement("label");
+  marcar.append(caixinha, texto);
+
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+  acoes.append(
+    criarBotao("Editar", lembrete.titulo, function () {
+      abrirFormLembrete(lembrete);
+    }),
+    criarBotao("Excluir", lembrete.titulo, function () {
+      lembreteParaExcluir = lembrete.id;
+      document.querySelector("#nome-lembrete").textContent = lembrete.titulo;
+      janelaExcluirLembrete.showModal();
+    })
+  );
+
+  const item = document.createElement("li");
+  item.append(marcar, acoes);
+  return item;
+}
+
+// Devolve a vaga com esse id, ou undefined se ela não existe mais
+function buscarVaga(id) {
+  return dados.candidaturas.find(function (vaga) {
+    return vaga.id === id;
+  });
+}
+
+// Coloca as vagas salvas como opções de um select
+function preencherVagas(select, textoSemVaga) {
+  select.replaceChildren(new Option(textoSemVaga, ""));
+  dados.candidaturas.forEach(function (vaga) {
+    select.append(new Option(vaga.vaga + ", " + vaga.empresa, vaga.id));
+  });
+}
+
+// 8. Abre o formulário: vazio para um lembrete novo ou preenchido para editar
+function abrirFormLembrete(lembrete) {
+  const campos = formLembrete.elements;
+  formLembrete.reset();
+  preencherVagas(campos.candidaturaId, "Nenhuma");
+
+  if (lembrete) {
+    lembreteEmEdicao = lembrete.id;
+    tituloFormLembrete.textContent = "Editar lembrete";
+    campos.titulo.value = lembrete.titulo;
+    campos.data.value = lembrete.data;
+    campos.hora.value = lembrete.hora;
+    // Se a vaga foi excluída, o lembrete fica sem vaga
+    campos.candidaturaId.value = buscarVaga(lembrete.candidaturaId) ? lembrete.candidaturaId : "";
+  } else {
+    lembreteEmEdicao = null;
+    tituloFormLembrete.textContent = "Novo lembrete";
+    campos.data.value = dataDeHoje();
+  }
+
+  formLembrete.hidden = false;
+  botaoNovoLembrete.hidden = true;
+  campos.titulo.focus();
+}
+
+function fecharFormLembrete() {
+  lembreteEmEdicao = null;
+  formLembrete.hidden = true;
+  botaoNovoLembrete.hidden = false;
+}
+
+// 9. Salva o formulário: atualiza o lembrete que já existe ou cria um novo
+function salvarFormLembrete(evento) {
+  evento.preventDefault();
+
+  const campos = formLembrete.elements;
+  const respostas = {
+    titulo: campos.titulo.value.trim(),
+    data: campos.data.value,
+    hora: campos.hora.value,
+    candidaturaId: campos.candidaturaId.value,
+  };
+  const existente = dados.lembretes.find(function (item) {
+    return item.id === lembreteEmEdicao;
+  });
+
+  if (existente) {
+    Object.assign(existente, respostas); // troca só os campos do formulário
+    guardarLembretes();
+  } else {
+    criarLembrete(respostas);
+  }
+
+  fecharFormLembrete();
+  botaoNovoLembrete.focus();
+}
+
+// As outras telas também usam esta função para criar lembretes
+function criarLembrete(respostas) {
+  dados.lembretes.push({ id: crypto.randomUUID(), concluido: false, ...respostas });
+  guardarLembretes();
+}
+
+function guardarLembretes() {
+  avisoErro.hidden = salvarDados();
+  mostrarLembretes();
+}
+
+function excluirLembrete() {
+  dados.lembretes = dados.lembretes.filter(function (item) {
+    return item.id !== lembreteParaExcluir;
+  });
+  if (lembreteEmEdicao === lembreteParaExcluir) {
+    fecharFormLembrete();
+  }
+  janelaExcluirLembrete.close();
+  guardarLembretes();
+}
+
+// 10. Liga cada botão à sua função
+botaoNovoLembrete.addEventListener("click", function () {
+  abrirFormLembrete();
+});
+formLembrete.addEventListener("submit", salvarFormLembrete);
+document.querySelector("#cancelar-lembrete").addEventListener("click", fecharFormLembrete);
+document.querySelector("#sim-excluir-lembrete").addEventListener("click", excluirLembrete);
+document.querySelector("#nao-excluir-lembrete").addEventListener("click", function () {
+  janelaExcluirLembrete.close();
+});
+
+// Quando a pessoa volta para o app em outro dia, "Hoje" precisa mudar
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) {
+    mostrarLembretes();
+  }
+});
+
+mostrarLembretes();

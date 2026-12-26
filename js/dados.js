@@ -2,15 +2,19 @@
 
 const CHAVE = "tagi";
 
-// Lê o que está salvo. Se for a primeira vez, começa com uma lista vazia
+// Lê o que está salvo. Se for a primeira vez, começa com as listas vazias
 function lerDados() {
   try {
     const texto = localStorage.getItem(CHAVE);
     const salvo = JSON.parse(texto) || {};
-    return { ...salvo, candidaturas: salvo.candidaturas || [] };
+    return {
+      ...salvo,
+      candidaturas: salvo.candidaturas || [],
+      lembretes: salvo.lembretes || [],
+    };
   } catch (erro) {
     console.error("Não consegui ler os dados salvos.", erro);
-    return { candidaturas: [] };
+    return { candidaturas: [], lembretes: [] };
   }
 }
 

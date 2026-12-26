@@ -27,6 +27,8 @@
 
   <!-- Cada <section class="tela"> é uma tela. Só uma aparece por vez. -->
   <main>
+    <!-- Fica fora das telas porque vale para todas -->
+    <p id="erro-salvar" class="erro" role="alert" hidden>Não consegui salvar neste navegador. Se você fechar a página, as mudanças serão perdidas.</p>
     <section class="tela" id="inicio">
       <div class="boas-vindas">
         <div>
@@ -66,9 +68,63 @@
 
     <section class="tela" id="candidaturas" hidden>
       <h1>Candidaturas</h1>
-      <p id="erro-salvar" class="erro" role="alert" hidden>Não consegui salvar neste navegador. Se você fechar a página, as mudanças serão perdidas.</p>
 
-      <button type="button" class="principal" id="nova-vaga">Adicionar vaga</button>
+      <p id="aviso-vagas" class="aviso" role="status"></p>
+
+      <div class="acoes-da-tela">
+        <button type="button" class="principal" id="nova-vaga">Adicionar vaga</button>
+        <button type="button" id="recebi-email">Recebi um e-mail</button>
+      </div>
+
+      <!-- Cole o e-mail da empresa, e o retorno.js sugere a nova etapa -->
+      <form id="form-email" class="cartao" hidden>
+        <h2>Ler um e-mail da empresa</h2>
+        <label for="email">Cole o texto aqui</label>
+        <textarea id="email" name="email" rows="6"></textarea>
+        <p>O texto é lido só neste navegador e não fica salvo.</p>
+
+        <div class="acoes">
+          <button type="button" id="ler-email" class="principal">Ler e-mail</button>
+          <button type="button" id="cancelar-email">Cancelar</button>
+        </div>
+
+        <!-- Só aparece depois de ler o e-mail -->
+        <div id="sugestao" hidden>
+          <p id="explicacao" tabindex="-1"></p>
+
+          <label for="vaga-do-email">Vaga</label>
+          <select id="vaga-do-email" name="vagaDoEmail" required></select>
+
+          <label for="nova-etapa">Nova etapa</label>
+          <select id="nova-etapa" name="novaEtapa" required>
+            <option value="">Escolha a etapa</option>
+            <option>Teste</option>
+            <option>Entrevista</option>
+            <option>Aprovada</option>
+            <option>Não avançou</option>
+          </select>
+
+          <div id="area-quando" hidden>
+            <p>Com um dia preenchido, o Tagi cria um lembrete.</p>
+            <label for="data-email">Dia (opcional)</label>
+            <input type="date" id="data-email" name="dataEmail">
+            <label for="hora-email">Hora (opcional)</label>
+            <input type="time" id="hora-email" name="horaEmail">
+          </div>
+
+          <div id="area-motivo-email" hidden>
+            <label for="motivo-email">O que aconteceu?</label>
+            <select id="motivo-email" name="motivoEmail">
+              <option value="">Prefiro não informar</option>
+              <option>Recusada</option>
+              <option>Não passei</option>
+              <option>Não encaixou no perfil</option>
+            </select>
+          </div>
+
+          <button type="submit" class="principal">Confirmar</button>
+        </div>
+      </form>
 
       <!-- O mesmo formulário serve para criar e para editar -->
       <form id="form-vaga" class="cartao" hidden>
@@ -119,6 +175,12 @@
 
         <label for="observacoes">Observações (opcional)</label>
         <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+
+        <!-- Só aparece ao criar uma vaga, e começa desmarcada -->
+        <label id="area-acompanhar" class="marcar">
+          <input type="checkbox" name="acompanhar">
+          Me lembrar de acompanhar esta vaga em 7 dias
+        </label>
 
         <div class="acoes">
           <button type="submit" class="principal">Salvar</button>
@@ -172,10 +234,46 @@
 
     <section class="tela" id="lembretes" hidden>
       <h1>Lembretes</h1>
-      <div class="vazio">
+      <button type="button" class="principal" id="novo-lembrete">Novo lembrete</button>
+
+      <form id="form-lembrete" class="cartao" hidden>
+        <h2 id="titulo-form-lembrete">Novo lembrete</h2>
+
+        <label for="titulo-lembrete">O que você precisa fazer?</label>
+        <input type="text" id="titulo-lembrete" name="titulo" required pattern=".*\S.*" title="Escreva o que você precisa fazer">
+
+        <label for="data-lembrete">Dia</label>
+        <input type="date" id="data-lembrete" name="data" required>
+
+        <label for="hora-lembrete">Hora (opcional)</label>
+        <input type="time" id="hora-lembrete" name="hora">
+
+        <label for="vaga-lembrete">Vaga (opcional)</label>
+        <select id="vaga-lembrete" name="candidaturaId"></select>
+
+        <div class="acoes">
+          <button type="submit" class="principal">Salvar</button>
+          <button type="button" id="cancelar-lembrete">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="vazio" id="sem-lembretes">
         <img src="imagens/tagi.svg" alt="" width="72" height="72">
-        <p>Nenhum lembrete por aqui ainda. Eles chegam na Etapa 3.</p>
+        <p>Nenhum lembrete ainda. Anote aqui testes, entrevistas e retornos.</p>
       </div>
+
+      <!-- O lembretes.js desenha os grupos: Atrasados, Hoje, Próximos e Concluídos -->
+      <div id="grupos-lembretes"></div>
+
+      <dialog id="confirmar-lembrete" aria-labelledby="titulo-excluir-lembrete">
+        <h2 id="titulo-excluir-lembrete">Excluir este lembrete?</h2>
+        <p id="nome-lembrete"></p>
+        <p>Não dá para desfazer.</p>
+        <div class="acoes">
+          <button type="button" id="nao-excluir-lembrete">Cancelar</button>
+          <button type="button" id="sim-excluir-lembrete" class="principal">Excluir</button>
+        </div>
+      </dialog>
     </section>
 
     <section class="tela" id="apresentacoes" hidden>
@@ -208,6 +306,8 @@
   <script src="js/dados.js"></script>
   <script src="js/resumo.js"></script>
   <script src="js/candidaturas.js"></script>
+  <script src="js/lembretes.js"></script>
+  <script src="js/retorno.js"></script>
   <script src="js/tagi.js"></script>
   <script src="js/app.js"></script>
 </body>
