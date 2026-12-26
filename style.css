@@ -1,8 +1,8 @@
 /* Cores do app: para mudar o visual inteiro, troque só estes valores */
 :root {
   color-scheme: light;
-  --fundo: #f4f9f5;        /* fundo da página */
-  --papel: #ffffff;        /* cartões, topo e menu */
+  --papel: #ffffff;        /* fundo da página, topo e menu */
+  --lago: #bfe6cb;         /* faixa de boas-vindas */
   --verde: #d3efdb;        /* o que está selecionado, e as etiquetas */
   --verde-barra: #58b57a;  /* parte cheia das barras */
   --verde-suave: #eaf6ed;  /* botão com o mouse em cima */
@@ -10,7 +10,8 @@
   --rosa-forte: #bd4169;   /* botão da ação principal */
   --texto: #17352a;
   --texto-suave: #4f6a5b;  /* textos de apoio */
-  --linha: #dfeae2;        /* bordas dos cartões */
+  --borda-vaga: #b9cfc1;   /* contorno de cada vaga */
+  --linha: #dfeae2;        /* linhas que separam as partes */
   --borda-campo: #7c9a88;  /* bordas dos campos */
 }
 
@@ -28,7 +29,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column; /* topo, conteúdo e menu, um embaixo do outro */
-  background: var(--fundo);
+  background: var(--papel);
   color: var(--texto);
   font: 16px/1.5 Nunito, system-ui, sans-serif;
 }
@@ -132,59 +133,256 @@ main {
   stroke-linejoin: round;
 }
 
-/* Cartões */
-.cartao {
+/* Boas-vindas: uma faixa de cor lisa, com o Tagi sentado na beira do lago */
+.boas-vindas {
   display: grid;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid var(--linha);
-  border-radius: 16px;
-  background: var(--papel);
-  box-shadow: 0 10px 24px -16px rgb(23 53 42 / 22%);
-  overflow-wrap: anywhere; /* quebra palavras muito longas */
+  grid-template-columns: 1fr 136px;
+  align-items: end; /* o Tagi encosta na borda de baixo */
+  gap: 12px;
+  margin: -24px -16px 0; /* a faixa vai de um lado ao outro no celular */
+  padding: 28px 12px 0 16px;
+  background: var(--lago);
 }
 
-.boas-vindas {
-  justify-items: center;
-  padding: 24px 16px;
-  background: linear-gradient(115deg, var(--papel) 35%, #e3f5e8);
-  text-align: center;
+.boas-vindas > div {
+  align-self: center;
+  padding-bottom: 28px;
 }
 
 .boas-vindas p {
   margin-top: 8px;
+  color: var(--texto);
+}
+
+/* O Tagi é um botão: ele pula quando alguém toca */
+main #tagi {
+  padding: 0 0 12px;
+  border: 0;
+  background: none;
+}
+
+#tagi svg {
+  display: block;
+  width: 100%;
+  overflow: visible; /* o pulo passa um pouco do desenho */
+}
+
+/* Cada parte se move a partir da folha, e não do canto do desenho */
+#tagi .sapinho,
+#tagi .folha {
+  transform-origin: 120px 188px;
+}
+
+#tagi .sapinho {
+  animation: respirar 3.6s ease-in-out infinite;
+}
+
+#tagi .palpebras {
+  opacity: 0;
+  animation: piscar 5s infinite;
+}
+
+#tagi.pulando .sapinho {
+  animation: pular 0.8s ease-out;
+}
+
+#tagi.pulando .folha {
+  animation: afundar 0.8s ease-out;
+}
+
+@keyframes respirar {
+  50% {
+    transform: scale(1.015, 0.975);
+  }
+}
+
+@keyframes piscar {
+  0%,
+  94%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  95%,
+  97% {
+    opacity: 1;
+  }
+}
+
+/* Abaixa para pegar impulso, sobe, cai e amortece */
+@keyframes pular {
+  18% {
+    transform: scale(1.08, 0.86);
+  }
+  45% {
+    transform: translateY(-34px) scale(0.96, 1.06);
+  }
+  72% {
+    transform: scale(1.07, 0.9);
+  }
+}
+
+@keyframes afundar {
+  18%,
+  72% {
+    transform: translateY(5px);
+  }
+  45% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes brilhar {
+  50% {
+    filter: brightness(1.12);
+  }
+}
+
+/* Quem pede menos movimento no aparelho vê só um brilho suave */
+@media (prefers-reduced-motion: reduce) {
+  #tagi .sapinho,
+  #tagi .palpebras,
+  #tagi.pulando .folha {
+    animation: none;
+  }
+
+  #tagi.pulando .sapinho {
+    animation: brilhar 0.6s;
+  }
+}
+
+/* Formulário */
+.cartao {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 14px;
 }
 
 /* Tela que ainda não tem nada para mostrar */
 .vazio {
-  justify-items: center;
-  padding: 32px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.vazio img {
+  flex: none;
+}
+
+/* Cada vaga da lista */
+.vaga {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 0 16px 16px;
+  border: 1px solid var(--borda-vaga);
+  border-radius: 14px;
+  overflow: hidden; /* a faixa do caminho acompanha o canto redondo */
+  overflow-wrap: anywhere; /* quebra palavras muito longas */
+}
+
+.vaga .motivo {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--rosa);
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vaga dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 12px 0 4px;
+}
+
+.vaga dt {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.vaga dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* O caminho da vaga: uma folha por etapa, com o Tagi na etapa atual */
+.caminho {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 -16px 12px; /* a faixa encosta nas bordas do cartão */
+  padding: 52px 8px 10px;
+  background: var(--lago);
+  list-style: none;
+}
+
+.caminho li {
+  position: relative;
+  color: var(--texto);
+  font-size: 13px;
   text-align: center;
 }
 
-.etiqueta {
-  justify-self: start;
-  padding: 2px 10px;
-  border-radius: 14px;
-  background: var(--verde);
-  font-size: 13px;
-  font-weight: 700;
+/* A folha */
+.caminho li::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 14px;
+  margin: 0 auto 6px;
+  border: 2px solid #4a9d68;
+  border-radius: 50%;
 }
 
-.detalhes {
-  font-size: 15px;
+.caminho .alcancada::before {
+  background: #4a9d68;
 }
 
-.motivo {
-  color: var(--texto);
-  font-weight: 600;
+.caminho [aria-current] {
+  font-weight: 800;
+}
+
+.caminho img {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translateX(-50%);
+}
+
+/* A cor da faixa mostra como a vaga terminou */
+.aprovada .caminho {
+  background: var(--rosa);
+}
+
+.parada .caminho {
+  background: #e6ece8;
+}
+
+.parada .caminho li::before {
+  border-color: #7c9a88;
+}
+
+.parada .caminho .alcancada::before {
+  background: #7c9a88;
+}
+
+.parada .caminho img {
+  filter: grayscale(1);
 }
 
 .observacoes {
   white-space: pre-line; /* respeita as quebras de linha digitadas */
 }
 
-.cartao a {
+.vaga a {
   justify-self: start;
   padding: 8px 0;
   color: var(--texto);
@@ -283,7 +481,6 @@ main button.principal {
   background: var(--papel);
   color: var(--texto);
   font-weight: 700;
-  box-shadow: 0 1px 3px rgb(23 53 42 / 16%);
 }
 
 .acoes {
@@ -396,16 +593,28 @@ dialog::backdrop {
   }
 
   .cartao {
+    max-width: 640px;
     padding: 24px;
   }
 
+  /* Resumo e abas não precisam ocupar a tela toda */
+  #resumo,
+  .abas,
+  .filtro {
+    max-width: 640px;
+  }
+
   .boas-vindas {
-    grid-template-columns: auto 1fr;
-    justify-items: start;
-    align-items: center;
+    grid-template-columns: 1fr 240px;
     gap: 32px;
-    padding: 32px;
-    text-align: left;
+    margin: 0;
+    padding: 32px 48px 0;
+    border-radius: 14px;
+  }
+
+  .boas-vindas h1 {
+    max-width: 12em;
+    font-size: 40px;
   }
 
   #nova-vaga {
@@ -416,4 +625,10 @@ dialog::backdrop {
   #lista-vagas {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Respiro entre o título, as barras e a frase do resumo */
+#resumo {
+  display: grid;
+  gap: 12px;
 }

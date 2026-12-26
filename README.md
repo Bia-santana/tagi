@@ -61,6 +61,7 @@ tagi/
 │   ├── dados.js         salva e lê os dados do navegador
 │   ├── resumo.js        as barras e a porcentagem
 │   ├── candidaturas.js  o cadastro de vagas
+│   ├── tagi.js          o pulo do sapinho
 │   └── app.js           a troca de telas
 └── imagens/
     ├── capa.svg  a capa deste README

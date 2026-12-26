@@ -28,12 +28,39 @@
   <!-- Cada <section class="tela"> é uma tela. Só uma aparece por vez. -->
   <main>
     <section class="tela" id="inicio">
-      <div class="cartao boas-vindas">
-        <img src="imagens/tagi.svg" alt="Tagi, um sapinho verde com crachá rosa" width="120" height="120">
+      <div class="boas-vindas">
         <div>
           <h1>Sua busca por estágio, num lugar só</h1>
           <p>Aqui você vai ver seu próximo lembrete e como estão suas candidaturas.</p>
         </div>
+        <!-- O desenho fica aqui dentro, e não em um arquivo, para o CSS animar cada parte -->
+        <button type="button" id="tagi" aria-label="Tagi, um sapinho verde com crachá rosa. Toque para ele pular">
+          <svg viewBox="0 0 240 214" aria-hidden="true">
+            <g class="folha">
+              <ellipse cx="120" cy="190" rx="112" ry="22" fill="#4a9d68"/>
+              <path d="M120 186L212 173A112 22 0 1 1 168 166z" fill="#6cc48a"/>
+            </g>
+            <g class="sapinho">
+            <g transform="translate(24 0)">
+            <g fill="#5fb97f"><ellipse cx="50" cy="178" rx="30" ry="13"/><ellipse cx="150" cy="178" rx="30" ry="13"/></g>
+            <g fill="none" stroke="#5fb97f" stroke-width="17" stroke-linecap="round"><path d="M56 136q-16 14-12 34M144 136q16 14 12 34" /></g>
+            <path d="M100 104c36 0 50 26 50 50 0 22-20 32-50 32s-50-10-50-32c0-24 14-50 50-50z" fill="#86d3a0"/>
+            <ellipse cx="100" cy="158" rx="33" ry="25" fill="#eefbe9"/>
+            <g fill="#86d3a0"><circle cx="62" cy="46" r="26"/><circle cx="138" cy="46" r="26"/><ellipse cx="100" cy="80" rx="68" ry="46"/></g>
+            <path d="M40 56a68 46 0 0 1 24-13" fill="none" stroke="#b9efc9" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="62" cy="48" r="18" fill="#fff"/><circle cx="138" cy="48" r="18" fill="#fff"/><g><g><ellipse cx="62" cy="48" rx="11" ry="13" fill="#17452c"/><circle cx="66" cy="43" r="4.5" fill="#fff"/></g></g><g><g><ellipse cx="138" cy="48" rx="11" ry="13" fill="#17452c"/><circle cx="142" cy="43" r="4.5" fill="#fff"/></g></g>
+            <!-- Aparecem por um instante quando ele pisca -->
+            <g class="palpebras"><circle cx="62" cy="48" r="18.5" fill="#74c791"/><circle cx="138" cy="48" r="18.5" fill="#74c791"/><path d="M50 52q12 8 24 0M126 52q12 8 24 0" fill="none" stroke="#17452c" stroke-width="4" stroke-linecap="round"/></g>
+            <g fill="#ff9dbb"><ellipse cx="50" cy="88" rx="12" ry="8"/><ellipse cx="150" cy="88" rx="12" ry="8"/></g>
+            <g fill="#17452c"><circle cx="95" cy="72" r="2.2"/><circle cx="105" cy="72" r="2.2"/></g>
+            <g stroke="#17452c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M78 92q22 20 44 0" fill="none"/></g>
+            <path d="M72 122l28 26 28-26" fill="none" stroke="#e86f95" stroke-width="6" stroke-linejoin="round"/>
+            <rect x="82" y="146" width="36" height="29" rx="5" fill="#fff" stroke="#e86f95" stroke-width="3"/>
+            <circle cx="92" cy="158" r="4.5" fill="#86d3a0"/><path d="M101 156h11M101 162h8M88 169h24" stroke="#17452c" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+            </g>
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -100,7 +127,7 @@
       </form>
 
       <!-- Quantas vagas chegaram a cada etapa. O resumo.js preenche -->
-      <div class="cartao" id="resumo" hidden>
+      <div id="resumo" hidden>
         <h2>Seu caminho até aqui</h2>
         <ul id="barras"></ul>
         <p id="frase-entrevistas"></p>
@@ -126,8 +153,8 @@
         </select>
       </div>
 
-      <div class="cartao vazio" id="sem-vagas">
-        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+      <div class="vazio" id="sem-vagas">
+        <img src="imagens/tagi.svg" alt="" width="72" height="72">
         <p id="texto-vazio"></p>
       </div>
       <ul id="lista-vagas"></ul>
@@ -145,24 +172,24 @@
 
     <section class="tela" id="lembretes" hidden>
       <h1>Lembretes</h1>
-      <div class="cartao vazio">
-        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+      <div class="vazio">
+        <img src="imagens/tagi.svg" alt="" width="72" height="72">
         <p>Nenhum lembrete por aqui ainda. Eles chegam na Etapa 3.</p>
       </div>
     </section>
 
     <section class="tela" id="apresentacoes" hidden>
       <h1>Apresentações</h1>
-      <div class="cartao vazio">
-        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+      <div class="vazio">
+        <img src="imagens/tagi.svg" alt="" width="72" height="72">
         <p>Seus textos prontos vão ficar aqui. Eles chegam na Etapa 4.</p>
       </div>
     </section>
 
     <section class="tela" id="treino" hidden>
       <h1>Treino de entrevista</h1>
-      <div class="cartao vazio">
-        <img src="imagens/tagi.svg" alt="" width="88" height="88">
+      <div class="vazio">
+        <img src="imagens/tagi.svg" alt="" width="72" height="72">
         <p>As perguntas e o cronômetro chegam na Etapa 5.</p>
       </div>
     </section>
@@ -181,6 +208,7 @@
   <script src="js/dados.js"></script>
   <script src="js/resumo.js"></script>
   <script src="js/candidaturas.js"></script>
+  <script src="js/tagi.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

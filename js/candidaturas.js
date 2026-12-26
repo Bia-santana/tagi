@@ -116,12 +116,52 @@ function formatarData(data) {
   return data.split("-").reverse().join("/");
 }
 
+// Desenha o caminho da vaga: uma folha para cada etapa.
+// O Tagi fica na etapa atual, ou na última antes do "não"
+function criarCaminho(vaga) {
+  const ultima = vaga.ultimaEtapa || vaga.etapa;
+  const posicao = Math.max(0, ORDEM_DAS_ETAPAS.indexOf(ultima));
+
+  const caminho = document.createElement("ol");
+  caminho.className = "caminho";
+
+  ORDEM_DAS_ETAPAS.forEach(function (etapa, indice) {
+    const folha = criarElemento("li", etapa);
+    if (indice <= posicao) {
+      folha.className = "alcancada";
+    }
+    if (indice === posicao) {
+      folha.setAttribute("aria-current", "step");
+      const tagi = document.createElement("img");
+      tagi.src = "imagens/tagi.svg";
+      tagi.alt = "";
+      folha.append(tagi);
+    }
+    caminho.append(folha);
+  });
+
+  return caminho;
+}
+
+// Um detalhe tem um nome (Bolsa) e um valor (R$ 1.200,00)
+function criarDetalhe(nome, valor) {
+  const detalhe = document.createElement("div");
+  detalhe.append(criarElemento("dt", nome), criarElemento("dd", valor));
+  return detalhe;
+}
+
 // 5. Monta o cartão de uma vaga
 function criarCartao(vaga) {
   const cartao = document.createElement("li");
-  cartao.className = "cartao";
+  cartao.className = "vaga";
+  if (vaga.etapa === "Aprovada") {
+    cartao.classList.add("aprovada");
+  }
+  if (vaga.etapa === "Não avançou") {
+    cartao.classList.add("parada");
+  }
   cartao.append(
-    criarElemento("span", vaga.etapa, "etiqueta"),
+    criarCaminho(vaga),
     criarElemento("h2", vaga.vaga),
     criarElemento("p", vaga.empresa)
   );
@@ -131,16 +171,20 @@ function criarCartao(vaga) {
   }
 
   // Só mostramos os detalhes que foram preenchidos
-  const detalhes = ["Enviada em " + formatarData(vaga.dataEnvio)];
+  const detalhes = document.createElement("dl");
+  detalhes.append(criarDetalhe("Enviada em", formatarData(vaga.dataEnvio)));
   if (vaga.modelo) {
-    detalhes.push(vaga.modelo);
+    detalhes.append(criarDetalhe("Modelo", vaga.modelo));
   }
   if (vaga.bolsa) {
-    detalhes.push(
-      "Bolsa de " + vaga.bolsa.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+    detalhes.append(
+      criarDetalhe(
+        "Bolsa",
+        vaga.bolsa.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+      )
     );
   }
-  cartao.append(criarElemento("p", detalhes.join(" · "), "detalhes"));
+  cartao.append(detalhes);
 
   if (vaga.observacoes) {
     cartao.append(criarElemento("p", vaga.observacoes, "observacoes"));
