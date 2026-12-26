@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tagi</title>
+  <meta name="claude:search" content="App web para quem procura estágio, com telas de início, candidaturas, lembretes, apresentações e treino de entrevista. Primeira versão da estrutura: a pessoa navega entre as telas pelo menu. Visual claro em verde e rosa, pensado para celular.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <p class="nome-do-app">Tagi</p>
+  </header>
+
+  <!-- Cada <section class="tela"> é uma tela. Só uma aparece por vez. -->
+  <main>
+    <section class="tela" id="inicio">
+      <h1>Sua busca por estágio, num lugar só</h1>
+      <p>Aqui você vai ver seu próximo lembrete e como estão suas candidaturas.</p>
+    </section>
+
+    <section class="tela" id="candidaturas" hidden>
+      <h1>Candidaturas</h1>
+      <p>Nenhuma vaga por aqui ainda. O cadastro chega na Etapa 2.</p>
+    </section>
+
+    <section class="tela" id="lembretes" hidden>
+      <h1>Lembretes</h1>
+      <p>Nenhum lembrete por aqui ainda. Eles chegam na Etapa 3.</p>
+    </section>
+
+    <section class="tela" id="apresentacoes" hidden>
+      <h1>Apresentações</h1>
+      <p>Seus textos prontos vão ficar aqui. Eles chegam na Etapa 4.</p>
+    </section>
+
+    <section class="tela" id="treino" hidden>
+      <h1>Treino de entrevista</h1>
+      <p>As perguntas e o cronômetro chegam na Etapa 5.</p>
+    </section>
+  </main>
+
+  <!-- O data-tela de cada botão é igual ao id da tela que ele abre -->
+  <nav class="menu" aria-label="Menu principal">
+    <button type="button" data-tela="inicio" aria-current="page">Início</button>
+    <button type="button" data-tela="candidaturas">Vagas</button>
+    <button type="button" data-tela="lembretes">Lembretes</button>
+    <button type="button" data-tela="apresentacoes">Textos</button>
+    <!-- BEATRIZ FAZ: crie aqui o botão que abre a tela de treino -->
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
