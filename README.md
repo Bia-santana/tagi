@@ -4,7 +4,7 @@
 
 O **Tagi** é um app web para quem está procurando estágio. A ideia é juntar em um só lugar as candidaturas, os prazos, os textos de apresentação e o treino para entrevistas.
 
-> 🌱 **Em construção:** a base do app está quase pronta, e as funções vão chegar uma etapa por vez.
+> 🌱 **Em construção:** o cadastro de vagas já funciona, e as outras funções vão chegar uma etapa por vez.
 
 ## 💡 Por que criei
 
@@ -14,6 +14,8 @@ O nome vem de "es**tági**o" 🐸
 
 ## ✨ O que já funciona
 
+- Cadastro de vagas: adicionar, editar e excluir, com confirmação
+- Vagas salvas no navegador, mesmo depois de fechar a página
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para a lateral
@@ -23,7 +25,7 @@ O nome vem de "es**tági**o" 🐸
 | Etapa | O que entra | Situação |
 | :---: | --- | --- |
 | 1 | Base do app: telas, menu e cores | 🟡 Quase pronta |
-| 2 | Candidaturas: cadastrar, editar, excluir e filtrar | ⚪ A fazer |
+| 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟡 Falta o filtro |
 | 3 | Lembretes, com destaque para os atrasados | ⚪ A fazer |
 | 4 | Textos de apresentação prontos para copiar | ⚪ A fazer |
 | 5 | Treino de entrevista com perguntas sorteadas e cronômetro | ⚪ A fazer |
@@ -34,9 +36,9 @@ O nome vem de "es**tági**o" 🐸
 
 - **HTML**, para a estrutura das telas
 - **CSS**, para as cores e a adaptação a cada tamanho de tela
-- **JavaScript puro**, sem framework, para a troca de telas
+- **JavaScript puro**, sem framework, para a troca de telas e o cadastro de vagas
 
-Os dados vão ficar salvos no próprio navegador, com `localStorage`.
+Os dados ficam salvos no próprio navegador, com `localStorage`.
 
 ## 🚀 Como abrir
 
@@ -53,7 +55,9 @@ tagi/
 ├── index.html    as telas e o menu
 ├── style.css     as cores e o visual
 ├── js/
-│   └── app.js    a troca de telas
+│   ├── dados.js         salva e lê os dados do navegador
+│   ├── candidaturas.js  o cadastro de vagas
+│   └── app.js           a troca de telas
 └── imagens/
     └── capa.svg  a capa deste README
 ```

@@ -19,7 +19,7 @@ body {
   flex-direction: column; /* topo, conteúdo e menu, um embaixo do outro */
   background: var(--fundo);
   color: var(--texto);
-  font: 18px/1.5 system-ui, sans-serif;
+  font: 18px/1.5 Nunito, system-ui, sans-serif;
 }
 
 .topo {
