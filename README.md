@@ -16,6 +16,8 @@ O nome vem de "es**tági**o" 🐸
 
 - Cadastro de vagas: adicionar, editar e excluir, com confirmação
 - Vagas salvas no navegador, mesmo depois de fechar a página
+- Aba separada para as vagas que não avançaram
+- Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -56,6 +58,7 @@ tagi/
 ├── style.css     as cores e o visual
 ├── js/
 │   ├── dados.js         salva e lê os dados do navegador
+│   ├── resumo.js        as barras e a porcentagem
 │   ├── candidaturas.js  o cadastro de vagas
 │   └── app.js           a troca de telas
 └── imagens/

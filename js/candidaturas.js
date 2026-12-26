@@ -3,17 +3,23 @@
 // 1. Partes da página que vamos usar
 const lista = document.querySelector("#lista-vagas");
 const avisoVazio = document.querySelector("#sem-vagas");
+const textoVazio = document.querySelector("#texto-vazio");
 const avisoErro = document.querySelector("#erro-salvar");
 const botaoNova = document.querySelector("#nova-vaga");
 const formulario = document.querySelector("#form-vaga");
 const tituloFormulario = document.querySelector("#titulo-form");
 const filtro = document.querySelector("#filtro-etapa");
+const abaAndamento = document.querySelector("#aba-andamento");
+const abaNaoAvancou = document.querySelector("#aba-nao-avancou");
 const janelaExcluir = document.querySelector("#confirmar-exclusao");
 
 // 2. Guarda o id da vaga que está sendo editada ou excluída.
 //    Quando é null, o formulário está criando uma vaga nova
 let idEmEdicao = null;
 let idParaExcluir = null;
+
+// Qual aba está aberta: false é Candidaturas, true é Não avançou
+let vendoNaoAvancou = false;
 
 // 3. BEATRIZ FAZ: devolver só as vagas da etapa escolhida.
 //    "vagas" é a lista completa, e "etapa" é o texto escolhido no filtro.
@@ -23,9 +29,41 @@ function filtrarPorEtapa(vagas, etapa) {
   return vagas;
 }
 
+// Separa as vagas em dois grupos, um para cada aba
+function separarVagas() {
+  const grupos = { andamento: [], naoAvancou: [] };
+
+  dados.candidaturas.forEach(function (vaga) {
+    if (vaga.etapa === "Não avançou") {
+      grupos.naoAvancou.push(vaga);
+    } else {
+      grupos.andamento.push(vaga);
+    }
+  });
+
+  return grupos;
+}
+
+// Troca de aba. O filtro volta para "Todas" para não esconder nenhuma vaga
+function abrirAba(naoAvancou) {
+  vendoNaoAvancou = naoAvancou;
+  filtro.value = "Todas";
+  mostrarVagas();
+}
+
 // 4. Desenha a lista na tela a partir dos dados salvos
 function mostrarVagas() {
-  const vagas = filtrarPorEtapa(dados.candidaturas, filtro.value);
+  const grupos = separarVagas();
+  // O filtro por etapa só vale para a aba Candidaturas
+  const vagas = vendoNaoAvancou
+    ? grupos.naoAvancou
+    : filtrarPorEtapa(grupos.andamento, filtro.value);
+
+  abaAndamento.textContent = "Candidaturas (" + grupos.andamento.length + ")";
+  abaNaoAvancou.textContent = "Não avançou (" + grupos.naoAvancou.length + ")";
+  abaAndamento.setAttribute("aria-pressed", !vendoNaoAvancou);
+  abaNaoAvancou.setAttribute("aria-pressed", vendoNaoAvancou);
+  filtro.disabled = vendoNaoAvancou;
 
   lista.replaceChildren(); // limpa a lista antes de desenhar de novo
   vagas.forEach(function (vaga) {
@@ -33,6 +71,15 @@ function mostrarVagas() {
   });
 
   avisoVazio.hidden = vagas.length > 0;
+  if (vendoNaoAvancou) {
+    textoVazio.textContent = "Nenhuma vaga por aqui.";
+  } else if (grupos.andamento.length > 0) {
+    textoVazio.textContent = "Nenhuma vaga nesta etapa.";
+  } else {
+    textoVazio.textContent = "Nenhuma vaga em andamento. Que tal adicionar uma?";
+  }
+
+  mostrarResumo(); // está no resumo.js
 }
 
 // Cria um elemento com texto. O textContent mostra o que a pessoa
@@ -153,6 +200,9 @@ function salvarFormulario(evento) {
   evento.preventDefault(); // impede a página de recarregar
 
   const campos = formulario.elements;
+  const vagaAntiga = dados.candidaturas.find(function (item) {
+    return item.id === idEmEdicao;
+  });
   const vaga = {
     id: idEmEdicao || String(Date.now()),
     empresa: campos.empresa.value.trim(),
@@ -161,6 +211,7 @@ function salvarFormulario(evento) {
     bolsa: Number(campos.bolsa.value),
     modelo: campos.modelo.value,
     etapa: campos.etapa.value,
+    ultimaEtapa: descobrirUltimaEtapa(campos.etapa.value, vagaAntiga),
     dataEnvio: campos.dataEnvio.value,
     observacoes: campos.observacoes.value.trim(),
   };
@@ -176,6 +227,19 @@ function salvarFormulario(evento) {
 
   guardarEMostrar();
   fecharFormulario();
+  abrirAba(vaga.etapa === "Não avançou"); // mostra a aba onde a vaga ficou
+}
+
+// Quando a vaga não avança, guardamos até onde ela tinha chegado.
+// Assim, uma entrevista que não deu certo continua contando no resumo
+function descobrirUltimaEtapa(etapaNova, vagaAntiga) {
+  if (etapaNova !== "Não avançou") {
+    return etapaNova;
+  }
+  if (!vagaAntiga) {
+    return "Enviada";
+  }
+  return vagaAntiga.ultimaEtapa || vagaAntiga.etapa;
 }
 
 // Só aceita endereços de site, que começam com http:// ou https://
@@ -223,5 +287,11 @@ document.querySelector("#nao-excluir").addEventListener("click", function () {
   janelaExcluir.close();
 });
 filtro.addEventListener("change", mostrarVagas);
+abaAndamento.addEventListener("click", function () {
+  abrirAba(false);
+});
+abaNaoAvancou.addEventListener("click", function () {
+  abrirAba(true);
+});
 
 mostrarVagas();

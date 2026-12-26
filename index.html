@@ -88,6 +88,19 @@
         </div>
       </form>
 
+      <!-- Quantas vagas chegaram a cada etapa. O resumo.js preenche -->
+      <div class="cartao" id="resumo" hidden>
+        <h2>Seu caminho até aqui</h2>
+        <ul id="barras"></ul>
+        <p id="frase-entrevistas"></p>
+      </div>
+
+      <!-- As duas abas da lista. O número de vagas entra pelo JavaScript -->
+      <div class="abas" role="group" aria-label="Escolher a lista">
+        <button type="button" id="aba-andamento" aria-pressed="true">Candidaturas</button>
+        <button type="button" id="aba-nao-avancou" aria-pressed="false">Não avançou</button>
+      </div>
+
       <!-- BEATRIZ FAZ: quando a função filtrarPorEtapa estiver pronta,
            apague a palavra hidden da linha abaixo para o filtro aparecer -->
       <div class="filtro" hidden>
@@ -98,13 +111,12 @@
           <option>Teste</option>
           <option>Entrevista</option>
           <option>Aprovada</option>
-          <option>Não avançou</option>
         </select>
       </div>
 
       <div class="cartao vazio" id="sem-vagas">
         <img src="imagens/tagi.svg" alt="" width="88" height="88">
-        <p>Nenhuma vaga por aqui ainda. Adicione a primeira!</p>
+        <p id="texto-vazio"></p>
       </div>
       <ul id="lista-vagas"></ul>
 
@@ -155,6 +167,7 @@
 
   <!-- A ordem importa: dados.js vem antes de quem usa os dados -->
   <script src="js/dados.js"></script>
+  <script src="js/resumo.js"></script>
   <script src="js/candidaturas.js"></script>
   <script src="js/app.js"></script>
 </body>

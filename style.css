@@ -4,6 +4,7 @@
   --fundo: #f4f9f5;        /* fundo da página */
   --papel: #ffffff;        /* cartões, topo e menu */
   --verde: #d3efdb;        /* o que está selecionado, e as etiquetas */
+  --verde-barra: #58b57a;  /* parte cheia das barras */
   --verde-suave: #eaf6ed;  /* botão com o mouse em cima */
   --rosa: #ffe3ea;         /* avisos */
   --rosa-forte: #bd4169;   /* botão da ação principal */
@@ -185,6 +186,45 @@ main {
   font-weight: 600;
 }
 
+/* Resumo: quatro colunas, uma para cada etapa */
+#barras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#barras li {
+  display: grid;
+  gap: 4px;
+  color: var(--texto-suave);
+  font-size: 13px;
+  text-align: center;
+}
+
+#barras strong {
+  color: var(--texto);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.barra {
+  height: 8px;
+  border-radius: 4px;
+  background: #e3efe6;
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--verde-barra);
+}
+
 /* Botões do conteúdo */
 main button {
   min-height: 44px;
@@ -216,6 +256,29 @@ main button.principal {
   main button.principal:hover {
     background: #a3355a;
   }
+}
+
+/* Abas: a que está aberta fica branca */
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 12px;
+  background: #e6f0e9;
+}
+
+.abas button {
+  padding: 4px 8px;
+  border-color: transparent;
+  background: none;
+  color: var(--texto-suave);
+}
+
+.abas button[aria-pressed="true"] {
+  background: var(--papel);
+  color: var(--texto);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgb(23 53 42 / 16%);
 }
 
 .acoes {
