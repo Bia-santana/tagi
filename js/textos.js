@@ -9,6 +9,10 @@ const faltaPreencher = document.querySelector("#falta-preencher");
 const campoLimite = document.querySelector("#limite");
 const botaoCopiar = document.querySelector("#copiar-texto");
 const avisoCopia = document.querySelector("#aviso-copia");
+const destaque = document.querySelector("#destaque");
+const pedidoIA = document.querySelector("#pedido-ia");
+const botaoCopiarPedido = document.querySelector("#copiar-pedido");
+const avisoPedido = document.querySelector("#aviso-pedido");
 const formModelo = document.querySelector("#form-modelo");
 const botaoExcluirModelo = document.querySelector("#excluir-modelo");
 const formPerfil = document.querySelector("#form-perfil");
@@ -112,6 +116,7 @@ function mostrarTextoPronto() {
   faltaPreencher.textContent =
     sobraram.length > 0 ? "Falta preencher: " + sobraram.join(", ") + "." : "";
   avisoCopia.textContent = "";
+  mostrarPedido();
 }
 
 // Alguns sites têm limite. Se a pessoa disser qual é, avisamos quando passar
@@ -130,14 +135,42 @@ function mostrarContador(total) {
 }
 
 // 6. Copia o texto. Alguns navegadores não deixam, então temos um plano B
-async function copiarTexto() {
+//    Serve para o texto pronto e para o pedido da IA
+async function copiar(elemento, aviso, mensagem) {
   try {
-    await navigator.clipboard.writeText(textoPronto.textContent);
-    avisoCopia.textContent = "Texto copiado! Agora é só colar.";
+    await navigator.clipboard.writeText(elemento.textContent);
+    aviso.textContent = mensagem;
   } catch (erro) {
-    getSelection().selectAllChildren(textoPronto);
-    avisoCopia.textContent = "Deixei o texto selecionado. Copie pelo menu do aparelho.";
+    getSelection().selectAllChildren(elemento);
+    aviso.textContent = "Deixei o texto selecionado. Copie pelo menu do aparelho.";
   }
+}
+
+// Monta o pedido para a pessoa colar em uma IA. O app não envia nada sozinho
+function montarPedido() {
+  const limite = Number(campoLimite.value) || 700;
+  const linhas = [
+    "Melhore a mensagem abaixo, que vou enviar para uma vaga de estágio.",
+    "",
+    "Regras:",
+    "- Escreva em português do Brasil, em primeira pessoa, de um jeito simples e profissional.",
+    "- Use só o que está na mensagem. Não invente experiências nem dados sobre mim ou sobre a empresa.",
+    "- Se houver algo entre colchetes, como [curso], mantenha para eu preencher.",
+    "- Use no máximo " + limite + " caracteres.",
+    "- Responda só com a mensagem.",
+  ];
+
+  if (destaque.value.trim()) {
+    linhas.push("- Destaque isto: " + destaque.value.trim());
+  }
+
+  linhas.push("", "Mensagem:", textoPronto.textContent);
+  return linhas.join("\n");
+}
+
+function mostrarPedido() {
+  pedidoIA.textContent = montarPedido();
+  avisoPedido.textContent = "";
 }
 
 // 7. Perfil: guarda enquanto a pessoa digita
@@ -197,7 +230,13 @@ function excluirModelo() {
 escolherModelo.addEventListener("change", mostrarModelo);
 vagaDoTexto.addEventListener("change", mostrarTextoPronto);
 campoLimite.addEventListener("input", mostrarTextoPronto);
-botaoCopiar.addEventListener("click", copiarTexto);
+destaque.addEventListener("input", mostrarPedido);
+botaoCopiar.addEventListener("click", function () {
+  copiar(textoPronto, avisoCopia, "Texto copiado! Agora é só colar.");
+});
+botaoCopiarPedido.addEventListener("click", function () {
+  copiar(pedidoIA, avisoPedido, "Pedido copiado! Cole na sua IA.");
+});
 formPerfil.addEventListener("input", guardarPerfil);
 formPerfil.addEventListener("submit", function (evento) {
   evento.preventDefault(); // já está salvo

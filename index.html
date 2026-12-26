@@ -303,6 +303,19 @@
       <button type="button" class="principal" id="copiar-texto">Copiar texto</button>
       <p id="aviso-copia" class="aviso" role="status"></p>
 
+      <details>
+        <summary>Quer a ajuda de uma IA?</summary>
+        <div id="area-ia">
+          <p>Copie o pedido e cole na IA que você já usa, como ChatGPT, Claude ou Gemini. Ele leva os dados do seu perfil que aparecem no texto.</p>
+          <label for="destaque">O que ela deve destacar? (opcional)</label>
+          <input type="text" id="destaque" maxlength="200" placeholder="Ex.: gosto de ajudar as pessoas">
+          <button type="button" id="copiar-pedido">Copiar pedido para a IA</button>
+          <p id="aviso-pedido" class="aviso" role="status"></p>
+          <p id="pedido-ia"></p>
+          <p>A IA pode errar. Leia tudo e confira se é verdade antes de enviar.</p>
+        </div>
+      </details>
+
       <details id="area-perfil">
         <summary>Meu perfil</summary>
         <form id="form-perfil">

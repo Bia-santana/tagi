@@ -22,6 +22,7 @@ O nome vem de "es**tági**o" 🐸
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga
 - Leitura do e-mail da empresa, que sugere a nova etapa e só muda com a sua confirmação
 - Textos prontos com os dados do perfil e da vaga, contador de caracteres e botão de copiar
+- Pedido pronto para copiar e colar em uma IA, sem enviar nada sozinho
 - Busca de estágio em seis sites de vagas, com a área e o lugar já preenchidos
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular

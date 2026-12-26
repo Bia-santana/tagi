@@ -868,3 +868,19 @@ details > div {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Pedido para copiar e colar em uma IA */
+#area-ia {
+  display: grid;
+  gap: 10px;
+}
+
+#pedido-ia {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--verde-suave);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
