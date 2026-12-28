@@ -172,6 +172,11 @@ function criarCartao(vaga) {
     cartao.append(criarElemento("p", "Motivo: " + vaga.motivo, "motivo"));
   }
 
+  const parada = estaSemResposta(vaga); // está no semresposta.js
+  if (parada) {
+    cartao.append(criarElemento("p", "Sem novidade há " + diasSemNovidade(vaga) + " dias", "motivo"));
+  }
+
   // Só mostramos os detalhes que foram preenchidos
   const detalhes = document.createElement("dl");
   detalhes.append(criarDetalhe("Enviada em", formatarData(vaga.dataEnvio)));
@@ -210,6 +215,9 @@ function criarCartao(vaga) {
       pedirConfirmacao(vaga);
     })
   );
+  if (parada) {
+    acoes.prepend(criarBotaoRetorno(vaga));
+  }
   cartao.append(acoes);
 
   return cartao;
@@ -293,6 +301,7 @@ async function salvarFormulario(evento) {
     motivo: campos.etapa.value === "Não avançou" ? campos.motivo.value : "",
     dataEnvio: campos.dataEnvio.value,
     observacoes: campos.observacoes.value.trim(),
+    ...datasDaVaga(campos.etapa.value, vagaAntiga),
   };
 
   if (idEmEdicao) {
@@ -349,6 +358,19 @@ function descobrirUltimaEtapa(etapaNova, vagaAntiga) {
     return "Enviada";
   }
   return vagaAntiga.ultimaEtapa || vagaAntiga.etapa;
+}
+
+// Guarda quando a vaga mudou de etapa e quando a pessoa pediu retorno.
+// Uma etapa nova é uma novidade, então a contagem de dias recomeça
+function datasDaVaga(etapaNova, vagaAntiga) {
+  const etapaAntiga = vagaAntiga ? vagaAntiga.etapa : "Enviada";
+  if (etapaNova !== etapaAntiga) {
+    return { novidadeEm: dataDeHoje(), mensagemEm: "" };
+  }
+  return {
+    novidadeEm: vagaAntiga?.novidadeEm || "",
+    mensagemEm: vagaAntiga?.mensagemEm || "",
+  };
 }
 
 // Só aceita endereços de site, que começam com http:// ou https://

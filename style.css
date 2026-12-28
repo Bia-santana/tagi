@@ -2714,3 +2714,34 @@ button:active {
     transform: none;
   }
 }
+
+/* Sem resposta: uma linha para cada vaga parada */
+#lista-paradas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-paradas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linha);
+}
+
+#lista-paradas li div {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#lista-paradas span {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+#lista-paradas button {
+  flex: none;
+}

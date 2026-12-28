@@ -132,6 +132,7 @@ function mostrarInicio() {
   saudacao.textContent = nome ? "Oi, " + nome + "!" : "Sua busca por estágio, num lugar só";
   mostrarEnviadas();
   mostrarEtapas();
+  mostrarParadas(); // está no semresposta.js
   mostrarProximoLembrete();
   mostrarAtalhoTreino();
   mostrarAtalhoMetas();

@@ -18,6 +18,7 @@ O nome vem de "es**tági**o" 🐸
 - Vagas salvas no navegador, mesmo depois de fechar a página
 - Filtro por etapa
 - Aba separada para as vagas que não avançaram, com o motivo
+- Aviso das vagas paradas há 7 dias ou mais, com a mensagem pronta para pedir retorno
 - Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga
 - Lembretes na agenda do celular, pelo Google Agenda ou por um arquivo que serve para as outras
@@ -90,6 +91,7 @@ tagi/
 │   ├── abertura.js      a animação de quando o app abre
 │   ├── entrada.js       a primeira tela de quem ainda não usou o app
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
+│   ├── semresposta.js   avisa quais vagas estão paradas
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
 │   ├── agenda.js        leva o lembrete para a agenda do celular

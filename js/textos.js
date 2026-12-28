@@ -117,6 +117,7 @@ function mostrarTextoPronto() {
     sobraram.length > 0 ? "Falta preencher: " + sobraram.join(", ") + "." : "";
   avisoCopia.textContent = "";
   mostrarPedido();
+  mostrarAreaRetorno(); // está no semresposta.js
 }
 
 // Alguns sites têm limite. Se a pessoa disser qual é, avisamos quando passar

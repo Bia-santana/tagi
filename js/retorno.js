@@ -173,6 +173,8 @@ function confirmarEtapa(evento) {
   }
 
   vaga.ultimaEtapa = descobrirUltimaEtapa(etapa, vaga);
+  vaga.novidadeEm = dataDeHoje(); // a empresa respondeu, mesmo que a etapa seja a mesma
+  vaga.mensagemEm = "";
   vaga.etapa = etapa;
   vaga.motivo = etapa === "Não avançou" ? campos.motivoEmail.value : "";
 

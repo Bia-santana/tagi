@@ -172,6 +172,12 @@
         </div>
 
         <div>
+          <div class="quadro" id="quadro-paradas" hidden>
+            <h2>Sem resposta</h2>
+            <ul id="lista-paradas"></ul>
+            <button type="button" id="mais-paradas" data-tela="candidaturas"></button>
+          </div>
+
           <div class="quadro">
             <h2>Próximo lembrete</h2>
             <p id="titulo-proximo"></p>
@@ -533,6 +539,13 @@
 
           <button type="button" class="principal" id="copiar-texto">Copiar texto</button>
           <p id="aviso-copia" class="aviso" role="status"></p>
+
+          <!-- Aparece quando a vaga escolhida está sem resposta -->
+          <div id="area-retorno" class="quadro" hidden>
+            <p id="frase-retorno"></p>
+            <button type="button" id="ja-mandei">Já mandei a mensagem</button>
+          </div>
+          <p id="aviso-retorno" class="aviso" role="status"></p>
         </div>
         <div>
           <details>
@@ -657,7 +670,7 @@
       <h1>Privacidade</h1>
       <div class="leitura">
         <h2>O que o Tagi guarda</h2>
-        <p>As vagas, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
+        <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
         <p data-com-conta hidden>Sem conta, só neste navegador, neste aparelho. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
@@ -1165,6 +1178,7 @@
   <script src="js/dados.js"></script>
   <script src="js/resumo.js"></script>
   <script src="js/cadastro.js"></script>
+  <script src="js/semresposta.js"></script>
   <script src="js/candidaturas.js"></script>
   <script src="js/agenda.js"></script>
   <script src="js/lembretes.js"></script>

@@ -112,7 +112,13 @@ function lerBackup(texto) {
 
   // Os links passam pela mesma limpeza do cadastro, e a bolsa volta a ser número
   novos.candidaturas = novos.candidaturas.map(function (vaga) {
-    return { ...vaga, link: limparLink(String(vaga.link || "")), bolsa: Number(vaga.bolsa) || 0 };
+    return {
+      ...vaga,
+      link: limparLink(String(vaga.link || "")),
+      bolsa: Number(vaga.bolsa) || 0,
+      novidadeEm: dataCerta(vaga.novidadeEm) ? vaga.novidadeEm : "",
+      mensagemEm: dataCerta(vaga.mensagemEm) ? vaga.mensagemEm : "",
+    };
   });
   novos.lembretes = novos.lembretes.map(function (lembrete) {
     return { ...lembrete, hora: String(lembrete.hora || ""), concluido: lembrete.concluido === true };
