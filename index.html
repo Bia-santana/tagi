@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tagi</title>
   <meta name="claude:search" content="App web para quem procura estágio, com telas de início, candidaturas, lembretes, apresentações e treino de entrevista. A pessoa já pode cadastrar, editar e excluir vagas. Visual claro em verde e rosa, pensado para celular.">
+  <!-- O sapinho na aba do navegador e na tela inicial do celular -->
+  <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="imagens/icone.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -111,8 +114,10 @@
   </svg>
 
   <header class="topo">
-    <!-- O sapinho faz o papel da letra "a" -->
-    <p class="nome-do-app" role="img" aria-label="Tagi">T<img src="imagens/tagi-letra.svg" alt="">gi</p>
+    <!-- O sapinho faz o papel da letra "a". Tocar no nome volta ao Início -->
+    <button type="button" class="nome-do-app" data-tela="inicio" aria-label="Tagi, ir para o Início">T<img src="imagens/tagi-letra.svg" alt="">gi</button>
+    <!-- No celular, os lembretes ficam aqui em cima. No computador, no menu -->
+    <button type="button" id="sino" data-tela="lembretes" aria-label="Lembretes"><svg class="icone" aria-hidden="true"><use href="#icone-sino"></use></svg><span class="numero-lembretes" hidden></span></button>
     <button type="button" id="ajuda" data-tela="tutorial" aria-label="Tutorial">?</button>
   </header>
 
@@ -1139,7 +1144,7 @@
   <nav class="menu" aria-label="Menu principal">
     <button type="button" data-tela="inicio" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#icone-casa"></use></svg>Início</button>
     <button type="button" data-tela="candidaturas"><svg class="icone" aria-hidden="true"><use href="#icone-maleta"></use></svg>Vagas</button>
-    <button type="button" data-tela="lembretes"><svg class="icone" aria-hidden="true"><use href="#icone-sino"></use></svg>Lembretes</button>
+    <button type="button" data-tela="lembretes"><svg class="icone" aria-hidden="true"><use href="#icone-sino"></use></svg>Lembretes<span class="numero-lembretes" hidden></span></button>
     <button type="button" data-tela="apresentacoes"><svg class="icone" aria-hidden="true"><use href="#icone-lapis"></use></svg>Textos</button>
     <button type="button" data-tela="treino"><svg class="icone" aria-hidden="true"><use href="#icone-microfone"></use></svg>Treino</button>
     <button type="button" data-tela="metas"><svg class="icone" aria-hidden="true"><use href="#icone-bandeira"></use></svg>Metas</button>

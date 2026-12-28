@@ -1,7 +1,7 @@
 // Navegação: mostra uma tela por vez
 
-// 1. Pegamos na página os botões do menu, o "?" do topo e todas as telas
-const botoes = document.querySelectorAll(".menu button, #ajuda");
+// 1. Pegamos na página os botões do menu, o sino e o "?" do topo e todas as telas
+const botoes = document.querySelectorAll(".menu button, #sino, #ajuda");
 const telas = document.querySelectorAll(".tela");
 
 // 2. Recebe o id de uma tela, mostra essa tela e esconde as outras

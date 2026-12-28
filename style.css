@@ -440,6 +440,7 @@ main #tagi {
 /* Botões do conteúdo */
 main button,
 #ajuda,
+#sino,
 #entrada button,
 #pular-abertura {
   min-height: 44px;
@@ -1412,21 +1413,91 @@ main .mosquinha {
   gap: 12px;
 }
 
-/* Seis botões no menu do celular */
+/* No celular, o verde fica só atrás do ícone, e o nome vem embaixo */
 @media (max-width: 899px) {
-  .menu {
-    padding: 6px 2px;
+  .menu [data-tela="lembretes"] {
+    display: none; /* aqui, os lembretes ficam no sino do topo */
   }
 
   .menu button {
     min-width: 0;
-    font-size: 11.5px;
+    gap: 3px;
+  }
+
+  .menu button[aria-current="page"] {
+    background: none;
+  }
+
+  .menu .icone {
+    box-sizing: content-box;
+    padding: 4px 17px;
+    border-radius: 15px;
+    transition: background-color 0.2s;
+  }
+
+  .menu [aria-current="page"] .icone {
+    background: var(--verde);
+  }
+}
+
+/* O sino e o "?" ficam juntos, na ponta do topo */
+#sino {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border-radius: 50%;
+}
+
+#sino[aria-current] {
+  background: var(--verde);
+}
+
+#sino + #ajuda {
+  margin-left: 0;
+}
+
+.numero-lembretes {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--rosa-forte);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+#sino .numero-lembretes {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+@media (min-width: 900px) {
+  #sino {
+    display: none; /* no computador, Lembretes está no menu */
+  }
+
+  #sino + #ajuda {
+    margin-left: auto;
   }
 }
 
 /* O nome do app, com o sapinho no lugar da letra "a" */
 .nome-do-app {
   display: flex;
+  align-items: flex-start;
+  min-height: 44px; /* área boa para o toque */
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
   font-size: 30px;
   line-height: 1;
 }
@@ -2530,4 +2601,57 @@ main .salva button.principal {
 
 [aria-invalid="true"] {
   border-color: #a02f55;
+}
+
+/* Detalhes que deixam o app mais gostoso de usar */
+
+/* Botões: a cor muda aos poucos, e o botão afunda um pouquinho no toque */
+button,
+#lista-sites a {
+  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Partes que abrem e fecham: a altura cresce aos poucos.
+   Navegador que ainda não conhece isso abre de uma vez */
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords; /* deixa animar até a altura "auto" */
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    overflow-clip-margin: 6px; /* não corta o contorno do campo selecionado */
+    transition: height 0.25s ease-out, content-visibility 0.25s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Barra de rolagem fina e verde, só em aparelhos com mouse */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #7fc598 transparent;
+  }
+}
+
+/* Para quem pede menos movimento no aparelho */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .menu .icone,
+  #lista-sites a,
+  details::details-content {
+    transition: none;
+  }
+
+  button:active {
+    transform: none;
+  }
 }

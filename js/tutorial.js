@@ -39,7 +39,7 @@ const ASSUNTOS = [
     id: "lembretes",
     nome: "Lembretes",
     passos: [
-      { tela: "lembretes", alvo: "#novo-lembrete", texto: "Dê um nome, escolha o dia e, se quiser, ligue o lembrete a uma vaga." },
+      { tela: "lembretes", alvo: "#novo-lembrete", texto: "No celular, os lembretes ficam no sino do topo. Dê um nome, escolha o dia e, se quiser, ligue o lembrete a uma vaga." },
       { tela: "lembretes", alvo: "#lembretes h1", texto: "Eles ficam em ordem de data. Os de hoje e os atrasados ganham destaque." },
     ],
   },

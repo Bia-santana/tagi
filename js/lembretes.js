@@ -60,6 +60,19 @@ function mostrarLembretes() {
   mostrarGrupo("Concluídos", grupos.concluidos, "concluidos");
 
   semLembretes.hidden = dados.lembretes.length > 0;
+  mostrarNumeroNoSino(grupos.hoje.length + grupos.atrasados.length);
+}
+
+// O número no sino conta os lembretes de hoje e os atrasados
+function mostrarNumeroNoSino(quantos) {
+  document.querySelectorAll(".numero-lembretes").forEach(function (numero) {
+    numero.textContent = quantos > 9 ? "9+" : quantos;
+    numero.hidden = quantos === 0;
+  });
+  const aviso = quantos > 0 ? "Lembretes, " + quantos + " para hoje ou atrasados" : "Lembretes";
+  document.querySelectorAll("#sino, .menu [data-tela='lembretes']").forEach(function (botao) {
+    botao.setAttribute("aria-label", aviso);
+  });
 }
 
 function mostrarGrupo(titulo, lembretes, classe) {
