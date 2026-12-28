@@ -14,6 +14,9 @@ const janelaSair = document.querySelector("#confirmar-sair");
 //    versao é a última cópia que ele viu, e pendente diz se há algo que ainda não subiu
 const CHAVE_CONTA = "tagi-conta";
 const SEM_INTERNET = "Sem internet. Eu guardo na conta quando ela voltar.";
+const LIMITE_DE_ESPERA = 15000; // depois disso, o app para de esperar e tenta outra vez
+const ESPERAS_PARA_TENTAR = [5000, 20000, 60000]; // cada nova tentativa espera mais
+const TAMANHO_DA_CONTA = 900000; // em letras. É o mesmo limite das regras do banco
 const ESPERA_PARA_SUBIR = 1500; // em milissegundos, para juntar várias mudanças em um envio só
 
 function lerConta() {
@@ -33,6 +36,7 @@ let nuvem = null; // a conexão com o Firebase, criada só quando for preciso
 let mudancas = 0; // conta as mudanças, para notar se algo mudou durante um envio
 let subindo = false;
 let esperaParaSubir = null;
+let tentativas = 0;
 
 // 3. Carrega a biblioteca e conecta. Quem não entra não conversa com o Firebase
 function carregarBiblioteca() {
@@ -78,6 +82,8 @@ function explicarErro(erro) {
     "auth/cancelled-popup-request": "",
     "auth/popup-blocked": "O navegador bloqueou a janela do Google. Toque em Entrar de novo.",
     "auth/network-request-failed": "Sem internet. Tente de novo quando ela voltar.",
+    "tagi/demorou": "A internet está lenta. Suas mudanças estão salvas neste aparelho, e eu tento de novo.",
+    "tagi/grande": "Seus dados ficaram grandes demais para a conta. Eles continuam salvos neste aparelho.",
   };
   const recado = recados[erro.code];
   if (recado === undefined) {
@@ -85,6 +91,25 @@ function explicarErro(erro) {
     return "Não consegui falar com a sua conta agora. Tente de novo daqui a pouco.";
   }
   return recado;
+}
+
+function criarErro(codigo) {
+  const erro = new Error(codigo);
+  erro.code = codigo;
+  return erro;
+}
+
+// Espera uma tarefa só até o limite. Vale o que acontecer primeiro: a tarefa terminar ou o tempo acabar
+function comLimite(tarefa) {
+  let relogio;
+  const tempo = new Promise(function (resolver, rejeitar) {
+    relogio = setTimeout(function () {
+      rejeitar(criarErro("tagi/demorou"));
+    }, LIMITE_DE_ESPERA);
+  });
+  return Promise.race([tarefa, tempo]).finally(function () {
+    clearTimeout(relogio);
+  });
 }
 
 // 5. Junta dois conjuntos de dados. No que for igual nos dois, vale o principal
@@ -155,8 +180,12 @@ async function compararComConta() {
       return { versao: versaoDaConta, novos: null };
     }
 
+    const texto = JSON.stringify(novos || dados);
+    if (texto.length >= TAMANHO_DA_CONTA) {
+      throw criarErro("tagi/grande");
+    }
     transacao.set(documento, {
-      dados: JSON.stringify(novos || dados),
+      dados: texto,
       versao: versaoDaConta + 1,
       atualizadoEm: firebaseTagi.serverTimestamp(),
     });
@@ -180,12 +209,13 @@ async function sincronizar() {
   subindo = true;
   const mudancasNoComeco = mudancas;
   try {
-    await conectar();
+    await comLimite(conectar());
     if (nuvem.login.currentUser?.uid !== conta.id) {
       mostrarConta("Sua entrada venceu. Saia e entre de novo para continuar guardando.");
       return;
     }
-    const resultado = await compararComConta();
+    const resultado = await comLimite(compararComConta());
+    tentativas = 0;
     const mudouNoMeio = mudancas !== mudancasNoComeco;
 
     if (resultado.novos && (mudouNoMeio || estaOcupado())) {
@@ -210,14 +240,18 @@ async function sincronizar() {
     }
   } catch (erro) {
     mostrarConta(navigator.onLine ? explicarErro(erro) : SEM_INTERNET);
+    if (erro.code !== "tagi/grande" && tentativas < ESPERAS_PARA_TENTAR.length) {
+      subirDaquiAPouco(ESPERAS_PARA_TENTAR[tentativas]);
+      tentativas += 1;
+    }
   } finally {
     subindo = false;
   }
 }
 
-function subirDaquiAPouco() {
+function subirDaquiAPouco(espera = ESPERA_PARA_SUBIR) {
   clearTimeout(esperaParaSubir);
-  esperaParaSubir = setTimeout(sincronizar, ESPERA_PARA_SUBIR);
+  esperaParaSubir = setTimeout(sincronizar, espera);
 }
 
 // 7. Entrar
@@ -320,6 +354,7 @@ if (CONFIG_FIREBASE) {
   // salvarDados avisa toda vez que algo muda
   document.addEventListener("dados-salvos", function () {
     mudancas += 1;
+    tentativas = 0;
     if (conta) {
       conta.pendente = true;
       guardarConta();

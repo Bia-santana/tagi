@@ -10,6 +10,15 @@ const resumoBackup = document.querySelector("#resumo-backup");
 // Os dados do arquivo ficam aqui até a pessoa confirmar
 let dadosDoArquivo = null;
 
+// Uma cópia do Tagi é só texto e fica bem abaixo disso. Um arquivo enorme travaria a página
+const TAMANHO_DO_ARQUIVO = 2 * 1024 * 1024; // 2 MB
+
+function arquivoGrande(arquivo) {
+  return arquivo.size > TAMANHO_DO_ARQUIVO;
+}
+
+const AVISO_ARQUIVO_GRANDE = "Este arquivo é grande demais para ser uma cópia do Tagi. Procure o que começa com tagi-copia.";
+
 // 2. Baixa um arquivo com tudo o que está salvo
 function baixarBackup() {
   const texto = JSON.stringify(dados, null, 2); // o 2 deixa o arquivo fácil de ler
@@ -124,6 +133,12 @@ function lerBackup(texto) {
 async function abrirBackup() {
   const arquivo = arquivoBackup.files[0];
   if (!arquivo) {
+    return;
+  }
+
+  if (arquivoGrande(arquivo)) {
+    arquivoBackup.value = "";
+    avisoBackup.textContent = AVISO_ARQUIVO_GRANDE;
     return;
   }
 

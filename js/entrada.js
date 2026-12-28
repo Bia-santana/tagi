@@ -54,6 +54,11 @@ arquivoDaEntrada.addEventListener("change", async function () {
   if (!arquivo) {
     return;
   }
+  if (arquivoGrande(arquivo)) {
+    arquivoDaEntrada.value = "";
+    erroDaEntrada.textContent = AVISO_ARQUIVO_GRANDE;
+    return;
+  }
   const lidos = lerBackup(await arquivo.text());
   arquivoDaEntrada.value = "";
   if (!lidos) {
