@@ -2109,3 +2109,128 @@ main .salva button.principal {
 #janela-agenda p {
   margin-top: 8px;
 }
+
+/* Campo de escolha: o toque abre a janela do Tagi, não o menu do celular */
+.escolha {
+  cursor: pointer;
+}
+
+.escolha select {
+  padding-right: 40px;
+  appearance: none;
+  background: var(--papel) url("imagens/seta.svg") no-repeat right 12px center;
+  text-overflow: ellipsis;
+  pointer-events: none; /* quem recebe o toque é a caixa em volta */
+}
+
+/* No celular, a janela sobe de baixo */
+#janela-escolha {
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  margin: auto auto 0;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  overflow-y: auto;
+}
+
+#janela-escolha[open] {
+  animation: escolha-sobe 0.22s ease-out;
+}
+
+@keyframes escolha-sobe {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.topo-escolha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.topo-escolha h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#opcoes-escolha {
+  display: grid;
+  gap: 4px;
+}
+
+#opcoes-escolha button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#opcoes-escolha button:hover {
+  background: var(--verde-suave);
+}
+
+/* A opção escolhida: verde e com o sinal de certo */
+#opcoes-escolha [aria-current] {
+  background: var(--verde);
+}
+
+#opcoes-escolha [aria-current]::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 7px;
+  border: solid var(--texto);
+  border-width: 0 0 3px 3px;
+  transform: rotate(-45deg) translate(2px, -2px);
+}
+
+#escolha-sem-vaga {
+  margin-top: 8px;
+  padding: 12px 14px 4px;
+  border-top: 1px solid var(--linha);
+}
+
+/* No computador, a janela abre junto do campo (posição em js/escolha.js) */
+@media (min-width: 900px) {
+  #janela-escolha {
+    margin: 0;
+    max-height: min(480px, 80vh);
+    padding: 12px;
+    border: 1px solid var(--borda-vaga);
+    border-radius: 16px;
+  }
+
+  #janela-escolha::backdrop {
+    background: none;
+  }
+
+  #opcoes-escolha button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #janela-escolha[open] {
+    animation: none;
+  }
+}
+
+#escolha-sem-vaga button {
+  margin: 8px 0;
+}

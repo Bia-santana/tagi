@@ -91,6 +91,7 @@ tagi/
 │   ├── treino.js        as perguntas, o cronômetro e as histórias
 │   ├── voz.js           a entrevista por voz
 │   ├── metas.js         o joguinho das metas
+│   ├── escolha.js       a janela com as opções dos campos de escolha
 │   ├── backup.js        baixa e recupera os dados
 │   ├── privacidade.js   apaga todos os dados
 │   ├── tagi.js          o pulo do sapinho

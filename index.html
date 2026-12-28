@@ -191,16 +191,20 @@
         <!-- Os campos só abrem para corrigir ou quando falta alguma informação -->
         <div id="campos-email" hidden>
           <label for="vaga-do-email">Vaga</label>
-          <select id="vaga-do-email" name="vagaDoEmail" required></select>
+          <div class="escolha" data-vagas>
+            <select id="vaga-do-email" name="vagaDoEmail" required></select>
+          </div>
 
           <label for="nova-etapa">Nova etapa</label>
-          <select id="nova-etapa" name="novaEtapa" required>
-            <option value="">Escolha a etapa</option>
-            <option>Teste</option>
-            <option>Entrevista</option>
-            <option>Aprovada</option>
-            <option>Não avançou</option>
-          </select>
+          <div class="escolha">
+            <select id="nova-etapa" name="novaEtapa" required>
+              <option value="">Escolha a etapa</option>
+              <option>Teste</option>
+              <option>Entrevista</option>
+              <option>Aprovada</option>
+              <option>Não avançou</option>
+            </select>
+          </div>
 
           <div id="area-quando" hidden>
             <p>Com um dia preenchido, o Tagi cria um lembrete.</p>
@@ -212,12 +216,14 @@
 
           <div id="area-motivo-email" hidden>
             <label for="motivo-email">O que aconteceu?</label>
-            <select id="motivo-email" name="motivoEmail">
-              <option value="">Prefiro não informar</option>
-              <option>Recusada</option>
-              <option>Não passei</option>
-              <option>Não encaixou no perfil</option>
-            </select>
+            <div class="escolha">
+              <select id="motivo-email" name="motivoEmail">
+                <option value="">Prefiro não informar</option>
+                <option>Recusada</option>
+                <option>Não passei</option>
+                <option>Não encaixou no perfil</option>
+              </select>
+            </div>
           </div>
 
         </div>
@@ -251,35 +257,41 @@
         <input type="text" id="empresa" name="empresa" required pattern=".*\S.*" title="Escreva o nome da empresa">
 
         <label for="etapa">Etapa</label>
-        <select id="etapa" name="etapa">
-          <option>Enviada</option>
-          <option>Teste</option>
-          <option>Entrevista</option>
-          <option>Aprovada</option>
-          <option>Não avançou</option>
-        </select>
+        <div class="escolha">
+          <select id="etapa" name="etapa">
+            <option>Enviada</option>
+            <option>Teste</option>
+            <option>Entrevista</option>
+            <option>Aprovada</option>
+            <option>Não avançou</option>
+          </select>
+        </div>
 
         <!-- Só aparece quando a etapa escolhida é "Não avançou" -->
         <div id="area-motivo" hidden>
           <label for="motivo">O que aconteceu?</label>
-          <select id="motivo" name="motivo">
-            <option value="">Prefiro não informar</option>
-            <option>Recusada</option>
-            <option>Não passei</option>
-            <option>Não encaixou no perfil</option>
-          </select>
+          <div class="escolha">
+            <select id="motivo" name="motivo">
+              <option value="">Prefiro não informar</option>
+              <option>Recusada</option>
+              <option>Não passei</option>
+              <option>Não encaixou no perfil</option>
+            </select>
+          </div>
         </div>
 
         <label for="data-envio">Data de envio</label>
         <input type="date" id="data-envio" name="dataEnvio" required>
 
         <label for="modelo">Modelo</label>
-        <select id="modelo" name="modelo">
-          <option value="">Não sei</option>
-          <option>Remoto</option>
-          <option>Híbrido</option>
-          <option>Presencial</option>
-        </select>
+        <div class="escolha">
+          <select id="modelo" name="modelo">
+            <option value="">Não sei</option>
+            <option>Remoto</option>
+            <option>Híbrido</option>
+            <option>Presencial</option>
+          </select>
+        </div>
 
         <label for="bolsa">Bolsa em reais (opcional)</label>
         <input type="number" id="bolsa" name="bolsa" min="0" step="0.01">
@@ -320,13 +332,15 @@
       <!-- A função filtrarPorEtapa usa a opção escolhida aqui -->
       <div class="filtro">
         <label for="filtro-etapa">Mostrar etapa</label>
-        <select id="filtro-etapa">
-          <option>Todas</option>
-          <option>Enviada</option>
-          <option>Teste</option>
-          <option>Entrevista</option>
-          <option>Aprovada</option>
-        </select>
+        <div class="escolha">
+          <select id="filtro-etapa">
+            <option>Todas</option>
+            <option>Enviada</option>
+            <option>Teste</option>
+            <option>Entrevista</option>
+            <option>Aprovada</option>
+          </select>
+        </div>
       </div>
 
       <div class="vazio" id="sem-vagas">
@@ -363,7 +377,9 @@
         <input type="time" id="hora-lembrete" name="hora">
 
         <label for="vaga-lembrete">Vaga (opcional)</label>
-        <select id="vaga-lembrete" name="candidaturaId"></select>
+        <div class="escolha" data-vagas>
+          <select id="vaga-lembrete" name="candidaturaId"></select>
+        </div>
 
         <div class="acoes">
           <button type="submit" class="principal">Salvar</button>
@@ -413,11 +429,15 @@
       <div class="escolhas">
         <div>
           <label for="escolher-modelo">Tipo de texto</label>
-          <select id="escolher-modelo"></select>
+          <div class="escolha">
+            <select id="escolher-modelo"></select>
+          </div>
         </div>
         <div>
           <label for="vaga-do-texto">Para a vaga</label>
-          <select id="vaga-do-texto"></select>
+          <div class="escolha" data-vagas>
+            <select id="vaga-do-texto"></select>
+          </div>
         </div>
       </div>
 
@@ -441,7 +461,9 @@
               <label for="destaque">O que ela deve destacar? (opcional)</label>
               <input type="text" id="destaque" maxlength="200" placeholder="Ex.: gosto de ajudar as pessoas">
               <label for="ia-dos-textos">Qual IA você usa?</label>
-              <select id="ia-dos-textos" class="escolher-ia"></select>
+              <div class="escolha">
+                <select id="ia-dos-textos" class="escolher-ia"></select>
+              </div>
               <div class="acoes">
                 <button type="button" id="copiar-pedido">Copiar pedido</button>
                 <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
@@ -598,17 +620,19 @@
       <form id="form-buscar" class="escolhas">
         <div>
           <label for="area">Área</label>
-          <select id="area" name="area">
-            <option>Suporte de TI</option>
-            <option>Desenvolvimento</option>
-            <option>Dados</option>
-            <option>Testes de software</option>
-            <option>Design</option>
-            <option>Marketing</option>
-            <option>Administração</option>
-            <option>Recursos humanos</option>
-            <option>Engenharia</option>
-          </select>
+          <div class="escolha">
+            <select id="area" name="area">
+              <option>Suporte de TI</option>
+              <option>Desenvolvimento</option>
+              <option>Dados</option>
+              <option>Testes de software</option>
+              <option>Design</option>
+              <option>Marketing</option>
+              <option>Administração</option>
+              <option>Recursos humanos</option>
+              <option>Engenharia</option>
+            </select>
+          </div>
         </div>
         <div>
           <label for="outra-area">Outra área (opcional)</label>
@@ -616,21 +640,23 @@
         </div>
         <div>
           <label for="lugar">Onde</label>
-          <select id="lugar" name="lugar">
-            <option value="">Brasil todo</option>
-            <option>Remoto</option>
-            <option>São Paulo</option>
-            <option>Rio de Janeiro</option>
-            <option>Belo Horizonte</option>
-            <option>Brasília</option>
-            <option>Campinas</option>
-            <option>Curitiba</option>
-            <option>Florianópolis</option>
-            <option>Fortaleza</option>
-            <option>Porto Alegre</option>
-            <option>Recife</option>
-            <option>Salvador</option>
-          </select>
+          <div class="escolha">
+            <select id="lugar" name="lugar">
+              <option value="">Brasil todo</option>
+              <option>Remoto</option>
+              <option>São Paulo</option>
+              <option>Rio de Janeiro</option>
+              <option>Belo Horizonte</option>
+              <option>Brasília</option>
+              <option>Campinas</option>
+              <option>Curitiba</option>
+              <option>Florianópolis</option>
+              <option>Fortaleza</option>
+              <option>Porto Alegre</option>
+              <option>Recife</option>
+              <option>Salvador</option>
+            </select>
+          </div>
         </div>
       </form>
 
@@ -779,7 +805,9 @@
 
           <div id="area-historia-da-pergunta">
             <label for="historia-da-pergunta">Usar uma das minhas histórias</label>
-            <select id="historia-da-pergunta"></select>
+            <div class="escolha">
+              <select id="historia-da-pergunta"></select>
+            </div>
             <div id="historia-escolhida" class="historia"></div>
           </div>
 
@@ -838,7 +866,9 @@
         <div class="escolhas">
           <div>
             <label for="vaga-do-treino">Entrevista para qual vaga?</label>
-            <select id="vaga-do-treino"></select>
+            <div class="escolha" data-vagas>
+              <select id="vaga-do-treino"></select>
+            </div>
           </div>
         </div>
 
@@ -901,7 +931,9 @@
             <h2>Ou converse direto com a sua IA</h2>
             <p>Ela faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
             <label for="ia-do-treino">Qual IA você usa?</label>
-            <select id="ia-do-treino" class="escolher-ia"></select>
+            <div class="escolha">
+              <select id="ia-do-treino" class="escolher-ia"></select>
+            </div>
             <div class="acoes">
               <button type="button" id="copiar-entrevista">Copiar pedido</button>
               <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
@@ -951,6 +983,19 @@
     </section>
 
     <!-- Fica fora das telas porque Textos e Treino usam a mesma janela -->
+    <!-- Opções dos campos de escolha: uma janela só, para todas as telas -->
+    <dialog id="janela-escolha" aria-labelledby="titulo-escolha">
+      <div class="topo-escolha">
+        <h2 id="titulo-escolha"></h2>
+        <button type="button" id="fechar-escolha">Fechar</button>
+      </div>
+      <div id="opcoes-escolha"></div>
+      <div id="escolha-sem-vaga" hidden>
+        <p>Você ainda não cadastrou nenhuma vaga. Quando cadastrar, ela aparece aqui.</p>
+        <button type="button" id="escolha-cadastrar">Cadastrar uma vaga</button>
+      </div>
+    </dialog>
+
     <dialog id="aviso-ia" aria-labelledby="titulo-aviso-ia">
       <h2 id="titulo-aviso-ia">O pedido leva dados seus</h2>
       <p>Ele pode ter seu nome, curso, cidade, habilidades, projeto, link, a vaga e as respostas do treino. Ao colar em uma IA, esses dados vão para o site dela.</p>
@@ -1000,6 +1045,7 @@
   <script src="js/treino.js"></script>
   <script src="js/voz.js"></script>
   <script src="js/metas.js"></script>
+  <script src="js/escolha.js"></script>
   <script src="js/backup.js"></script>
   <script src="js/privacidade.js"></script>
   <script src="js/tagi.js"></script>
