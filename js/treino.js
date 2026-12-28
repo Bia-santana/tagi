@@ -429,7 +429,9 @@ abasTreino.forEach(function (aba) {
 });
 vagaDoTreino.addEventListener("change", mostrarPedidoEntrevista);
 document.querySelector("#copiar-entrevista").addEventListener("click", function () {
-  copiar(pedidoEntrevista, avisoEntrevista, "Pedido copiado! Agora abra a sua IA e cole.");
+  avisarAntesDaIA(function () {
+    copiar(pedidoEntrevista, avisoEntrevista, "Pedido copiado! Agora abra a sua IA e cole.");
+  });
 });
 botaoTempo.addEventListener("click", function () {
   if (intervalo) {

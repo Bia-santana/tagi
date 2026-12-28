@@ -41,3 +41,27 @@ escolhasDeIA.forEach(function (select) {
 });
 
 mostrarIA();
+
+// 5. Antes do primeiro pedido, avisa que os dados vão para outro site.
+//    aoContinuar é a função que roda se a pessoa concordar
+const janelaIA = document.querySelector("#aviso-ia");
+let aoContinuarComIA = null;
+
+function avisarAntesDaIA(aoContinuar) {
+  if (dados.avisoIA) {
+    aoContinuar();
+    return;
+  }
+  aoContinuarComIA = aoContinuar;
+  janelaIA.showModal();
+}
+
+document.querySelector("#nao-ia").addEventListener("click", function () {
+  janelaIA.close();
+});
+document.querySelector("#sim-ia").addEventListener("click", function () {
+  dados.avisoIA = true; // já entendeu, então não perguntamos de novo
+  avisoErro.hidden = salvarDados();
+  janelaIA.close();
+  aoContinuarComIA();
+});

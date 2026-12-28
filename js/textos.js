@@ -240,7 +240,9 @@ botaoCopiar.addEventListener("click", function () {
   copiar(textoPronto, avisoCopia, "Texto copiado! Agora é só colar.");
 });
 botaoCopiarPedido.addEventListener("click", function () {
-  copiar(pedidoIA, avisoPedido, "Pedido copiado! Agora abra a sua IA e cole.");
+  avisarAntesDaIA(function () {
+    copiar(pedidoIA, avisoPedido, "Pedido copiado! Agora abra a sua IA e cole.");
+  });
 });
 formPerfil.addEventListener("input", guardarPerfil);
 formPerfil.addEventListener("submit", function (evento) {

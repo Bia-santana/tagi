@@ -1,4 +1,12 @@
 /* Cores do app: para mudar o visual inteiro, troque só estes valores */
+/* A fonte fica junto com o app, para não pedir nada a outro site */
+@font-face {
+  font-family: Nunito;
+  src: url("fontes/nunito.woff2") format("woff2");
+  font-weight: 200 1000; /* um arquivo só para todos os pesos */
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --papel: #ffffff;        /* fundo da página, topo e menu */
@@ -1200,4 +1208,21 @@ details > div {
   .coluna {
     height: 160px;
   }
+}
+
+/* Textos para ler com calma: linhas curtas e espaço entre os assuntos */
+.leitura {
+  max-width: 640px;
+}
+
+.leitura h2 {
+  margin-top: 20px;
+}
+
+.leitura h2:first-child {
+  margin-top: 0;
+}
+
+.leitura .acoes {
+  margin-top: 16px;
 }

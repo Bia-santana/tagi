@@ -28,6 +28,7 @@ O nome vem de "es**tági**o" 🐸
 - Banco de histórias reais para usar nas respostas
 - Início com o próximo lembrete, as vagas enviadas por semana e o atalho para o treino
 - Backup em um arquivo, para baixar e recuperar os dados
+- Página de privacidade, com botão para apagar tudo, e aviso antes de levar dados para uma IA
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -50,7 +51,7 @@ O nome vem de "es**tági**o" 🐸
 - **CSS**, para as cores e a adaptação a cada tamanho de tela
 - **JavaScript puro**, sem framework, para a troca de telas e o cadastro de vagas
 
-Os dados ficam salvos no próprio navegador, com `localStorage`.
+Os dados ficam salvos no próprio navegador, com `localStorage`. O app não envia nada sozinho para outros sites, e até a fonte [Nunito](https://github.com/googlefonts/nunito) fica junto com ele (licença em `fontes/`).
 
 ## 🚀 Como abrir
 
@@ -77,9 +78,11 @@ tagi/
 │   ├── ia.js            abre a IA que a pessoa já usa
 │   ├── treino.js        as perguntas, o cronômetro e as histórias
 │   ├── backup.js        baixa e recupera os dados
+│   ├── privacidade.js   apaga todos os dados
 │   ├── tagi.js          o pulo do sapinho
 │   ├── app.js           a troca de telas
 │   └── inicio.js        os quadros da tela inicial
+├── fontes/       a fonte Nunito e a licença dela
 └── imagens/
     ├── capa.svg  a capa deste README
     └── tagi.svg  o mascote
