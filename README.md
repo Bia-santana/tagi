@@ -29,6 +29,7 @@ O nome vem de "es**tági**o" 🐸
 - Início com o próximo lembrete, as vagas enviadas por semana e o atalho para o treino
 - Backup em um arquivo, para baixar e recuperar os dados
 - Página de privacidade, com botão para apagar tudo, e aviso antes de levar dados para uma IA
+- Metas da semana em forma de jogo: cada vaga ou treino vira uma mosquinha para o Tagi pegar
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -77,6 +78,7 @@ tagi/
 │   ├── buscar.js        monta os links dos sites de vagas
 │   ├── ia.js            abre a IA que a pessoa já usa
 │   ├── treino.js        as perguntas, o cronômetro e as histórias
+│   ├── metas.js         o joguinho das metas
 │   ├── backup.js        baixa e recupera os dados
 │   ├── privacidade.js   apaga todos os dados
 │   ├── tagi.js          o pulo do sapinho
@@ -84,8 +86,9 @@ tagi/
 │   └── inicio.js        os quadros da tela inicial
 ├── fontes/       a fonte Nunito e a licença dela
 └── imagens/
-    ├── capa.svg  a capa deste README
-    └── tagi.svg  o mascote
+    ├── capa.svg   a capa deste README
+    ├── enfeites/  o mascote com os prêmios do jogo
+    └── tagi.svg   o mascote
 ```
 
 ## 📚 O que aprendi

@@ -301,6 +301,10 @@ function salvarFormulario(evento) {
     dados.candidaturas.unshift(vaga); // a mais nova fica no topo
   }
 
+  if (!idEmEdicao) {
+    chamarMosquinha(0); // 0 é a missão de enviar candidaturas
+  }
+
   // Lê a caixinha antes de fechar, porque ela só vale para vaga nova
   const querLembrete = !idEmEdicao && campos.acompanhar.checked;
 

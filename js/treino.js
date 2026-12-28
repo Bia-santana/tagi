@@ -77,6 +77,7 @@ function sortearPergunta(perguntas) {
 //    Assim, nenhuma se repete antes de todas aparecerem
 let rodada = [];
 let perguntaAtual = null;
+let jaContou = false; // cada pergunta mostrada vale uma mosquinha só
 
 function mostrarProximaPergunta() {
   let faltam = rodada.filter(function (pergunta) {
@@ -99,6 +100,7 @@ function mostrarProximaPergunta() {
   textoPergunta.textContent = perguntaAtual.texto;
   campoResposta.value = perguntaAtual.resposta;
   avisoNota.textContent = "";
+  jaContou = false;
   zerarTempo();
   mostrarNota();
   mostrarHistoriaDaPergunta();
@@ -181,6 +183,11 @@ function marcarNota(nota) {
   }
 
   avisoNota.textContent = RECADOS[nota];
+  if (!jaContou) {
+    chamarMosquinha(1); // 1 é a missão de treinar
+    jaContou = true;
+    avisoNota.textContent += " Chegou uma mosquinha em Metas.";
+  }
   mostrarNota();
   guardarPerguntas();
 }

@@ -11,6 +11,7 @@
 
   <!-- Desenhos dos ícones. Ficam escondidos aqui, e o <use> mostra cada um onde precisamos -->
   <svg hidden>
+    <symbol id="icone-bandeira" viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/></symbol>
     <symbol id="icone-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="icone-maleta" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol>
     <symbol id="icone-sino" viewBox="0 0 24 24"><path d="M6 16v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
@@ -97,6 +98,12 @@
             <h2>Treino de entrevista</h2>
             <p id="frase-treino"></p>
             <button type="button" data-tela="treino">Treinar agora</button>
+          </div>
+
+          <div class="quadro">
+            <h2>Metas da semana</h2>
+            <p id="frase-metas"></p>
+            <button type="button" data-tela="metas">Ver metas</button>
           </div>
 
           <div class="quadro">
@@ -427,11 +434,63 @@
       </div>
     </section>
 
+    <section class="tela" id="metas" hidden>
+      <h1>Metas da semana</h1>
+      <p>Cada passo na busca vira uma mosquinha. O Tagi adora.</p>
+
+      <div class="colunas">
+        <div>
+          <div class="quadro">
+            <div class="placar">
+              <h2 id="nome-nivel"></h2>
+              <strong id="total-pontos"></strong>
+            </div>
+            <div class="barra"><span id="barra-nivel"></span></div>
+            <p id="frase-premio"></p>
+
+            <div id="lagoa">
+              <svg class="brejo" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M-400 150Q160 118 720 150V200H-400z" fill="#c9ead7"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M42 172h30M250 166h34M226 186h18"/></g><path d="M36 200V112" stroke="#5fae7b" stroke-width="4" stroke-linecap="round"/><rect x="30" y="80" width="12" height="32" rx="6" fill="#a8674f"/><path d="M54 200V134" stroke="#5fae7b" stroke-width="4" stroke-linecap="round"/><rect x="48" y="108" width="12" height="26" rx="6" fill="#a8674f"/><path d="M284 200V122" stroke="#5fae7b" stroke-width="4" stroke-linecap="round"/><rect x="278" y="92" width="12" height="30" rx="6" fill="#a8674f"/></svg>
+              <svg class="folha-do-jogo" viewBox="0 0 120 60" aria-hidden="true"><ellipse cx="60" cy="35" rx="56" ry="22" fill="#4a9d68"/><path d="M60 30L108 17A56 22 0 1 1 82 10z" fill="#6cc48a"/></svg>
+              <img id="sapinho-do-jogo" src="imagens/enfeites/nenhum.svg" alt="Tagi, o sapinho">
+              <div id="lingua" hidden></div>
+              <div id="mosquinhas"></div>
+            </div>
+            <p id="aviso-jogo" role="status"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="quadro">
+            <h2>Missões</h2>
+            <ul id="lista-missoes"></ul>
+            <p>Vagas novas e treinos contam sozinhos. Pode descansar: seus pontos não somem.</p>
+          </div>
+
+          <div class="quadro">
+            <h2>Enfeites do Tagi</h2>
+            <div id="lista-enfeites"></div>
+          </div>
+
+          <details>
+            <summary>Ajustar minhas metas</summary>
+            <div>
+              <p>Quantas vezes por semana?</p>
+              <div id="lista-ajustes"></div>
+              <button type="button" id="desfazer-passo">Desfazer o último passo</button>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- O metas.js copia este desenho para cada mosquinha -->
+      <template id="modelo-mosquinha"><button type="button" class="mosquinha"><svg viewBox="0 0 44 44" aria-hidden="true"><g class="asas" fill="#fff" stroke="#9cc4ae" stroke-width="1.5"><ellipse cx="15" cy="15" rx="9" ry="6" transform="rotate(35 15 15)"/><ellipse cx="29" cy="15" rx="9" ry="6" transform="rotate(-35 29 15)"/></g><ellipse cx="22" cy="25" rx="8" ry="9" fill="#17452c"/><circle cx="18.5" cy="21" r="2.6" fill="#fff"/><circle cx="25.5" cy="21" r="2.6" fill="#fff"/></svg></button></template>
+    </section>
+
     <section class="tela" id="privacidade" data-menu="inicio" hidden>
       <h1>Privacidade</h1>
       <div class="leitura">
         <h2>O que o Tagi guarda</h2>
-        <p>As vagas, os lembretes, os textos, o seu perfil, as respostas do treino e as suas histórias. É só o que você digita ou marca no app.</p>
+        <p>As vagas, os lembretes, os textos, o seu perfil, as respostas do treino, as suas histórias e os pontos das metas. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
         <p>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
@@ -455,7 +514,7 @@
 
       <dialog id="confirmar-apagar" aria-labelledby="titulo-apagar">
         <h2 id="titulo-apagar">Apagar todos os seus dados?</h2>
-        <p>Vagas, lembretes, textos, perfil, respostas e histórias serão apagados. Não dá para desfazer.</p>
+        <p>Vagas, lembretes, textos, perfil, respostas, histórias e pontos serão apagados. Não dá para desfazer.</p>
         <p>Se quiser guardar uma cópia, cancele e baixe o backup no Início.</p>
         <div class="acoes">
           <button type="button" id="nao-apagar">Cancelar</button>
@@ -662,6 +721,7 @@
     <button type="button" data-tela="lembretes"><svg class="icone" aria-hidden="true"><use href="#icone-sino"></use></svg>Lembretes</button>
     <button type="button" data-tela="apresentacoes"><svg class="icone" aria-hidden="true"><use href="#icone-lapis"></use></svg>Textos</button>
     <button type="button" data-tela="treino"><svg class="icone" aria-hidden="true"><use href="#icone-microfone"></use></svg>Treino</button>
+    <button type="button" data-tela="metas"><svg class="icone" aria-hidden="true"><use href="#icone-bandeira"></use></svg>Metas</button>
   </nav>
 
   <!-- A ordem importa: dados.js vem antes de quem usa os dados -->
@@ -674,6 +734,7 @@
   <script src="js/ia.js"></script>
   <script src="js/buscar.js"></script>
   <script src="js/treino.js"></script>
+  <script src="js/metas.js"></script>
   <script src="js/backup.js"></script>
   <script src="js/privacidade.js"></script>
   <script src="js/tagi.js"></script>

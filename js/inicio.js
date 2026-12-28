@@ -132,6 +132,7 @@ function mostrarInicio() {
   mostrarEtapas();
   mostrarProximoLembrete();
   mostrarAtalhoTreino();
+  mostrarAtalhoMetas();
 }
 
 // 8. Atalho para cadastrar a primeira vaga

@@ -38,6 +38,27 @@ function dataCerta(data) {
   return /^\d{4}-\d{2}-\d{2}$/.test(data);
 }
 
+// O jogo só aceita números. O que não for número vira o valor inicial
+function lerJogo(jogo) {
+  const lido = jogo || {};
+  const passos = Array.isArray(lido.passos) ? lido.passos : [];
+  const alvos = Array.isArray(lido.alvos) ? lido.alvos : [];
+  return {
+    passos: passos.filter(Boolean).map(function (passo) {
+      return {
+        missao: Number(passo.missao) || 0,
+        dia: String(passo.dia || ""),
+        pontos: Number(passo.pontos) || 0,
+        bonus: Number(passo.bonus) || 0,
+      };
+    }),
+    alvos: ALVOS_INICIAIS.map(function (inicial, missao) {
+      return Number(alvos[missao]) || inicial;
+    }),
+    enfeite: String(lido.enfeite || "nenhum"),
+  };
+}
+
 // Transforma o texto do arquivo em dados, ou devolve null se não for um backup do Tagi
 function lerBackup(texto) {
   let lido;
@@ -59,6 +80,7 @@ function lerBackup(texto) {
     historias: lido.historias || [],
     perfil: {},
     ia: String(lido.ia || ""),
+    jogo: lerJogo(lido.jogo),
   };
 
   const tudoCerto =
