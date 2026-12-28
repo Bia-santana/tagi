@@ -1,0 +1,48 @@
+// Avisos dos formulários: quando falta algo, o recado aparece embaixo do campo,
+// no lugar do balão do navegador
+
+function textoDoAviso(campo) {
+  if (campo.validity.valueMissing) {
+    return "Preencha este campo.";
+  }
+  if (campo.validity.typeMismatch && campo.type === "url") {
+    return "Cole o link inteiro, começando com https://";
+  }
+  return campo.validationMessage; // os outros casos, com o texto do navegador
+}
+
+function tirarAviso(campo) {
+  const aviso = document.getElementById("aviso-" + campo.id);
+  if (aviso) {
+    aviso.remove();
+    campo.removeAttribute("aria-invalid");
+    campo.removeAttribute("aria-describedby");
+  }
+}
+
+// O navegador avisa com o evento "invalid", que não sobe pela página. Por isso o true no fim
+document.addEventListener("invalid", function (evento) {
+  const campo = evento.target;
+  evento.preventDefault(); // não mostra o balão
+  tirarAviso(campo);
+
+  const aviso = criarElemento("p", textoDoAviso(campo), "aviso-campo");
+  aviso.id = "aviso-" + campo.id;
+  campo.setAttribute("aria-invalid", "true");
+  campo.setAttribute("aria-describedby", aviso.id);
+  (campo.closest(".escolha, .campo-tempo") || campo).after(aviso);
+
+  // Leva para o primeiro campo com problema
+  if (campo === campo.form.querySelector("input:invalid, select:invalid, textarea:invalid")) {
+    campo.focus();
+  }
+}, true);
+
+document.addEventListener("input", function (evento) {
+  tirarAviso(evento.target);
+});
+
+// Ao abrir o formulário de novo, os avisos antigos somem
+document.addEventListener("reset", function (evento) {
+  Array.from(evento.target.elements).forEach(tirarAviso);
+});

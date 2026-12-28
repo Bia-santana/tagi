@@ -33,7 +33,7 @@ function abrirEscolha(select) {
 
   select.focus({ preventScroll: true }); // ao fechar, o foco volta para cá
   janelaEscolha.showModal();
-  posicionarEscolha(select);
+  posicionarJanela(janelaEscolha, select);
 
   const atual = opcoesEscolha.querySelector("[aria-current]") || opcoesEscolha.firstElementChild;
   if (atual) {
@@ -41,19 +41,20 @@ function abrirEscolha(select) {
   }
 }
 
-// 3. No computador, a janela abre junto do campo. No celular, o CSS põe embaixo
-function posicionarEscolha(select) {
-  janelaEscolha.removeAttribute("style");
+// 3. No computador, a janela abre junto do campo. No celular, o CSS põe embaixo.
+//    O calendário e o relógio (js/calendario.js) usam esta função também
+function posicionarJanela(janela, elemento) {
+  janela.removeAttribute("style");
   if (innerWidth < 900) {
     return;
   }
-  const campo = select.getBoundingClientRect();
-  janelaEscolha.style.width = Math.max(campo.width, 300) + "px";
-  const janela = janelaEscolha.getBoundingClientRect();
-  const topo = Math.min(campo.bottom + 6, innerHeight - janela.height - 16);
-  const esquerda = Math.min(campo.left, innerWidth - janela.width - 16);
-  janelaEscolha.style.top = Math.max(16, topo) + "px";
-  janelaEscolha.style.left = Math.max(16, esquerda) + "px";
+  const campo = elemento.getBoundingClientRect();
+  janela.style.width = Math.max(campo.width, 340) + "px";
+  const tamanho = janela.getBoundingClientRect();
+  const topo = Math.min(campo.bottom + 6, innerHeight - tamanho.height - 16);
+  const esquerda = Math.min(campo.left, innerWidth - tamanho.width - 16);
+  janela.style.top = Math.max(16, topo) + "px";
+  janela.style.left = Math.max(16, esquerda) + "px";
 }
 
 // 4. Guarda a opção no <select> e avisa o resto do app que ela mudou
@@ -103,18 +104,19 @@ opcoesEscolha.addEventListener("keydown", function (evento) {
   }
 });
 
-// 7. Fechar: pelo botão ou tocando fora da janela
-document.querySelector("#fechar-escolha").addEventListener("click", function () {
-  janelaEscolha.close();
-});
-
-janelaEscolha.addEventListener("click", function (evento) {
-  const janela = janelaEscolha.getBoundingClientRect();
-  const fora = evento.clientY < janela.top || evento.clientY > janela.bottom ||
-    evento.clientX < janela.left || evento.clientX > janela.right;
-  if (evento.target === janelaEscolha && fora) {
-    janelaEscolha.close();
-  }
+// 7. Fechar: pelo botão ou tocando fora. Vale para as três janelas
+document.querySelectorAll(".janela-tagi").forEach(function (janela) {
+  janela.querySelector("[data-fechar]").addEventListener("click", function () {
+    janela.close();
+  });
+  janela.addEventListener("click", function (evento) {
+    const borda = janela.getBoundingClientRect();
+    const fora = evento.clientY < borda.top || evento.clientY > borda.bottom ||
+      evento.clientX < borda.left || evento.clientX > borda.right;
+    if (evento.target === janela && fora) {
+      janela.close();
+    }
+  });
 });
 
 // 8. Sem nenhuma vaga cadastrada, leva direto para o cadastro

@@ -269,9 +269,13 @@
           <div id="area-quando" hidden>
             <p>Com um dia preenchido, o Tagi cria um lembrete.</p>
             <label for="data-email">Dia (opcional)</label>
-            <input type="date" id="data-email" name="dataEmail">
+            <div class="campo-tempo">
+              <input type="date" id="data-email" name="dataEmail">
+            </div>
             <label for="hora-email">Hora (opcional)</label>
-            <input type="time" id="hora-email" name="horaEmail">
+            <div class="campo-tempo">
+              <input type="time" id="hora-email" name="horaEmail">
+            </div>
           </div>
 
           <div id="area-motivo-email" hidden>
@@ -341,7 +345,9 @@
         </div>
 
         <label for="data-envio">Data de envio</label>
-        <input type="date" id="data-envio" name="dataEnvio" required>
+        <div class="campo-tempo">
+          <input data-atalhos="passado" type="date" id="data-envio" name="dataEnvio" required>
+        </div>
 
         <label for="modelo">Modelo</label>
         <div class="escolha">
@@ -431,10 +437,14 @@
         <input type="text" id="titulo-lembrete" name="titulo" required pattern=".*\S.*" title="Escreva o que você precisa fazer">
 
         <label for="data-lembrete">Dia</label>
-        <input type="date" id="data-lembrete" name="data" required>
+        <div class="campo-tempo">
+          <input type="date" id="data-lembrete" name="data" required>
+        </div>
 
         <label for="hora-lembrete">Hora (opcional)</label>
-        <input type="time" id="hora-lembrete" name="hora">
+        <div class="campo-tempo">
+          <input type="time" id="hora-lembrete" name="hora">
+        </div>
 
         <label for="vaga-lembrete">Vaga (opcional)</label>
         <div class="escolha" data-vagas>
@@ -1045,15 +1055,60 @@
 
     <!-- Fica fora das telas porque Textos e Treino usam a mesma janela -->
     <!-- Opções dos campos de escolha: uma janela só, para todas as telas -->
-    <dialog id="janela-escolha" aria-labelledby="titulo-escolha">
+    <dialog id="janela-escolha" class="janela-tagi" aria-labelledby="titulo-escolha">
       <div class="topo-escolha">
         <h2 id="titulo-escolha"></h2>
-        <button type="button" id="fechar-escolha">Fechar</button>
+        <button type="button" data-fechar>Fechar</button>
       </div>
       <div id="opcoes-escolha"></div>
       <div id="escolha-sem-vaga" hidden>
         <p>Você ainda não cadastrou nenhuma vaga. Quando cadastrar, ela aparece aqui.</p>
         <button type="button" id="escolha-cadastrar">Cadastrar uma vaga</button>
+      </div>
+    </dialog>
+
+    <!-- Calendário e relógio, também um de cada para todas as telas -->
+    <dialog id="janela-data" class="janela-tagi" aria-labelledby="titulo-data">
+      <div class="topo-escolha">
+        <h2 id="titulo-data"></h2>
+        <button type="button" data-fechar>Fechar</button>
+      </div>
+      <div id="atalhos-data"></div>
+      <div class="topo-do-mes">
+        <button type="button" id="mes-anterior" aria-label="Mês anterior"><span class="seta-mes"></span></button>
+        <p id="nome-do-mes" aria-live="polite"></p>
+        <button type="button" id="mes-seguinte" aria-label="Próximo mês"><span class="seta-mes"></span></button>
+      </div>
+      <table aria-labelledby="nome-do-mes">
+        <thead>
+          <tr>
+            <th scope="col" abbr="domingo">D</th>
+            <th scope="col" abbr="segunda">S</th>
+            <th scope="col" abbr="terça">T</th>
+            <th scope="col" abbr="quarta">Q</th>
+            <th scope="col" abbr="quinta">Q</th>
+            <th scope="col" abbr="sexta">S</th>
+            <th scope="col" abbr="sábado">S</th>
+          </tr>
+        </thead>
+        <tbody id="dias-do-mes"></tbody>
+      </table>
+      <button type="button" id="limpar-data">Tirar a data</button>
+    </dialog>
+
+    <dialog id="janela-hora" class="janela-tagi" aria-labelledby="titulo-hora">
+      <div class="topo-escolha">
+        <h2 id="titulo-hora"></h2>
+        <button type="button" data-fechar>Fechar</button>
+      </div>
+      <p id="hora-escolhida" aria-live="polite"></p>
+      <h3 id="rotulo-hora">Hora</h3>
+      <div id="opcoes-hora" class="numeros" role="group" aria-labelledby="rotulo-hora"></div>
+      <h3 id="rotulo-minuto">Minutos</h3>
+      <div id="opcoes-minuto" class="numeros" role="group" aria-labelledby="rotulo-minuto"></div>
+      <div class="acoes">
+        <button type="button" id="limpar-hora">Tirar a hora</button>
+        <button type="button" id="pronto-hora" class="principal">Pronto</button>
       </div>
     </dialog>
 
@@ -1107,6 +1162,8 @@
   <script src="js/voz.js"></script>
   <script src="js/metas.js"></script>
   <script src="js/escolha.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/avisos.js"></script>
   <script src="js/backup.js"></script>
   <script src="js/privacidade.js"></script>
   <script src="js/tagi.js"></script>

@@ -93,6 +93,8 @@ tagi/
 │   ├── voz.js           a entrevista por voz
 │   ├── metas.js         o joguinho das metas
 │   ├── escolha.js       a janela com as opções dos campos de escolha
+│   ├── calendario.js    o calendário e o relógio
+│   ├── avisos.js        os recados embaixo dos campos
 │   ├── backup.js        baixa e recupera os dados
 │   ├── privacidade.js   apaga todos os dados
 │   ├── tagi.js          o pulo do sapinho
