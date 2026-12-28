@@ -1103,3 +1103,101 @@ details > div {
 .colunas details {
   max-width: none;
 }
+
+/* Início: cada quadro junta um assunto */
+.quadro {
+  display: grid;
+  gap: 8px;
+  padding: 20px 16px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+}
+
+.quadro > button {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.numero-grande {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+
+.numero-grande strong {
+  color: var(--texto);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+#titulo-proximo {
+  color: var(--texto);
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Uma coluna para cada semana */
+#semanas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#semanas li {
+  display: grid;
+  gap: 4px;
+  color: var(--texto-suave);
+  font-size: 13px;
+  text-align: center;
+}
+
+#semanas strong {
+  color: var(--texto);
+  font-size: 15px;
+}
+
+.coluna {
+  display: flex;
+  align-items: flex-end; /* a parte cheia cresce de baixo para cima */
+  justify-content: center;
+  height: 96px;
+  border-bottom: 2px solid var(--linha);
+}
+
+.coluna span {
+  width: 100%;
+  max-width: 56px;
+  border-radius: 6px 6px 0 0;
+  background: var(--verde-barra);
+}
+
+#lista-etapas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-etapas li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--linha);
+}
+
+@media (min-width: 900px) {
+  .quadro {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .coluna {
+    height: 160px;
+  }
+}

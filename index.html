@@ -32,8 +32,8 @@
     <section class="tela" id="inicio">
       <div class="boas-vindas">
         <div>
-          <h1>Sua busca por estágio, num lugar só</h1>
-          <p>Aqui você vai ver seu próximo lembrete e como estão suas candidaturas.</p>
+          <h1 id="saudacao">Sua busca por estágio, num lugar só</h1>
+          <p>Veja o que vem agora e como estão suas candidaturas.</p>
           <button type="button" class="principal" data-tela="buscar">Buscar vagas</button>
         </div>
         <!-- O desenho fica aqui dentro, e não em um arquivo, para o CSS animar cada parte -->
@@ -65,6 +65,64 @@
           </svg>
         </button>
       </div>
+
+      <!-- O inicio.js preenche estes quadros com os dados salvos -->
+      <div class="colunas">
+        <div>
+          <div class="quadro" id="sem-enviadas">
+            <h2>Sua primeira vaga</h2>
+            <p>Cadastre uma vaga e acompanhe aqui quantas você já enviou.</p>
+            <button type="button" id="primeira-vaga">Adicionar vaga</button>
+          </div>
+
+          <div class="quadro" id="quadro-enviadas" hidden>
+            <p class="numero-grande"><strong id="total-enviadas"></strong> <span id="frase-semana"></span></p>
+            <h2>Vagas enviadas por semana</h2>
+            <ul id="semanas"></ul>
+          </div>
+
+          <div class="quadro" id="quadro-etapas" hidden>
+            <h2>Onde suas vagas estão agora</h2>
+            <ul id="lista-etapas"></ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="quadro">
+            <h2>Próximo lembrete</h2>
+            <p id="titulo-proximo"></p>
+            <p id="quando-proximo"></p>
+            <button type="button" data-tela="lembretes">Ver lembretes</button>
+          </div>
+
+          <div class="quadro">
+            <h2>Treino de entrevista</h2>
+            <p id="frase-treino"></p>
+            <button type="button" data-tela="treino">Treinar agora</button>
+          </div>
+
+          <div class="quadro">
+            <h2>Backup</h2>
+            <p>Seus dados ficam só neste navegador. Baixe uma cópia para não perder.</p>
+            <div class="acoes">
+              <button type="button" id="baixar-backup">Baixar backup</button>
+              <button type="button" id="escolher-backup">Recuperar</button>
+            </div>
+            <input type="file" id="arquivo-backup" accept=".json,application/json" aria-label="Arquivo de backup" hidden>
+            <p id="aviso-backup" class="aviso" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <dialog id="confirmar-backup" aria-labelledby="titulo-backup">
+        <h2 id="titulo-backup">Trocar os dados pelos do arquivo?</h2>
+        <p id="resumo-backup"></p>
+        <p>O que está neste navegador será substituído. Não dá para desfazer.</p>
+        <div class="acoes">
+          <button type="button" id="nao-backup">Cancelar</button>
+          <button type="button" id="sim-backup" class="principal">Trocar</button>
+        </div>
+      </dialog>
     </section>
 
     <section class="tela" id="candidaturas" hidden>
@@ -569,7 +627,9 @@
   <script src="js/ia.js"></script>
   <script src="js/buscar.js"></script>
   <script src="js/treino.js"></script>
+  <script src="js/backup.js"></script>
   <script src="js/tagi.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

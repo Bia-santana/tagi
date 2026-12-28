@@ -26,6 +26,8 @@ O nome vem de "es**tági**o" 🐸
 - Busca de estágio em seis sites de vagas, com a área e o lugar já preenchidos
 - Treino de entrevista com cronômetro de 2 minutos, anotações e perguntas próprias
 - Banco de histórias reais para usar nas respostas
+- Início com o próximo lembrete, as vagas enviadas por semana e o atalho para o treino
+- Backup em um arquivo, para baixar e recuperar os dados
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -39,7 +41,7 @@ O nome vem de "es**tági**o" 🐸
 | 3 | Lembretes, com destaque para os atrasados | 🟢 Pronta |
 | 4 | Textos de apresentação prontos para copiar e busca em sites de vagas | 🟢 Pronta |
 | 5 | Treino de entrevista com perguntas sorteadas e cronômetro | 🟢 Pronta |
-| 6 | Resumo na tela inicial e backup dos dados | ⚪ A fazer |
+| 6 | Resumo na tela inicial e backup dos dados | 🟡 Em andamento |
 | 7 | Testes no celular e publicação do site | ⚪ A fazer |
 
 ## 🛠️ Feito com
@@ -74,8 +76,10 @@ tagi/
 │   ├── buscar.js        monta os links dos sites de vagas
 │   ├── ia.js            abre a IA que a pessoa já usa
 │   ├── treino.js        as perguntas, o cronômetro e as histórias
+│   ├── backup.js        baixa e recupera os dados
 │   ├── tagi.js          o pulo do sapinho
-│   └── app.js           a troca de telas
+│   ├── app.js           a troca de telas
+│   └── inicio.js        os quadros da tela inicial
 └── imagens/
     ├── capa.svg  a capa deste README
     └── tagi.svg  o mascote
