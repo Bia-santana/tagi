@@ -271,8 +271,11 @@ function dataDeHoje() {
 }
 
 // 7. Salva o formulário: atualiza a vaga que já existe ou cria uma nova
-function salvarFormulario(evento) {
+async function salvarFormulario(evento) {
   evento.preventDefault(); // impede a página de recarregar
+  if (comemorando) {
+    return; // dois toques seguidos não salvam a vaga duas vezes
+  }
 
   const campos = formulario.elements;
   const vagaAntiga = dados.candidaturas.find(function (item) {
@@ -308,18 +311,25 @@ function salvarFormulario(evento) {
   // Lê a caixinha antes de fechar, porque ela só vale para vaga nova
   const querLembrete = !idEmEdicao && campos.acompanhar.checked;
 
+  const dia = dataDaquiA(7);
   guardarEMostrar();
-  fecharFormulario();
-  abrirAba(vaga.etapa === "Não avançou"); // mostra a aba onde a vaga ficou
-
   if (querLembrete) {
-    const dia = dataDaquiA(7);
     criarLembrete({
       titulo: "Acompanhar a candidatura",
       data: dia,
       hora: "",
       candidaturaId: vaga.id,
     });
+  }
+
+  // Tudo já está salvo. Só comemora se o navegador deixou guardar
+  if (avisoErro.hidden) {
+    await comemorarVagaSalva();
+  }
+  fecharFormulario();
+  abrirAba(vaga.etapa === "Não avançou"); // mostra a aba onde a vaga ficou
+
+  if (querLembrete) {
     avisar("Vaga salva. Lembrete criado para " + formatarData(dia) + ".");
   }
 }

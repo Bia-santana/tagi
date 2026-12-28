@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 34 216 200">
+  <g class="coxas" fill="#5fb97f"><ellipse cx="24" cy="194" rx="23" ry="31" transform="rotate(18 24 194)"/><ellipse cx="160" cy="194" rx="23" ry="31" transform="rotate(-18 160 194)"/><rect x="-8" y="212" width="62" height="20" rx="10"/><rect x="130" y="212" width="66" height="20" rx="10"/></g>
+  <g fill="#86d3a0"><circle cx="54" cy="72" r="32"/><circle cx="130" cy="72" r="32"/><ellipse cx="92" cy="151" rx="84" ry="81"/></g>
+  <circle cx="54" cy="74" r="22" fill="#fff"/><circle cx="130" cy="74" r="22" fill="#fff"/><g class="pupilas"><ellipse cx="54" cy="76" rx="13" ry="15.5" fill="#17452c"/><circle cx="59" cy="70" r="5.5" fill="#fff"/><ellipse cx="130" cy="76" rx="13" ry="15.5" fill="#17452c"/><circle cx="135" cy="70" r="5.5" fill="#fff"/></g>
+  <g fill="#ff9dbb"><ellipse cx="33" cy="136" rx="14" ry="10"/><ellipse cx="151" cy="136" rx="14" ry="10"/></g><g fill="#17452c"><circle cx="86" cy="112" r="2.8"/><circle cx="98" cy="112" r="2.8"/></g>
+  <path class="boca-feliz" d="M66 140q26 24 52 0" fill="none" stroke="#17452c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 192q26 14 52 8q26 6 52-8" fill="none" stroke="#e86f95" stroke-width="7" stroke-linecap="round"/><rect x="69" y="194" width="46" height="34" rx="6" fill="#fff" stroke="#e86f95" stroke-width="4"/><circle cx="81" cy="211" r="5.5" fill="#86d3a0"/><path d="M92 207h14M92 215h10" stroke="#17452c" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

@@ -9,6 +9,37 @@
 </head>
 <body>
 
+  <!-- Abertura: aparece por cima de tudo quando o app abre. O CSS faz a animação -->
+  <div id="abertura" hidden>
+    <button type="button" id="pular-abertura">Pular</button>
+    <div class="letreiro" role="img" aria-label="Tagi">
+      <span class="letra-t">T</span>
+      <span class="vao">
+        <span class="poca"></span>
+        <span class="janela">
+          <span class="salto">
+            <svg viewBox="0 0 215 250" aria-hidden="true">
+              <path class="pernas" d="M56 205l-14 34 8 34-22 8M126 205l16 34-8 34 22 8" fill="none" stroke="#5fb97f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="coxas" fill="#5fb97f"><ellipse cx="24" cy="194" rx="23" ry="31" transform="rotate(18 24 194)"/><ellipse cx="160" cy="194" rx="23" ry="31" transform="rotate(-18 160 194)"/><rect x="-8" y="212" width="62" height="20" rx="10"/><rect x="130" y="212" width="66" height="20" rx="10"/></g>
+              <g fill="#86d3a0"><circle cx="54" cy="72" r="32"/><circle cx="130" cy="72" r="32"/><ellipse cx="92" cy="151" rx="84" ry="81"/></g>
+              <circle cx="54" cy="74" r="22" fill="#fff"/><circle cx="130" cy="74" r="22" fill="#fff"/>
+              <g class="pupilas"><ellipse cx="54" cy="76" rx="13" ry="15.5" fill="#17452c"/><circle cx="59" cy="70" r="5.5" fill="#fff"/><ellipse cx="130" cy="76" rx="13" ry="15.5" fill="#17452c"/><circle cx="135" cy="70" r="5.5" fill="#fff"/></g>
+              <g class="palpebras-a"><circle cx="54" cy="74" r="24" fill="#86d3a0"/><circle cx="130" cy="74" r="24" fill="#86d3a0"/><path d="M40 80q14 9 28 0M116 80q14 9 28 0" fill="none" stroke="#17452c" stroke-width="6" stroke-linecap="round"/></g>
+              <g fill="#ff9dbb"><ellipse cx="33" cy="136" rx="14" ry="10"/><ellipse cx="151" cy="136" rx="14" ry="10"/></g><g fill="#17452c"><circle cx="86" cy="112" r="2.8"/><circle cx="98" cy="112" r="2.8"/></g>
+              <path class="boca-feliz" d="M66 140q26 24 52 0" fill="none" stroke="#17452c" stroke-width="7" stroke-linecap="round"/>
+              <path class="boca-festa" d="M64 134q28 7 56 0q-4 34-28 34t-28-34z" fill="#b8486b" stroke="#17452c" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M40 192q26 14 52 8q26 6 52-8" fill="none" stroke="#e86f95" stroke-width="7" stroke-linecap="round"/><rect x="69" y="194" width="46" height="34" rx="6" fill="#fff" stroke="#e86f95" stroke-width="4"/><circle cx="81" cy="211" r="5.5" fill="#86d3a0"/><path d="M92 207h14M92 215h10" stroke="#17452c" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+      </span>
+      <span class="letra-g">g</span>
+      <span class="letra-i">i</span>
+    </div>
+  </div>
+  <!-- Vem logo aqui para a abertura aparecer antes do resto da página -->
+  <script src="js/abertura.js"></script>
+
   <!-- Desenhos dos ícones. Ficam escondidos aqui, e o <use> mostra cada um onde precisamos -->
   <svg hidden>
     <symbol id="icone-bandeira" viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/></symbol>
@@ -20,8 +51,9 @@
   </svg>
 
   <header class="topo">
-    <img src="imagens/tagi.svg" alt="" width="36" height="36">
-    <p class="nome-do-app">Tagi</p>
+    <!-- O sapinho faz o papel da letra "a" -->
+    <p class="nome-do-app" role="img" aria-label="Tagi">T<img src="imagens/tagi-letra.svg" alt="">gi</p>
+    <button type="button" id="ajuda" data-tela="tutorial" aria-label="Tutorial">?</button>
   </header>
 
   <!-- Cada <section class="tela"> é uma tela. Só uma aparece por vez. -->
@@ -71,7 +103,10 @@
           <div class="quadro" id="sem-enviadas">
             <h2>Sua primeira vaga</h2>
             <p>Cadastre uma vaga e acompanhe aqui quantas você já enviou.</p>
-            <button type="button" id="primeira-vaga">Adicionar vaga</button>
+            <div class="acoes">
+              <button type="button" id="primeira-vaga">Adicionar vaga</button>
+              <button type="button" data-tela="tutorial">Ver o tutorial</button>
+            </div>
           </div>
 
           <div class="quadro" id="quadro-enviadas" hidden>
@@ -195,7 +230,18 @@
 
       <!-- O mesmo formulário serve para criar e para editar -->
       <form id="form-vaga" class="cartao" hidden>
-        <h2 id="titulo-form">Nova vaga</h2>
+        <div class="topo-do-form">
+          <h2 id="titulo-form">Nova vaga</h2>
+          <!-- O cadastro.js faz ele olhar para o campo que está sendo preenchido -->
+          <svg id="ajudante" viewBox="0 36 184 150" aria-hidden="true">
+            <g fill="#86d3a0"><circle cx="54" cy="72" r="32"/><circle cx="130" cy="72" r="32"/><ellipse cx="92" cy="151" rx="84" ry="81"/></g>
+            <circle cx="54" cy="74" r="22" fill="#fff"/><circle cx="130" cy="74" r="22" fill="#fff"/>
+            <g class="pupilas"><ellipse cx="54" cy="76" rx="13" ry="15.5" fill="#17452c"/><circle cx="59" cy="70" r="5.5" fill="#fff"/><ellipse cx="130" cy="76" rx="13" ry="15.5" fill="#17452c"/><circle cx="135" cy="70" r="5.5" fill="#fff"/></g>
+            <g fill="#ff9dbb"><ellipse cx="33" cy="136" rx="14" ry="10"/><ellipse cx="151" cy="136" rx="14" ry="10"/></g><g fill="#17452c"><circle cx="86" cy="112" r="2.8"/><circle cx="98" cy="112" r="2.8"/></g>
+            <path class="boca-feliz" d="M66 140q26 24 52 0" fill="none" stroke="#17452c" stroke-width="7" stroke-linecap="round"/>
+            <path class="boca-festa" d="M64 134q28 7 56 0q-4 34-28 34t-28-34z" fill="#b8486b" stroke="#17452c" stroke-width="7" stroke-linejoin="round"/>
+          </svg>
+        </div>
 
         <label for="vaga">Vaga</label>
         <input type="text" id="vaga" name="vaga" required pattern=".*\S.*" title="Escreva o nome da vaga">
@@ -250,7 +296,7 @@
         </label>
 
         <div class="acoes">
-          <button type="submit" class="principal">Salvar</button>
+          <button type="submit" class="principal" id="salvar-vaga">Salvar vaga</button>
           <button type="button" id="cancelar-form">Cancelar</button>
         </div>
       </form>
@@ -490,7 +536,7 @@
       <h1>Privacidade</h1>
       <div class="leitura">
         <h2>O que o Tagi guarda</h2>
-        <p>As vagas, os lembretes, os textos, o seu perfil, as respostas do treino, as suas histórias e os pontos das metas. É só o que você digita ou marca no app.</p>
+        <p>As vagas, os lembretes, os textos, o seu perfil, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
         <p>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
@@ -702,6 +748,14 @@
       </dialog>
     </section>
 
+    <section class="tela" id="tutorial" hidden>
+      <h1>Tutorial</h1>
+      <p>O Tagi mostra cada parte do app, uma ideia por vez. Nada do que você salvou muda.</p>
+      <button type="button" class="principal" id="continuar-tutorial" hidden></button>
+      <h2>Escolha o que quer ver</h2>
+      <ul id="lista-assuntos"></ul>
+    </section>
+
     <!-- Fica fora das telas porque Textos e Treino usam a mesma janela -->
     <dialog id="aviso-ia" aria-labelledby="titulo-aviso-ia">
       <h2 id="titulo-aviso-ia">O pedido leva dados seus</h2>
@@ -712,6 +766,18 @@
         <button type="button" id="sim-ia" class="principal">Entendi, copiar</button>
       </div>
     </dialog>
+
+    <!-- O cartão que explica cada passo do tutorial. O tutorial.js preenche -->
+    <aside id="guia" aria-label="Tutorial" hidden>
+      <img src="imagens/tagi.svg" alt="" width="52" height="52">
+      <p id="texto-guia" tabindex="-1"></p>
+      <div class="acoes">
+        <span id="numero-guia"></span>
+        <button type="button" id="sair-guia">Sair</button>
+        <button type="button" id="voltar-guia">Voltar</button>
+        <button type="button" id="proximo-guia" class="principal">Próximo</button>
+      </div>
+    </aside>
   </main>
 
   <!-- O data-tela de cada botão é igual ao id da tela que ele abre -->
@@ -727,6 +793,7 @@
   <!-- A ordem importa: dados.js vem antes de quem usa os dados -->
   <script src="js/dados.js"></script>
   <script src="js/resumo.js"></script>
+  <script src="js/cadastro.js"></script>
   <script src="js/candidaturas.js"></script>
   <script src="js/lembretes.js"></script>
   <script src="js/retorno.js"></script>
@@ -738,6 +805,7 @@
   <script src="js/backup.js"></script>
   <script src="js/privacidade.js"></script>
   <script src="js/tagi.js"></script>
+  <script src="js/tutorial.js"></script>
   <script src="js/app.js"></script>
   <script src="js/inicio.js"></script>
 </body>

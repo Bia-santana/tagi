@@ -30,6 +30,8 @@ O nome vem de "es**tági**o" 🐸
 - Backup em um arquivo, para baixar e recuperar os dados
 - Página de privacidade, com botão para apagar tudo, e aviso antes de levar dados para uma IA
 - Metas da semana em forma de jogo: cada vaga ou treino vira uma mosquinha para o Tagi pegar
+- Tutorial no botão "?", com um tour rápido e seis assuntos, que dá para parar e continuar
+- Abertura animada, em que o sapinho vira a letra "a", com versão mais calma para quem pede menos movimento
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -71,6 +73,8 @@ tagi/
 ├── js/
 │   ├── dados.js         salva e lê os dados do navegador
 │   ├── resumo.js        as barras e a porcentagem
+│   ├── abertura.js      a animação de quando o app abre
+│   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
 │   ├── retorno.js       lê o e-mail colado e sugere a etapa
@@ -82,6 +86,7 @@ tagi/
 │   ├── backup.js        baixa e recupera os dados
 │   ├── privacidade.js   apaga todos os dados
 │   ├── tagi.js          o pulo do sapinho
+│   ├── tutorial.js      os assuntos e os passos do tutorial
 │   ├── app.js           a troca de telas
 │   └── inicio.js        os quadros da tela inicial
 ├── fontes/       a fonte Nunito e a licença dela

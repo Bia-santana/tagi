@@ -1,7 +1,7 @@
 // Navegação: mostra uma tela por vez
 
-// 1. Pegamos na página todos os botões do menu e todas as telas
-const botoes = document.querySelectorAll(".menu button");
+// 1. Pegamos na página os botões do menu, o "?" do topo e todas as telas
+const botoes = document.querySelectorAll(".menu button, #ajuda");
 const telas = document.querySelectorAll(".tela");
 
 // 2. Recebe o id de uma tela, mostra essa tela e esconde as outras
@@ -36,6 +36,9 @@ function mostrarTela(idDaTela) {
   }
   if (idDaTela === "treino") {
     atualizarRecrutador();
+  }
+  if (idDaTela === "tutorial") {
+    mostrarAssuntos();
   }
 
   window.scrollTo(0, 0);
