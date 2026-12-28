@@ -141,6 +141,11 @@ async function copiar(elemento, aviso, mensagem) {
     await navigator.clipboard.writeText(elemento.textContent);
     aviso.textContent = mensagem;
   } catch (erro) {
+    // O texto pode estar em uma parte fechada, então abrimos antes de selecionar
+    const parte = elemento.closest("details");
+    if (parte) {
+      parte.open = true;
+    }
     getSelection().selectAllChildren(elemento);
     aviso.textContent = "Deixei o texto selecionado. Copie pelo menu do aparelho.";
   }
@@ -235,7 +240,7 @@ botaoCopiar.addEventListener("click", function () {
   copiar(textoPronto, avisoCopia, "Texto copiado! Agora é só colar.");
 });
 botaoCopiarPedido.addEventListener("click", function () {
-  copiar(pedidoIA, avisoPedido, "Pedido copiado! Cole na sua IA.");
+  copiar(pedidoIA, avisoPedido, "Pedido copiado! Agora abra a sua IA e cole.");
 });
 formPerfil.addEventListener("input", guardarPerfil);
 formPerfil.addEventListener("submit", function (evento) {

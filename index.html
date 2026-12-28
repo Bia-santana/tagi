@@ -306,12 +306,17 @@
       <details>
         <summary>Quer a ajuda de uma IA?</summary>
         <div id="area-ia">
-          <p>Copie o pedido e cole na IA que você já usa, como ChatGPT, Claude ou Gemini. Ele leva os dados do seu perfil que aparecem no texto.</p>
+          <p>Copie o pedido, abra a sua IA e cole lá. Ele leva os dados do seu perfil que aparecem no texto.</p>
           <label for="destaque">O que ela deve destacar? (opcional)</label>
           <input type="text" id="destaque" maxlength="200" placeholder="Ex.: gosto de ajudar as pessoas">
-          <button type="button" id="copiar-pedido">Copiar pedido para a IA</button>
+          <label for="ia-dos-textos">Qual IA você usa?</label>
+          <select id="ia-dos-textos" class="escolher-ia"></select>
+          <div class="acoes">
+            <button type="button" id="copiar-pedido">Copiar pedido</button>
+            <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
+          </div>
           <p id="aviso-pedido" class="aviso" role="status"></p>
-          <p id="pedido-ia"></p>
+          <p id="pedido-ia" class="pedido"></p>
           <p>A IA pode errar. Leia tudo e confira se é verdade antes de enviar.</p>
         </div>
       </details>
@@ -415,10 +420,121 @@
 
     <section class="tela" id="treino" hidden>
       <h1>Treino de entrevista</h1>
-      <div class="vazio">
-        <img src="imagens/tagi.svg" alt="" width="72" height="72">
-        <p>As perguntas e o cronômetro chegam na Etapa 5.</p>
+
+      <div class="abas tres-abas">
+        <button type="button" id="aba-perguntas" aria-pressed="true">Perguntas</button>
+        <button type="button" id="aba-historias" aria-pressed="false">Histórias</button>
+        <button type="button" id="aba-recrutador" aria-pressed="false">Com IA</button>
       </div>
+
+      <div id="area-perguntas">
+        <!-- O treino.js coloca aqui a pergunta da vez -->
+        <div class="pergunta">
+          <h2 id="texto-pergunta"></h2>
+          <p id="tempo" role="timer"></p>
+          <div class="barra"><span id="barra-tempo"></span></div>
+          <div class="acoes">
+            <button type="button" class="principal" id="botao-tempo">Começar</button>
+            <button type="button" id="zerar-tempo">Zerar</button>
+            <button type="button" id="outra-pergunta">Outra pergunta</button>
+          </div>
+        </div>
+        <p id="aviso-tempo" class="aviso" role="status"></p>
+
+        <div>
+          <label for="resposta">Anote os pontos da sua resposta</label>
+          <textarea id="resposta" rows="4" placeholder="Ex.: curso, um projeto e por que esta área"></textarea>
+        </div>
+
+        <div id="area-historia-da-pergunta">
+          <label for="historia-da-pergunta">Usar uma das minhas histórias</label>
+          <select id="historia-da-pergunta"></select>
+          <div id="historia-escolhida" class="historia"></div>
+        </div>
+
+        <div>
+          <h2 id="titulo-notas">Como foi?</h2>
+          <div class="acoes" id="notas" role="group" aria-labelledby="titulo-notas">
+            <button type="button">Travei</button>
+            <button type="button">Foi ok</button>
+            <button type="button">Mandei bem</button>
+          </div>
+        </div>
+        <p id="aviso-nota" class="aviso" role="status"></p>
+
+        <details>
+          <summary>Todas as perguntas</summary>
+          <div>
+            <form id="form-pergunta">
+              <label for="nova-pergunta">Adicionar uma pergunta</label>
+              <input type="text" id="nova-pergunta" name="texto" required maxlength="200" pattern=".*\S.*" title="Escreva a pergunta">
+              <button type="submit">Adicionar</button>
+            </form>
+            <ul id="lista-perguntas"></ul>
+          </div>
+        </details>
+      </div>
+
+      <div id="area-historias" hidden>
+        <p>Guarde situações reais do trabalho, do curso ou de projetos. Conte sem o nome de clientes, pacientes ou colegas.</p>
+        <button type="button" class="principal" id="nova-historia">Nova história</button>
+
+        <form id="form-historia" class="cartao" hidden>
+          <h2 id="titulo-form-historia">Nova história</h2>
+          <label for="titulo-historia">Nome da história</label>
+          <input type="text" id="titulo-historia" name="titulo" required pattern=".*\S.*" title="Escreva um nome" placeholder="Ex.: a impressora que parou">
+          <label for="aconteceu">O que aconteceu?</label>
+          <textarea id="aconteceu" name="aconteceu" rows="3" required></textarea>
+          <label for="fiz">O que eu fiz?</label>
+          <textarea id="fiz" name="fiz" rows="3" required></textarea>
+          <label for="terminou">Como terminou?</label>
+          <textarea id="terminou" name="terminou" rows="3" required></textarea>
+          <div class="acoes">
+            <button type="submit" class="principal">Salvar</button>
+            <button type="button" id="cancelar-historia">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="vazio" id="sem-historias">
+          <img src="imagens/tagi.svg" alt="" width="72" height="72">
+          <p>Nenhuma história ainda. Comece por um problema que você resolveu.</p>
+        </div>
+        <ul id="lista-historias"></ul>
+      </div>
+
+      <div id="area-recrutador" hidden>
+        <p>A sua IA faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
+        <div>
+          <label for="vaga-do-treino">Entrevista para qual vaga?</label>
+          <select id="vaga-do-treino"></select>
+          <label for="ia-do-treino">Qual IA você usa?</label>
+          <select id="ia-do-treino" class="escolher-ia"></select>
+          <div class="acoes">
+            <button type="button" id="copiar-entrevista" class="principal">Copiar pedido</button>
+            <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <p id="aviso-entrevista" class="aviso" role="status"></p>
+        </div>
+        <p>Depois de abrir, cole o pedido na conversa e envie.</p>
+        <details>
+          <summary>Ver o pedido</summary>
+          <div>
+            <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
+            <p id="pedido-entrevista" class="pedido"></p>
+          </div>
+        </details>
+        <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
+      </div>
+
+      <dialog id="confirmar-treino" aria-labelledby="titulo-excluir-treino">
+        <h2 id="titulo-excluir-treino"></h2>
+        <p id="nome-treino"></p>
+        <p>Não dá para desfazer.</p>
+        <div class="acoes">
+          <button type="button" id="nao-excluir-treino">Cancelar</button>
+          <button type="button" id="sim-excluir-treino" class="principal">Excluir</button>
+        </div>
+      </dialog>
     </section>
   </main>
 
@@ -438,7 +554,9 @@
   <script src="js/lembretes.js"></script>
   <script src="js/retorno.js"></script>
   <script src="js/textos.js"></script>
+  <script src="js/ia.js"></script>
   <script src="js/buscar.js"></script>
+  <script src="js/treino.js"></script>
   <script src="js/tagi.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -658,6 +658,10 @@ dialog::backdrop {
   font-weight: 600;
 }
 
+.acoes + .aviso {
+  margin-top: 8px;
+}
+
 .aviso:empty {
   display: none;
 }
@@ -875,7 +879,7 @@ details > div {
   gap: 10px;
 }
 
-#pedido-ia {
+.pedido {
   max-height: 220px;
   overflow-y: auto;
   padding: 12px;
@@ -883,4 +887,127 @@ details > div {
   background: var(--verde-suave);
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+/* Treino: a pergunta da vez, com o cronômetro */
+#area-perguntas,
+#area-historias,
+#area-recrutador {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.pergunta {
+  display: grid;
+  gap: 12px;
+  padding: 20px 16px;
+  border-radius: 14px;
+  background: var(--verde);
+}
+
+.pergunta h2 {
+  min-height: 2.6em; /* evita que os botões pulem quando a pergunta muda */
+  overflow-wrap: anywhere;
+}
+
+#tempo {
+  color: var(--texto);
+  font-size: 44px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums; /* números da mesma largura não tremem */
+  line-height: 1;
+}
+
+.pergunta .barra {
+  background: var(--papel);
+}
+
+#notas button {
+  flex: 1 1 90px;
+  padding: 8px;
+}
+
+#notas button[aria-pressed="true"] {
+  border-color: var(--texto);
+  background: var(--verde);
+  font-weight: 700;
+}
+
+#form-pergunta {
+  display: grid;
+  gap: 8px;
+}
+
+#lista-perguntas,
+#lista-historias {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-perguntas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linha);
+}
+
+#lista-perguntas span {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#lista-perguntas small {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Histórias: uma linha separa uma da outra */
+#lista-historias li {
+  padding: 20px 0;
+  border-top: 1px solid var(--linha);
+  overflow-wrap: anywhere;
+}
+
+#lista-historias dl,
+.historia dl {
+  margin: 8px 0;
+}
+
+#lista-historias dt,
+.historia dt {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#lista-historias dd,
+.historia dd {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tres-abas {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Link com cara de botão, para abrir o site da IA */
+.abrir-ia {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  color: var(--texto);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
 }

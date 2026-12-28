@@ -28,6 +28,9 @@ function mostrarTela(idDaTela) {
   if (idDaTela === "apresentacoes") {
     mostrarTextos();
   }
+  if (idDaTela === "treino") {
+    atualizarRecrutador();
+  }
 
   window.scrollTo(0, 0);
 }

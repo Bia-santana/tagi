@@ -22,8 +22,10 @@ O nome vem de "es**tági**o" 🐸
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga
 - Leitura do e-mail da empresa, que sugere a nova etapa e só muda com a sua confirmação
 - Textos prontos com os dados do perfil e da vaga, contador de caracteres e botão de copiar
-- Pedido pronto para copiar e colar em uma IA, sem enviar nada sozinho
+- Pedidos prontos para usar a sua própria IA (ChatGPT, Gemini ou Claude) nos textos e no treino, sem enviar nada sozinho
 - Busca de estágio em seis sites de vagas, com a área e o lugar já preenchidos
+- Treino de entrevista com cronômetro de 2 minutos, anotações e perguntas próprias
+- Banco de histórias reais para usar nas respostas
 - Navegação entre as telas pelo menu
 - Visual pensado primeiro para o celular
 - No computador, o menu vai para o topo
@@ -36,7 +38,7 @@ O nome vem de "es**tági**o" 🐸
 | 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟢 Pronta |
 | 3 | Lembretes, com destaque para os atrasados | 🟢 Pronta |
 | 4 | Textos de apresentação prontos para copiar e busca em sites de vagas | 🟢 Pronta |
-| 5 | Treino de entrevista com perguntas sorteadas e cronômetro | ⚪ A fazer |
+| 5 | Treino de entrevista com perguntas sorteadas e cronômetro | 🟡 Em andamento |
 | 6 | Resumo na tela inicial e backup dos dados | ⚪ A fazer |
 | 7 | Testes no celular e publicação do site | ⚪ A fazer |
 
@@ -70,6 +72,8 @@ tagi/
 │   ├── retorno.js       lê o e-mail colado e sugere a etapa
 │   ├── textos.js        preenche, conta e copia os textos
 │   ├── buscar.js        monta os links dos sites de vagas
+│   ├── ia.js            abre a IA que a pessoa já usa
+│   ├── treino.js        as perguntas, o cronômetro e as histórias
 │   ├── tagi.js          o pulo do sapinho
 │   └── app.js           a troca de telas
 └── imagens/
