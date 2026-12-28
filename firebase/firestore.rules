@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Quem pode ler e escrever no banco do Tagi
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada pessoa tem um documento com o próprio id. Só ela lê, muda e apaga
+    match /usuarios/{id} {
+      function ehDono() {
+        return request.auth != null && request.auth.uid == id;
+      }
+      function formatoCerto() {
+        let novo = request.resource.data;
+        return novo.keys().hasOnly(['dados', 'versao', 'atualizadoEm'])
+          && novo.dados is string && novo.dados.size() < 900000
+          && novo.versao is int
+          && novo.atualizadoEm == request.time;
+      }
+
+      allow get, delete: if ehDono();
+      allow create: if ehDono() && formatoCerto();
+      allow update: if ehDono() && formatoCerto()
+        && request.resource.data.versao == resource.data.versao + 1;
+    }
+
+    // Todo o resto fica fechado, porque nenhuma outra regra libera
+  }
+}

@@ -66,15 +66,17 @@
           <input id="nome-da-pessoa" name="nome" maxlength="80" autocomplete="off" placeholder="Seu nome ou apelido" class="aos-poucos">
           <button type="submit" class="principal aos-poucos">Começar</button>
         </form>
+        <button type="button" id="entrar-na-entrada" class="aos-poucos" hidden>Entrar com Google</button>
         <button type="button" id="tenho-backup" class="aos-poucos">Trazer dados de outro aparelho</button>
         <input type="file" id="arquivo-entrada" accept=".json,application/json" aria-label="Arquivo com a cópia dos seus dados" hidden>
         <p id="erro-entrada" role="alert"></p>
-        <p class="rodape-entrada aos-poucos">Sem conta e sem senha. <button type="button" id="ver-privacidade">Privacidade</button></p>
+        <p class="rodape-entrada aos-poucos"><span data-sem-conta>Sem conta e sem senha.</span><span data-com-conta hidden>A conta é opcional.</span> <button type="button" id="ver-privacidade">Privacidade</button></p>
       </div>
 
       <div data-parte="privacidade" hidden>
         <h1>Privacidade</h1>
-        <p>O que você escreve fica só neste navegador. O Tagi não pede e-mail nem senha para entrar.</p>
+        <p data-sem-conta>O que você escreve fica só neste navegador. O Tagi não pede e-mail nem senha para entrar.</p>
+        <p data-com-conta hidden>Sem conta, o que você escreve fica só neste navegador. Se entrar com Google, uma cópia fica guardada na sua conta do Tagi, na internet, e só você tem acesso pelo app.</p>
         <p>Quem usa o mesmo navegador consegue ver seus dados. Não escreva senhas nem CPF.</p>
         <p>A explicação completa fica no Início, em Privacidade.</p>
         <button type="button" id="entendi-privacidade" class="principal">Entendi</button>
@@ -189,9 +191,20 @@
             <button type="button" data-tela="metas">Ver metas</button>
           </div>
 
+          <div class="quadro" id="area-conta" hidden>
+            <h2>Sua conta</h2>
+            <p id="texto-conta"></p>
+            <div class="acoes">
+              <button type="button" id="entrar-conta">Entrar com Google</button>
+              <button type="button" id="sair-conta">Sair da conta</button>
+            </div>
+            <p id="aviso-conta" class="aviso" role="status"></p>
+          </div>
+
           <div class="quadro" id="area-dados">
             <h2>Seus dados</h2>
-            <p>Suas vagas e textos ficam só neste navegador. Se você limpar o navegador ou trocar de aparelho, eles não vão junto. Por isso, guarde uma cópia.</p>
+            <p data-com-conta hidden>Sem conta, baixe uma cópia de vez em quando. Com conta, ela é só uma segurança a mais.</p>
+            <p data-sem-conta>Suas vagas e textos ficam só neste navegador. Se você limpar o navegador ou trocar de aparelho, eles não vão junto. Por isso, guarde uma cópia.</p>
             <div class="acoes">
               <button type="button" id="baixar-backup">Baixar uma cópia</button>
               <button type="button" id="escolher-backup">Usar uma cópia</button>
@@ -203,6 +216,15 @@
           </div>
         </div>
       </div>
+
+      <dialog id="confirmar-sair" aria-labelledby="titulo-sair">
+        <h2 id="titulo-sair">Sair da conta?</h2>
+        <p>Suas vagas continuam guardadas na conta e saem deste aparelho. Para ver de novo, é só entrar.</p>
+        <div class="acoes">
+          <button type="button" id="nao-sair">Cancelar</button>
+          <button type="button" id="sim-sair" class="principal">Sair</button>
+        </div>
+      </dialog>
 
       <dialog id="confirmar-backup" aria-labelledby="titulo-backup">
         <h2 id="titulo-backup">Trocar os dados pelos do arquivo?</h2>
@@ -638,7 +660,10 @@
         <p>As vagas, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
-        <p>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
+        <p data-com-conta hidden>Sem conta, só neste navegador, neste aparelho. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
+        <p data-com-conta hidden>Se você entrar com Google, uma cópia de tudo o que está nesta lista vai para o Firebase, um serviço do Google, em um servidor em São Paulo. O Google também informa ao Tagi seu nome, e-mail e foto; o app mostra o e-mail e usa o primeiro nome no perfil. O Tagi nunca recebe a sua senha. As regras do banco só deixam cada pessoa abrir os próprios dados pelo app. Quem administra o Tagi tem acesso técnico ao banco, mas não usa seus dados para mais nada.</p>
+        <p data-com-conta hidden>Ao sair da conta, os dados saem deste aparelho e continuam na conta.</p>
+        <p data-sem-conta>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
 
         <h2>Quando algo sai daqui</h2>
         <p>Só quando você escolhe. O pedido para a IA leva os dados que aparecem nele, e a busca de vagas leva a área e o lugar para o site que você abrir. O botão Google Agenda leva o nome do lembrete, o dia, a hora e a vaga. Cada site tem as próprias regras de privacidade.</p>
@@ -653,7 +678,7 @@
         <p>Senhas, CPF, dados do banco e nomes de clientes, pacientes ou colegas.</p>
 
         <h2>Como apagar</h2>
-        <p>O botão abaixo apaga tudo o que o Tagi guardou neste navegador. As cópias que você baixou continuam no aparelho, e você pode apagar por lá.</p>
+        <p>O botão abaixo apaga tudo o que o Tagi guardou neste navegador<span data-com-conta hidden> e, se você entrou, também na sua conta do Tagi. Sua conta Google não muda</span>. As cópias que você baixou continuam no aparelho, e você pode apagar por lá.</p>
         <div class="acoes">
           <button type="button" id="apagar-tudo">Apagar todos os meus dados</button>
           <button type="button" data-tela="inicio">Voltar para o Início</button>
@@ -668,6 +693,7 @@
           <button type="button" id="nao-apagar">Cancelar</button>
           <button type="button" id="sim-apagar" class="principal">Apagar tudo</button>
         </div>
+        <p id="aviso-apagar" class="aviso" role="alert"></p>
       </dialog>
     </section>
 
@@ -1135,6 +1161,7 @@
   </nav>
 
   <!-- A ordem importa: dados.js vem antes de quem usa os dados -->
+  <script src="js/configuracao.js"></script>
   <script src="js/dados.js"></script>
   <script src="js/resumo.js"></script>
   <script src="js/cadastro.js"></script>
@@ -1159,5 +1186,6 @@
   <script src="js/tutorial.js"></script>
   <script src="js/app.js"></script>
   <script src="js/inicio.js"></script>
+  <script src="js/conta.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ if (mostrarEntrada) {
     travarResto(true);
     formEntrada.elements.nome.value = dados.perfil.nome || "";
     // Ao rever a abertura, já existem dados. O backup, então, fica só no Início, que confirma antes
-    botaoTenhoBackup.hidden = temDadosSalvos;
+    botaoTenhoBackup.hidden = temDadosSalvos || CONFIG_FIREBASE !== null;
   });
 }
 

@@ -68,6 +68,16 @@ Os dados ficam salvos no próprio navegador, com `localStorage`. O app não envi
 
 Não precisa instalar nada.
 
+### Login (em construção)
+
+O login com Google é opcional e só aparece quando `js/configuracao.js` tem o projeto do Firebase. As regras de `firebase/firestore.rules` deixam cada pessoa ler e mudar apenas os próprios dados.
+
+Para gerar a biblioteca de novo, em uma pasta com `npm install firebase esbuild`:
+
+```
+npx esbuild entrada-da-biblioteca.js --bundle --minify --format=iife --global-name=firebaseTagi --legal-comments=eof --target=es2020 --outfile=firebase.js
+```
+
 ## 📁 Arquivos
 
 ```
@@ -78,7 +88,7 @@ tagi/
 │   ├── dados.js         salva e lê os dados do navegador
 │   ├── resumo.js        as barras e a porcentagem
 │   ├── abertura.js      a animação de quando o app abre
-│   ├── entrada.js       a primeira tela, sem conta e sem senha
+│   ├── entrada.js       a primeira tela de quem ainda não usou o app
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
@@ -100,7 +110,11 @@ tagi/
 │   ├── tagi.js          o pulo do sapinho
 │   ├── tutorial.js      os assuntos e os passos do tutorial
 │   ├── app.js           a troca de telas
-│   └── inicio.js        os quadros da tela inicial
+│   ├── inicio.js        os quadros da tela inicial
+│   ├── configuracao.js  o endereço do projeto no Firebase
+│   ├── conta.js         o login opcional e a cópia na conta
+│   └── bibliotecas/     o Firebase (licença Apache 2.0), só com as partes usadas
+├── firebase/     as regras do banco e o que entra na biblioteca
 ├── fontes/       a fonte Nunito e a licença dela
 └── imagens/
     ├── capa.svg   a capa deste README

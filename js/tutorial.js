@@ -78,7 +78,7 @@ const ASSUNTOS = [
     id: "dados",
     nome: "Guardar meus dados",
     passos: [
-      { tela: "inicio", alvo: "#area-dados p", texto: "O que você salva fica só neste navegador, não na internet. Se você limpar o navegador ou trocar de aparelho, não vai junto." },
+      { tela: "inicio", alvo: "#area-dados h2", texto: "O que você salva fica só neste navegador, não na internet. Se você limpar o navegador ou trocar de aparelho, não vai junto." },
       { tela: "inicio", alvo: "#baixar-backup", texto: "Para não perder, baixe uma cópia. É um arquivo com tudo o que está no Tagi hoje. Baixe outra quando adicionar coisas novas." },
       { tela: "inicio", alvo: "#baixar-backup", texto: "O arquivo vai para os downloads e tem seus dados pessoais. Guarde em um lugar só seu, como o seu Drive." },
       { tela: "inicio", alvo: "#escolher-backup", texto: "Trocou de aparelho? Leve o arquivo para ele, abra o Tagi, toque aqui e escolha o arquivo. Tudo volta como estava na cópia." },

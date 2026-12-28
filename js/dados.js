@@ -28,6 +28,7 @@ function lerDados() {
 function salvarDados() {
   try {
     localStorage.setItem(CHAVE, JSON.stringify(dados));
+    document.dispatchEvent(new Event("dados-salvos")); // js/conta.js usa este aviso
     return true;
   } catch (erro) {
     console.error("Não consegui salvar os dados.", erro);
