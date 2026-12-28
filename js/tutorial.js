@@ -32,6 +32,7 @@ const ASSUNTOS = [
       { tela: "candidaturas", alvo: "#nova-vaga", texto: "Toque em Adicionar vaga e preencha o que souber. Só o nome da vaga, a empresa e a data são importantes no começo." },
       { tela: "candidaturas", alvo: "#recebi-email", texto: "A empresa respondeu? Cole o e-mail aqui. Eu leio e sugiro a nova etapa, e você confirma." },
       { tela: "candidaturas", alvo: "#candidaturas .abas", texto: "As vagas que não avançaram ficam em outra aba, para não se misturar com as que continuam." },
+      { tela: "candidaturas", alvo: "#abrir-alerta", texto: "Desconfiou de um anúncio? Cole aqui, e eu procuro sinais comuns em golpes." },
     ],
   },
   {
@@ -50,6 +51,7 @@ const ASSUNTOS = [
       { tela: "apresentacoes", alvo: "#apresentacoes .escolhas", texto: "Depois, escolha o tipo de texto e a vaga." },
       { tela: "apresentacoes", alvo: "#copiar-texto", texto: "Leia, confira o que falta preencher e copie." },
       { tela: "apresentacoes", alvo: "#apresentacoes details", texto: "Quer melhorar o texto? Copie o pedido e cole na IA que você já usa." },
+      { tela: "apresentacoes", alvo: "#abrir-curriculo", texto: "Aqui você monta seu currículo e salva em PDF. Os dados do perfil já entram sozinhos." },
     ],
   },
   {

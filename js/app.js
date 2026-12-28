@@ -38,6 +38,9 @@ function mostrarTela(idDaTela) {
   if (idDaTela === "treino") {
     atualizarRecrutador();
   }
+  if (idDaTela === "curriculo") {
+    mostrarCurriculo();
+  }
   if (idDaTela === "tutorial") {
     mostrarAssuntos();
   }

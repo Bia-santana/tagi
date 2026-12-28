@@ -175,6 +175,7 @@
         <button type="button" class="principal" id="nova-vaga">Adicionar vaga</button>
         <button type="button" id="recebi-email">Recebi um e-mail</button>
         <button type="button" data-tela="buscar">Buscar vagas</button>
+        <button type="button" id="abrir-alerta" data-tela="alerta">Checar anúncio</button>
       </div>
 
       <!-- Cole o e-mail da empresa, e o retorno.js sugere a nova etapa -->
@@ -378,6 +379,19 @@
       <!-- O lembretes.js desenha os grupos: Atrasados, Hoje, Próximos e Concluídos -->
       <div id="grupos-lembretes"></div>
 
+      <!-- O agenda.js prepara o link e o arquivo do lembrete escolhido -->
+      <dialog id="janela-agenda" aria-labelledby="titulo-agenda">
+        <h2 id="titulo-agenda">Pôr na agenda</h2>
+        <p id="nome-agenda"></p>
+        <p>A agenda avisa você mesmo com o Tagi fechado. Se mudar o lembrete aqui, mude lá também.</p>
+        <div class="acoes">
+          <a id="link-google" target="_blank" rel="noopener noreferrer">Google Agenda</a>
+          <button type="button" id="baixar-agenda">Baixar arquivo</button>
+          <button type="button" id="fechar-agenda">Fechar</button>
+        </div>
+        <p>O arquivo serve para iPhone, Outlook e outras agendas.</p>
+      </dialog>
+
       <dialog id="confirmar-lembrete" aria-labelledby="titulo-excluir-lembrete">
         <h2 id="titulo-excluir-lembrete">Excluir este lembrete?</h2>
         <p id="nome-lembrete"></p>
@@ -391,6 +405,10 @@
 
     <section class="tela" id="apresentacoes" hidden>
       <h1>Textos prontos</h1>
+
+      <div class="acoes-da-tela">
+        <button type="button" id="abrir-curriculo" data-tela="curriculo">Fazer meu currículo</button>
+      </div>
 
       <div class="escolhas">
         <div>
@@ -536,18 +554,18 @@
       <h1>Privacidade</h1>
       <div class="leitura">
         <h2>O que o Tagi guarda</h2>
-        <p>As vagas, os lembretes, os textos, o seu perfil, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
+        <p>As vagas, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
         <p>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
 
         <h2>Quando algo sai daqui</h2>
-        <p>Só quando você escolhe. O pedido para a IA leva os dados que aparecem nele, e a busca de vagas leva a área e o lugar para o site que você abrir. Cada site tem as próprias regras de privacidade.</p>
+        <p>Só quando você escolhe. O pedido para a IA leva os dados que aparecem nele, e a busca de vagas leva a área e o lugar para o site que você abrir. O botão Google Agenda leva o nome do lembrete, o dia, a hora e a vaga. Cada site tem as próprias regras de privacidade.</p>
 
         <h2>O microfone</h2>
         <p>Só liga quando você toca em "Responder por voz". O Tagi não grava nem guarda o áudio. Quem transforma a fala em texto é o navegador, e alguns, como o Chrome, enviam o áudio para os servidores da empresa deles. Se preferir, responda escrevendo.</p>
 
-        <h2>O e-mail que você cola</h2>
+        <h2>O e-mail e o anúncio que você cola</h2>
         <p>O texto é lido só no aparelho e não fica salvo.</p>
 
         <h2>O que não escrever</h2>
@@ -563,7 +581,7 @@
 
       <dialog id="confirmar-apagar" aria-labelledby="titulo-apagar">
         <h2 id="titulo-apagar">Apagar todos os seus dados?</h2>
-        <p>Vagas, lembretes, textos, perfil, respostas, histórias e pontos serão apagados. Não dá para desfazer.</p>
+        <p>Vagas, lembretes, textos, perfil, currículo, respostas, histórias e pontos serão apagados. Não dá para desfazer.</p>
         <p>Se quiser guardar uma cópia, cancele e baixe o backup no Início.</p>
         <div class="acoes">
           <button type="button" id="nao-apagar">Cancelar</button>
@@ -621,7 +639,111 @@
 
       <div class="acoes">
         <button type="button" class="principal" id="achei-vaga">Achei uma vaga</button>
+        <button type="button" data-tela="alerta">Checar um anúncio</button>
         <button type="button" data-tela="candidaturas">Voltar para Vagas</button>
+      </div>
+    </section>
+
+    <section class="tela" id="alerta" data-menu="candidaturas" hidden>
+      <h1>Checar anúncio</h1>
+      <p>Cole o anúncio ou a mensagem que você recebeu. O Tagi procura sinais comuns em golpes de vaga falsa.</p>
+
+      <div class="colunas">
+        <div>
+          <div>
+            <label for="anuncio">Anúncio ou mensagem</label>
+            <textarea id="anuncio" rows="9"></textarea>
+            <p>O texto é lido só neste navegador e não fica salvo.</p>
+          </div>
+          <div class="acoes">
+            <button type="button" id="limpar-anuncio">Limpar</button>
+            <button type="button" data-tela="candidaturas">Voltar para Vagas</button>
+          </div>
+        </div>
+
+        <div>
+          <!-- O alerta.js escreve aqui o que encontrou -->
+          <p id="resultado-alerta" class="aviso" role="status"></p>
+          <ul id="lista-sinais"></ul>
+
+          <div class="quadro">
+            <h2>Confira sempre, mesmo sem sinais</h2>
+            <ul class="lista-simples">
+              <li>Procure a vaga no site ou nas redes oficiais da empresa.</li>
+              <li>Veja se o e-mail de quem chamou é da empresa.</li>
+              <li>Só mande documentos e dados do banco depois da contratação confirmada.</li>
+              <li>Não pague nada para participar.</li>
+            </ul>
+          </div>
+
+          <details>
+            <summary>Acho que caí em um golpe</summary>
+            <div>
+              <ul class="lista-simples">
+                <li>Pare a conversa e guarde prints, números e links.</li>
+                <li>Se pagou ou passou dados do banco, avise seu banco na hora.</li>
+                <li>Registre um boletim de ocorrência na delegacia online do seu estado.</li>
+                <li>Denuncie o anúncio no site ou no aplicativo onde ele apareceu.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela" id="curriculo" data-menu="apresentacoes" hidden>
+      <h1>Currículo</h1>
+      <p>Preencha e veja a folha pronta na mesma hora. O que ficar vazio não aparece.</p>
+
+      <div class="colunas">
+        <form id="form-curriculo">
+          <h2>Contato</h2>
+          <label for="cv-nome">Nome</label>
+          <input type="text" id="cv-nome" name="nome" autocomplete="name">
+          <label for="cv-cidade">Cidade</label>
+          <input type="text" id="cv-cidade" name="cidade">
+          <label for="cv-email">E-mail</label>
+          <input type="email" id="cv-email" name="email" autocomplete="email">
+          <label for="cv-telefone">Telefone</label>
+          <input type="tel" id="cv-telefone" name="telefone" autocomplete="tel">
+          <label for="cv-link">LinkedIn, GitHub ou portfólio</label>
+          <input type="text" id="cv-link" name="link">
+          <p>Não precisa de CPF, RG, foto nem endereço completo.</p>
+
+          <h2>Sobre você</h2>
+          <label for="cv-objetivo">Objetivo</label>
+          <textarea id="cv-objetivo" name="objetivo" rows="2" placeholder="Ex.: Estágio em suporte de TI"></textarea>
+          <label for="cv-curso">Curso</label>
+          <input type="text" id="cv-curso" name="curso">
+          <label for="cv-faculdade">Faculdade ou escola</label>
+          <input type="text" id="cv-faculdade" name="faculdade">
+          <label for="cv-formatura">Período ou previsão de formatura</label>
+          <input type="text" id="cv-formatura" name="formatura" placeholder="Ex.: 3º semestre, formatura em 2028">
+          <label for="cv-habilidades">Habilidades</label>
+          <input type="text" id="cv-habilidades" name="habilidades" placeholder="Ex.: Excel, HTML e atendimento">
+
+          <h2>O que você já fez</h2>
+          <p>Escreva um item por linha.</p>
+          <label for="cv-experiencias">Experiências, trabalho voluntário ou monitoria</label>
+          <textarea id="cv-experiencias" name="experiencias" rows="4" placeholder="Ex.: Atendente na Loja Sol, 2025. Ajudei clientes e organizei o estoque."></textarea>
+          <label for="cv-projetos">Projetos</label>
+          <textarea id="cv-projetos" name="projetos" rows="3"></textarea>
+          <label for="cv-cursos">Cursos e certificados</label>
+          <textarea id="cv-cursos" name="cursos" rows="3"></textarea>
+          <label for="cv-idiomas">Idiomas</label>
+          <textarea id="cv-idiomas" name="idiomas" rows="2" placeholder="Ex.: Inglês, leitura intermediária"></textarea>
+        </form>
+
+        <div>
+          <div class="acoes">
+            <button type="button" class="principal" id="baixar-curriculo">Salvar em PDF</button>
+            <button type="button" data-tela="apresentacoes">Voltar para Textos</button>
+          </div>
+          <p id="aviso-curriculo" class="aviso" role="status"></p>
+          <p id="dica-pdf">Na janela que abrir, escolha "Salvar como PDF". O melhor é caber em uma página.</p>
+          <!-- O curriculo.js monta a folha. Só ela sai na impressão -->
+          <article id="folha" aria-label="Prévia do currículo"></article>
+        </div>
       </div>
     </section>
 
@@ -867,9 +989,12 @@
   <script src="js/resumo.js"></script>
   <script src="js/cadastro.js"></script>
   <script src="js/candidaturas.js"></script>
+  <script src="js/agenda.js"></script>
   <script src="js/lembretes.js"></script>
   <script src="js/retorno.js"></script>
+  <script src="js/alerta.js"></script>
   <script src="js/textos.js"></script>
+  <script src="js/curriculo.js"></script>
   <script src="js/ia.js"></script>
   <script src="js/buscar.js"></script>
   <script src="js/treino.js"></script>

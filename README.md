@@ -20,6 +20,9 @@ O nome vem de "es**tági**o" 🐸
 - Aba separada para as vagas que não avançaram, com o motivo
 - Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga
+- Lembretes na agenda do celular, pelo Google Agenda ou por um arquivo que serve para as outras
+- Checagem de anúncio: mostra sinais comuns em golpes de vaga falsa, sem prometer que a vaga é segura
+- Currículo com prévia na hora, para salvar em PDF
 - Leitura do e-mail da empresa, que sugere a nova etapa e só muda com a sua confirmação
 - Textos prontos com os dados do perfil e da vaga, contador de caracteres e botão de copiar
 - Pedidos prontos para usar a sua própria IA (ChatGPT, Gemini ou Claude) nos textos e no treino, sem enviar nada sozinho
@@ -78,8 +81,11 @@ tagi/
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
+│   ├── agenda.js        leva o lembrete para a agenda do celular
 │   ├── retorno.js       lê o e-mail colado e sugere a etapa
+│   ├── alerta.js        procura sinais de golpe em um anúncio
 │   ├── textos.js        preenche, conta e copia os textos
+│   ├── curriculo.js     monta a folha do currículo
 │   ├── buscar.js        monta os links dos sites de vagas
 │   ├── ia.js            abre a IA que a pessoa já usa
 │   ├── treino.js        as perguntas, o cronômetro e as histórias

@@ -1967,3 +1967,145 @@ main .salva button.principal {
     animation: none;
   }
 }
+
+/* Checar anúncio */
+#lista-sinais {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-sinais:empty {
+  display: none;
+}
+
+#lista-sinais li {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+}
+
+#lista-sinais .grave {
+  border-color: var(--rosa-forte);
+}
+
+#lista-sinais q {
+  overflow-wrap: anywhere;
+}
+
+.alerta-grave {
+  background: var(--rosa);
+}
+
+.lista-simples {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* Currículo */
+#form-curriculo {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+#form-curriculo h2:not(:first-child) {
+  margin-top: 16px;
+}
+
+#folha {
+  padding: 24px 20px;
+  border: 1px solid var(--borda-vaga);
+  color: #1c1c1c;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#folha h2 {
+  font-size: 24px;
+}
+
+#folha h3 {
+  margin: 16px 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #9a9a9a;
+  font-size: 15px;
+}
+
+#folha p {
+  color: inherit;
+}
+
+#folha ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Na impressão da tela Currículo, só a folha aparece */
+@media print {
+  .topo,
+  .menu,
+  #guia,
+  #curriculo > h1,
+  #curriculo > p,
+  #form-curriculo,
+  #curriculo .acoes,
+  #aviso-curriculo,
+  #dica-pdf {
+    display: none !important;
+  }
+
+  body,
+  main,
+  #curriculo,
+  #curriculo .colunas,
+  #curriculo .colunas > div {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #folha {
+    padding: 0;
+    border: 0;
+    font-size: 11pt;
+  }
+
+  #folha h3 {
+    break-after: avoid; /* o título não fica sozinho no fim da página */
+  }
+
+  #folha li {
+    break-inside: avoid;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 18mm;
+}
+
+/* Agenda: o link tem a mesma cara dos botões */
+#link-google {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--rosa-forte);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#janela-agenda p {
+  margin-top: 8px;
+}

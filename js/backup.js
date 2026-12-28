@@ -79,6 +79,7 @@ function lerBackup(texto) {
     perguntas: lido.perguntas || [],
     historias: lido.historias || [],
     perfil: {},
+    curriculo: {},
     ia: String(lido.ia || ""),
     jogo: lerJogo(lido.jogo),
   };
@@ -111,6 +112,9 @@ function lerBackup(texto) {
   });
   Object.entries(lido.perfil || {}).forEach(function ([campo, valor]) {
     novos.perfil[campo] = String(valor);
+  });
+  Object.entries(lido.curriculo || {}).forEach(function ([campo, valor]) {
+    novos.curriculo[campo] = String(valor);
   });
   return novos;
 }

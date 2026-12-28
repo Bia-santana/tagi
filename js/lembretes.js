@@ -103,6 +103,13 @@ function criarItemLembrete(lembrete) {
 
   const acoes = document.createElement("div");
   acoes.className = "acoes";
+  if (!lembrete.concluido) {
+    acoes.append(
+      criarBotao("Agenda", lembrete.titulo, function () {
+        abrirAgenda(lembrete);
+      })
+    );
+  }
   acoes.append(
     criarBotao("Editar", lembrete.titulo, function () {
       abrirFormLembrete(lembrete);
