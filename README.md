@@ -25,6 +25,7 @@ O nome vem de "es**tági**o" 🐸
 - Pedidos prontos para usar a sua própria IA (ChatGPT, Gemini ou Claude) nos textos e no treino, sem enviar nada sozinho
 - Busca de estágio em seis sites de vagas, com a área e o lugar já preenchidos
 - Treino de entrevista com cronômetro de 2 minutos, anotações e perguntas próprias
+- Entrevista por voz: o Tagi lê a pergunta, a pessoa responde falando e o texto aparece para conferir. Onde o navegador não entende fala, dá para escrever
 - Banco de histórias reais para usar nas respostas
 - Início com o próximo lembrete, as vagas por semana e por etapa e o atalho para o treino
 - Backup em um arquivo, para baixar e recuperar os dados
@@ -82,6 +83,7 @@ tagi/
 │   ├── buscar.js        monta os links dos sites de vagas
 │   ├── ia.js            abre a IA que a pessoa já usa
 │   ├── treino.js        as perguntas, o cronômetro e as histórias
+│   ├── voz.js           a entrevista por voz
 │   ├── metas.js         o joguinho das metas
 │   ├── backup.js        baixa e recupera os dados
 │   ├── privacidade.js   apaga todos os dados

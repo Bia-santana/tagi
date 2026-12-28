@@ -544,6 +544,9 @@
         <h2>Quando algo sai daqui</h2>
         <p>Só quando você escolhe. O pedido para a IA leva os dados que aparecem nele, e a busca de vagas leva a área e o lugar para o site que você abrir. Cada site tem as próprias regras de privacidade.</p>
 
+        <h2>O microfone</h2>
+        <p>Só liga quando você toca em "Responder por voz". O Tagi não grava nem guarda o áudio. Quem transforma a fala em texto é o navegador, e alguns, como o Chrome, enviam o áudio para os servidores da empresa deles. Se preferir, responda escrevendo.</p>
+
         <h2>O e-mail que você cola</h2>
         <p>O texto é lido só no aparelho e não fica salvo.</p>
 
@@ -628,7 +631,7 @@
       <div class="abas tres-abas">
         <button type="button" id="aba-perguntas" aria-pressed="true">Perguntas</button>
         <button type="button" id="aba-historias" aria-pressed="false">Histórias</button>
-        <button type="button" id="aba-recrutador" aria-pressed="false">Com IA</button>
+        <button type="button" id="aba-recrutador" aria-pressed="false">Recrutador</button>
       </div>
 
       <div id="area-perguntas" class="colunas">
@@ -709,31 +712,89 @@
         <ul id="lista-historias"></ul>
       </div>
 
-      <div id="area-recrutador" class="colunas" hidden>
-        <div>
-          <p>A sua IA faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
+      <div id="area-recrutador" hidden>
+        <div class="escolhas">
           <div>
             <label for="vaga-do-treino">Entrevista para qual vaga?</label>
             <select id="vaga-do-treino"></select>
+          </div>
+        </div>
+
+        <div class="colunas">
+          <div class="quadro">
+            <!-- 1. Antes de começar -->
+            <div id="voz-inicio">
+              <h2>Entrevista por voz com o Tagi</h2>
+              <p>São 5 perguntas. O Tagi lê cada uma em voz alta, e você responde falando ou escrevendo.</p>
+              <p>No fim, você pode levar as respostas para a sua IA avaliar. Elas não ficam salvas no app.</p>
+              <button type="button" id="comecar-voz" class="principal">Começar entrevista</button>
+            </div>
+
+            <!-- 2. Uma pergunta por vez -->
+            <div id="voz-pergunta" hidden>
+              <div class="fala-do-tagi">
+                <img id="tagi-recrutador" src="imagens/tagi.svg" alt="" width="64" height="64">
+                <div>
+                  <p id="numero-voz"></p>
+                  <h2 id="texto-voz" tabindex="-1"></h2>
+                </div>
+              </div>
+              <div class="acoes">
+                <button type="button" id="falar-resposta" aria-pressed="false">Responder por voz</button>
+                <button type="button" id="ouvir-pergunta">Ouvir de novo</button>
+              </div>
+              <p id="aviso-voz" class="aviso" role="status"></p>
+              <p id="fala-parcial"></p>
+              <label for="resposta-voz">Sua resposta. Confira e corrija se precisar</label>
+              <textarea id="resposta-voz" rows="6"></textarea>
+              <div class="acoes">
+                <button type="button" id="proxima-voz" class="principal">Próxima pergunta</button>
+                <button type="button" id="pular-voz">Pular</button>
+                <button type="button" id="sair-voz">Sair</button>
+              </div>
+            </div>
+
+            <!-- 3. O pedido com as perguntas e as respostas -->
+            <div id="voz-fim" hidden>
+              <h2 id="titulo-fim-voz" tabindex="-1"></h2>
+              <p id="frase-fim-voz"></p>
+              <div id="area-avaliar">
+                <div class="acoes">
+                  <button type="button" id="copiar-avaliacao" class="principal">Copiar pedido</button>
+                  <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+                <p id="aviso-avaliacao" class="aviso" role="status"></p>
+                <details>
+                  <summary>Ver o pedido</summary>
+                  <div>
+                    <p id="pedido-avaliacao" class="pedido"></p>
+                  </div>
+                </details>
+              </div>
+              <button type="button" id="outra-voz">Fazer outra entrevista</button>
+            </div>
+          </div>
+
+          <div class="quadro">
+            <h2>Ou converse direto com a sua IA</h2>
+            <p>Ela faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
             <label for="ia-do-treino">Qual IA você usa?</label>
             <select id="ia-do-treino" class="escolher-ia"></select>
             <div class="acoes">
-              <button type="button" id="copiar-entrevista" class="principal">Copiar pedido</button>
+              <button type="button" id="copiar-entrevista">Copiar pedido</button>
               <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
             </div>
             <p id="aviso-entrevista" class="aviso" role="status"></p>
+            <p>Depois de abrir, cole o pedido na conversa e envie.</p>
+            <details>
+              <summary>Ver o pedido</summary>
+              <div>
+                <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
+                <p id="pedido-entrevista" class="pedido"></p>
+              </div>
+            </details>
+            <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
           </div>
-          <p>Depois de abrir, cole o pedido na conversa e envie.</p>
-        </div>
-        <div>
-          <details>
-            <summary>Ver o pedido</summary>
-            <div>
-              <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
-              <p id="pedido-entrevista" class="pedido"></p>
-            </div>
-          </details>
-          <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
         </div>
       </div>
 
@@ -748,6 +809,17 @@
       </dialog>
     </section>
 
+    <!-- Aparece uma vez, antes de ligar o microfone -->
+    <dialog id="aviso-microfone" aria-labelledby="titulo-microfone">
+      <h2 id="titulo-microfone">Ligar o microfone?</h2>
+      <p>O navegador transforma sua fala em texto. Para isso, alguns, como o Chrome, enviam o áudio para os servidores da empresa deles.</p>
+      <p>O Tagi não grava nem guarda o áudio. Evite falar nomes de clientes, pacientes ou colegas. Se preferir, responda escrevendo.</p>
+      <div class="acoes">
+        <button type="button" id="nao-microfone">Prefiro escrever</button>
+        <button type="button" id="sim-microfone" class="principal">Ligar</button>
+      </div>
+    </dialog>
+
     <section class="tela" id="tutorial" hidden>
       <h1>Tutorial</h1>
       <p>O Tagi mostra cada parte do app, uma ideia por vez. Nada do que você salvou muda.</p>
@@ -759,7 +831,7 @@
     <!-- Fica fora das telas porque Textos e Treino usam a mesma janela -->
     <dialog id="aviso-ia" aria-labelledby="titulo-aviso-ia">
       <h2 id="titulo-aviso-ia">O pedido leva dados seus</h2>
-      <p>Ele pode ter seu nome, curso, cidade, habilidades, projeto, link e a vaga. Ao colar em uma IA, esses dados vão para o site dela.</p>
+      <p>Ele pode ter seu nome, curso, cidade, habilidades, projeto, link, a vaga e as respostas do treino. Ao colar em uma IA, esses dados vão para o site dela.</p>
       <p>Leia o pedido antes de enviar e tire o que não quiser compartilhar.</p>
       <div class="acoes">
         <button type="button" id="nao-ia">Cancelar</button>
@@ -801,6 +873,7 @@
   <script src="js/ia.js"></script>
   <script src="js/buscar.js"></script>
   <script src="js/treino.js"></script>
+  <script src="js/voz.js"></script>
   <script src="js/metas.js"></script>
   <script src="js/backup.js"></script>
   <script src="js/privacidade.js"></script>

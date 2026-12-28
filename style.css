@@ -1904,3 +1904,66 @@ main .salva button.principal {
     transition: none;
   }
 }
+
+/* Entrevista por voz */
+#area-recrutador,
+#voz-inicio,
+#voz-pergunta,
+#voz-fim,
+#area-avaliar {
+  display: grid;
+  gap: 16px;
+}
+
+#voz-inicio > button,
+#voz-fim > button {
+  justify-self: start;
+}
+
+.fala-do-tagi {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+#texto-voz {
+  overflow-wrap: anywhere;
+}
+
+#texto-voz:focus,
+#titulo-fim-voz:focus {
+  outline: none; /* recebem o foco só para o leitor de tela */
+}
+
+#tagi-recrutador.falando {
+  transform-origin: 50% 100%;
+  animation: conversar 0.5s ease-in-out infinite;
+}
+
+#falar-resposta[aria-pressed="true"] {
+  background: var(--rosa);
+  border-color: var(--rosa-forte);
+}
+
+#aviso-voz:empty,
+#fala-parcial:empty {
+  display: none;
+}
+
+#fala-parcial {
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+@keyframes conversar {
+  50% {
+    transform: scale(1.03, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tagi-recrutador.falando {
+    animation: none;
+  }
+}

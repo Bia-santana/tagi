@@ -6,6 +6,7 @@ const telas = document.querySelectorAll(".tela");
 
 // 2. Recebe o id de uma tela, mostra essa tela e esconde as outras
 function mostrarTela(idDaTela) {
+  pararVoz(); // o microfone nunca fica ligado em outra tela
   let botaoDoMenu = idDaTela;
   telas.forEach(function (tela) {
     tela.hidden = tela.id !== idDaTela;

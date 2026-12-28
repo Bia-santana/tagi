@@ -59,7 +59,7 @@ const ASSUNTOS = [
       { tela: "treino", alvo: "#botao-tempo", texto: "Toque em Começar e responda em voz alta, como na entrevista." },
       { tela: "treino", alvo: "#notas", texto: "No fim, diga como foi. As perguntas em que você travou voltam mais uma vez." },
       { tela: "treino", alvo: "#aba-historias", texto: "Guarde histórias reais suas. Elas ajudam a responder quase todas as perguntas." },
-      { tela: "treino", alvo: "#aba-recrutador", texto: "Aqui você copia um pedido para a sua IA fazer o papel de quem entrevista." },
+      { tela: "treino", alvo: "#aba-recrutador", texto: "Aqui eu faço uma entrevista em voz alta, e você responde falando. No fim, a sua IA pode avaliar." },
     ],
   },
   {

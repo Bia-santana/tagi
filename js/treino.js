@@ -422,6 +422,7 @@ function atualizarRecrutador() {
 
 // 11. Mostra a área da aba escolhida e esconde as outras
 function abrirAbaTreino(escolhida) {
+  pararVoz();
   abasTreino.forEach(function (aba) {
     aba.area.hidden = aba !== escolhida;
     aba.botao.setAttribute("aria-pressed", aba === escolhida);
