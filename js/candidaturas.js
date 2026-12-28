@@ -152,6 +152,19 @@ function criarDetalhe(nome, valor) {
   return detalhe;
 }
 
+// O contato aparece como link quando a pessoa guardou um endereço
+function criarContato(vaga) {
+  const detalhe = criarDetalhe("Contato", vaga.contatoNome);
+  if (vaga.contatoLink) {
+    const link = criarElemento("a", vaga.contatoNome || "Abrir contato");
+    link.href = enderecoDoContato(vaga.contatoLink);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    detalhe.lastElementChild.replaceChildren(link);
+  }
+  return detalhe;
+}
+
 // 5. Monta o cartão de uma vaga
 function criarCartao(vaga) {
   const cartao = document.createElement("li");
@@ -197,6 +210,9 @@ function criarCartao(vaga) {
         vaga.bolsa.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
       )
     );
+  }
+  if (vaga.contatoNome || vaga.contatoLink) {
+    detalhes.append(criarContato(vaga));
   }
   cartao.append(detalhes);
 
@@ -249,6 +265,8 @@ function abrirFormulario(vaga) {
     formulario.elements.etapa.value = vaga.etapa;
     formulario.elements.motivo.value = vaga.motivo || "";
     formulario.elements.dataEnvio.value = vaga.dataEnvio;
+    formulario.elements.contatoNome.value = vaga.contatoNome || "";
+    formulario.elements.contatoLink.value = vaga.contatoLink || "";
     formulario.elements.observacoes.value = vaga.observacoes;
   } else {
     idEmEdicao = null;
@@ -311,6 +329,8 @@ async function salvarFormulario(evento) {
     ultimaEtapa: descobrirUltimaEtapa(campos.etapa.value, vagaAntiga),
     motivo: campos.etapa.value === "Não avançou" ? campos.motivo.value : "",
     dataEnvio: campos.dataEnvio.value,
+    contatoNome: campos.contatoNome.value.trim(),
+    contatoLink: limparContato(campos.contatoLink.value),
     observacoes: campos.observacoes.value.trim(),
     ...datasDaVaga(campos.etapa.value, vagaAntiga),
   };
@@ -387,6 +407,18 @@ function datasDaVaga(etapaNova, vagaAntiga) {
 // Só aceita endereços de site, que começam com http:// ou https://
 function limparLink(link) {
   return /^https?:\/\//i.test(link.trim()) ? link.trim() : "";
+}
+
+// O contato pode ser um site ou um e-mail. Qualquer outra coisa fica de fora
+function limparContato(texto) {
+  const contato = texto.trim();
+  const eEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contato);
+  return eEmail ? contato : limparLink(contato);
+}
+
+// O "mailto:" faz o aparelho abrir o aplicativo de e-mail
+function enderecoDoContato(contato) {
+  return limparLink(contato) || "mailto:" + encodeURIComponent(contato);
 }
 
 function guardarEMostrar() {

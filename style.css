@@ -2990,3 +2990,15 @@ button:active {
     max-width: 480px;
   }
 }
+
+/* Contato: dentro dos detalhes, o link acompanha o texto */
+.vaga dd a {
+  padding: 0;
+}
+
+#link-retorno {
+  justify-self: start;
+  padding: 8px 0;
+  color: var(--texto);
+  font-weight: 600;
+}

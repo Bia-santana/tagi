@@ -116,6 +116,8 @@ function lerBackup(texto) {
       ...vaga,
       link: limparLink(String(vaga.link || "")),
       bolsa: Number(vaga.bolsa) || 0,
+      contatoNome: String(vaga.contatoNome || ""),
+      contatoLink: limparContato(String(vaga.contatoLink || "")),
       novidadeEm: dataCerta(vaga.novidadeEm) ? vaga.novidadeEm : "",
       mensagemEm: dataCerta(vaga.mensagemEm) ? vaga.mensagemEm : "",
     };

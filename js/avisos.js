@@ -8,6 +8,9 @@ function textoDoAviso(campo) {
   if (campo.validity.typeMismatch && campo.type === "url") {
     return "Cole o link inteiro, começando com https://";
   }
+  if (campo.validity.patternMismatch && campo.title) {
+    return campo.title + "."; // o title do campo explica o formato
+  }
   return campo.validationMessage; // os outros casos, com o texto do navegador
 }
 

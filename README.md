@@ -18,6 +18,7 @@ O nome vem de "es**tági**o" 🐸
 - Vagas salvas no navegador, mesmo depois de fechar a página
 - Filtro por etapa
 - Aba separada para as vagas que não avançaram, com o motivo
+- Contato de quem cuida da vaga, com link ou e-mail
 - Aviso das vagas paradas há 7 dias ou mais, com a mensagem pronta para pedir retorno
 - Resumo com quantas vagas chegaram a cada etapa e a porcentagem de entrevistas
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga

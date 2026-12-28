@@ -389,6 +389,12 @@
         <label for="link">Link do anúncio (opcional)</label>
         <input type="url" id="link" name="link" placeholder="https://">
 
+        <label for="contato-nome">Quem cuida da vaga (opcional)</label>
+        <input type="text" id="contato-nome" name="contatoNome" maxlength="80" autocomplete="off" placeholder="Nome do recrutador ou recrutadora">
+
+        <label for="contato-link">LinkedIn ou e-mail dessa pessoa (opcional)</label>
+        <input type="text" id="contato-link" name="contatoLink" inputmode="email" maxlength="300" autocomplete="off" pattern="\s*(https?:\/\/\S+|[^\s@]+@[^\s@]+\.[^\s@]+)\s*" title="Cole o link completo, com https://, ou um e-mail">
+
         <label for="observacoes">Observações (opcional)</label>
         <textarea id="observacoes" name="observacoes" rows="3"></textarea>
 
@@ -532,6 +538,7 @@
           <!-- Aparece quando a vaga escolhida está sem resposta -->
           <div id="area-retorno" class="quadro" hidden>
             <p id="frase-retorno"></p>
+            <a id="link-retorno" target="_blank" rel="noopener noreferrer" hidden></a>
             <button type="button" id="ja-mandei">Já mandei a mensagem</button>
           </div>
           <p id="aviso-retorno" class="aviso" role="status"></p>
@@ -659,7 +666,7 @@
       <h1>Privacidade</h1>
       <div class="leitura">
         <h2>O que o Tagi guarda</h2>
-        <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
+        <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno e o contato de quem cuida dela, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
         <p data-com-conta hidden>Sem conta, só neste navegador, neste aparelho. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>

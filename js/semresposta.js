@@ -6,6 +6,7 @@ const listaParadas = document.querySelector("#lista-paradas");
 const maisParadas = document.querySelector("#mais-paradas");
 const areaRetorno = document.querySelector("#area-retorno");
 const fraseRetorno = document.querySelector("#frase-retorno");
+const linkRetorno = document.querySelector("#link-retorno");
 const avisoRetorno = document.querySelector("#aviso-retorno");
 
 const DIAS_PARA_AVISAR = 7;
@@ -113,11 +114,20 @@ function mostrarAreaRetorno() {
   }
 
   const dias = diasSemNovidade(vaga);
-  let frase = "Sem novidade há " + dias + " dias. Copie e mande por onde você falou com a empresa.";
+  const paraQuem = vaga.contatoNome
+    ? "para " + vaga.contatoNome
+    : "por onde você falou com a empresa";
+  let frase = "Sem novidade há " + dias + " dias. Copie e mande " + paraQuem + ".";
   if (dias >= DIAS_PARA_SEGUIR) {
     frase = frase + " Já faz bastante tempo, então vale continuar buscando outras vagas também.";
   }
   fraseRetorno.textContent = frase;
+
+  linkRetorno.hidden = !vaga.contatoLink;
+  if (vaga.contatoLink) {
+    linkRetorno.href = enderecoDoContato(vaga.contatoLink);
+    linkRetorno.textContent = "Abrir contato";
+  }
 }
 
 function anotarMensagem() {
