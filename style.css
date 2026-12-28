@@ -184,7 +184,8 @@ main #tagi {
   animation: respirar 3.6s ease-in-out infinite;
 }
 
-#tagi .palpebras {
+#tagi .palpebras,
+#entrada .palpebras {
   opacity: 0;
   animation: piscar 5s infinite;
 }
@@ -249,6 +250,7 @@ main #tagi {
 @media (prefers-reduced-motion: reduce) {
   #tagi .sapinho,
   #tagi .palpebras,
+  #entrada .palpebras,
   #tagi.pulando .folha {
     animation: none;
   }
@@ -438,6 +440,7 @@ main #tagi {
 /* Botões do conteúdo */
 main button,
 #ajuda,
+#entrada button,
 #pular-abertura {
   min-height: 44px;
   padding: 8px 16px;
@@ -452,7 +455,8 @@ main button,
 }
 
 /* A ação mais importante de cada tela */
-main button.principal {
+main button.principal,
+#entrada button.principal {
   border-color: var(--rosa-forte);
   background: var(--rosa-forte);
   color: white;
@@ -2233,4 +2237,147 @@ main .salva button.principal {
 
 #escolha-sem-vaga button {
   margin: 8px 0;
+}
+
+/* Entrada: a cena em cima e o painel branco por cima dela. Fica logo abaixo da abertura */
+#entrada {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  grid-template-rows: minmax(190px, 1fr) auto;
+  overflow: hidden auto;
+  overscroll-behavior: contain; /* a página de trás não rola junto */
+  background: var(--papel);
+}
+
+#entrada[hidden] {
+  display: none;
+}
+
+.cenario {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.caminhante {
+  transform-origin: 146px 362px; /* os pés do sapinho */
+}
+
+.painel-entrada {
+  position: relative;
+  margin-top: -28px;
+  padding: 24px max(24px, calc(50% - 190px)) 16px;
+  border-radius: 28px 28px 0 0;
+  background: var(--papel);
+}
+
+.painel-entrada [data-parte]:not([hidden]),
+#form-entrada {
+  display: grid;
+  gap: 8px;
+}
+
+.painel-entrada p {
+  margin: 0;
+}
+
+.painel-entrada .nome-entrada {
+  width: max-content;
+  margin: 0 auto 12px;
+  color: var(--texto);
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1;
+  transform-origin: 0 0;
+}
+
+.painel-entrada h1 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#entrada button.principal,
+#tenho-backup {
+  min-height: 50px;
+}
+
+#erro-entrada {
+  color: #a02f55;
+  font-weight: 600;
+}
+
+#erro-entrada:empty {
+  display: none;
+}
+
+.rodape-entrada {
+  font-size: 13px;
+  text-align: center;
+}
+
+#entrada .rodape-entrada button {
+  padding: 0 6px;
+  border: 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* No computador, a cena fica à esquerda, e o painel, à direita */
+@media (min-width: 900px) {
+  #entrada {
+    grid-template: 1fr / 1.35fr 1fr;
+  }
+
+  .painel-entrada {
+    display: grid;
+    align-content: center;
+    margin: 0 0 0 -28px;
+    padding: 40px max(40px, calc(50% - 190px));
+    border-radius: 28px 0 0 28px;
+  }
+
+  .painel-entrada .nome-entrada {
+    font-size: 104px;
+  }
+
+  .painel-entrada h1 {
+    font-size: 23px;
+  }
+}
+
+/* Da abertura para a entrada (js/entrada.js): o rosa da abertura já é o céu da cena */
+@media (prefers-reduced-motion: no-preference) {
+  #abertura.com-entrada.tocando {
+    animation: none;
+  }
+}
+
+#abertura.transparente {
+  background: none;
+}
+
+#abertura .letreiro {
+  transform-origin: 0 0;
+}
+
+#entrada.chegando {
+  overflow: hidden;
+  background: var(--rosa);
+}
+
+#entrada.chegando .cenario {
+  overflow: visible; /* as colinas sobem de fora da caixa do desenho */
+}
+
+.a-de-letra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 83%;
 }

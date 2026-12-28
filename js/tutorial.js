@@ -207,3 +207,10 @@ botaoContinuar.addEventListener("click", function () {
   const assunto = buscarAssunto(parou.assunto);
   comecarAssunto(assunto, Math.min(parou.passo, assunto.passos.length - 1));
 });
+
+// Mostra a abertura e a entrada outra vez. Os dados salvos não mudam
+document.querySelector("#rever-abertura").addEventListener("click", function () {
+  sessionStorage.removeItem("tagi-abriu");
+  sessionStorage.setItem("tagi-rever", "sim");
+  location.reload();
+});

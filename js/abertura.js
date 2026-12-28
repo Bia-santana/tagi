@@ -3,6 +3,17 @@
 
 const abertura = document.querySelector("#abertura");
 
+// Sem nada salvo, é a primeira vez: depois da abertura vem a tela de entrada (js/entrada.js)
+let temDadosSalvos = true;
+let mostrarEntrada = false;
+try {
+  temDadosSalvos = localStorage.getItem("tagi") !== null;
+  mostrarEntrada = !temDadosSalvos || sessionStorage.getItem("tagi-rever") === "sim";
+  sessionStorage.removeItem("tagi-rever");
+} catch (erro) {
+  // O navegador não deixa guardar nada, então o app abre direto no Início
+}
+
 // 1. O sessionStorage dura até a aba fechar, então a abertura não se repete a cada recarga.
 //    Quem ainda não tem nada salvo vê a versão completa, e os outros veem a curta
 function escolherAbertura() {
@@ -11,7 +22,7 @@ function escolherAbertura() {
       return "nenhuma";
     }
     sessionStorage.setItem("tagi-abriu", "sim");
-    return localStorage.getItem("tagi") ? "curta" : "completa";
+    return mostrarEntrada ? "completa" : "curta";
   } catch (erro) {
     return "nenhuma"; // o navegador não deixa guardar nada
   }
@@ -19,12 +30,14 @@ function escolherAbertura() {
 
 function fecharAbertura() {
   abertura.hidden = true;
+  terminarEntrada(); // se a entrada estava chegando, ela vai direto para o lugar
 }
 
 // 2. Mostra a abertura. A classe "tocando" liga a animação depois que a fonte carrega
 const tipoDeAbertura = escolherAbertura();
 if (tipoDeAbertura !== "nenhuma") {
   abertura.classList.add(tipoDeAbertura);
+  abertura.classList.toggle("com-entrada", mostrarEntrada);
   abertura.hidden = false;
   document.fonts.load("800 1em Nunito").finally(function () {
     abertura.classList.add("tocando");

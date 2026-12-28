@@ -78,6 +78,7 @@ tagi/
 │   ├── dados.js         salva e lê os dados do navegador
 │   ├── resumo.js        as barras e a porcentagem
 │   ├── abertura.js      a animação de quando o app abre
+│   ├── entrada.js       a primeira tela, sem conta e sem senha
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
