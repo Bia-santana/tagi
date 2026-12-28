@@ -93,6 +93,7 @@ tagi/
 │   ├── abertura.js      a animação de quando o app abre
 │   ├── entrada.js       a primeira tela de quem ainda não usou o app
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
+│   ├── movimento.js     as animações das listas e dos números
 │   ├── desfazer.js      volta atrás depois de excluir
 │   ├── etapa.js         muda a etapa direto no cartão
 │   ├── historico.js     o botão voltar vai para a tela anterior

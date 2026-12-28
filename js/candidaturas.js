@@ -438,12 +438,12 @@ function excluirVaga(vaga) {
     botaoNova.hidden = false;
   }
 
-  guardarEMostrar();
+  animarLista(lista, vaga.id, guardarEMostrar); // está no movimento.js
   mostrarLembretes(); // os lembretes desta vaga ficam sem o nome dela
 
   oferecerDesfazer("Vaga excluída: " + vaga.vaga + ".", function () {
     devolverItem(dados.candidaturas, vaga, posicao);
-    guardarEMostrar();
+    animarLista(lista, "", guardarEMostrar);
     mostrarLembretes();
   });
 }

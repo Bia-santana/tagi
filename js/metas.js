@@ -97,7 +97,7 @@ function mostrarNivel() {
   const proximo = NIVEIS[posicao + 1];
 
   nomeNivel.textContent = "Nível " + (posicao + 1) + ": " + nivel.nome;
-  totalPontos.textContent = pontos + (pontos === 1 ? " ponto" : " pontos");
+  girarNumero(totalPontos, pontos, pontos === 1 ? " ponto" : " pontos"); // está no movimento.js
 
   if (proximo) {
     const andou = calcularPorcentagem(pontos - nivel.pontos, proximo.pontos - nivel.pontos);

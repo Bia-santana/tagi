@@ -693,7 +693,57 @@ input[type="checkbox"] {
   min-height: 24px;
   height: 24px;
   margin: 0;
-  accent-color: #2f7a4d;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #5f7f6e;
+  border-radius: 6px;
+  background: #fff;
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  border-color: #2f7a4d;
+  background: #2f7a4d;
+}
+
+/* O certinho: duas bordas de uma caixa inclinada */
+input[type="checkbox"]:checked::after,
+main .salva button.principal::before {
+  content: "";
+  width: 6px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+main .salva button.principal::before {
+  display: inline-block;
+  margin: 0 10px 2px 0;
+  vertical-align: middle;
+}
+
+/* Aparece aos poucos, na ordem em que a mão desenha: a perna curta e depois a longa */
+@media (prefers-reduced-motion: no-preference) {
+  .recem-marcada::after,
+  main .salva button.principal::before {
+    animation: desenhar 0.32s ease-out both;
+  }
+}
+
+@keyframes desenhar {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%, 0 100%, 0 100%);
+  }
+  35% {
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 100% 100%, 0 100%, 0 60%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
 }
 
 .marcar {
@@ -3001,4 +3051,65 @@ button:active {
   padding: 8px 0;
   color: var(--texto);
   font-weight: 600;
+}
+
+/* Listas e números que se mexem (movimento.js) */
+#lista-vagas,
+#grupos-lembretes {
+  position: relative;
+}
+
+.saindo {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.saindo ul {
+  margin: 0;
+}
+
+/* Do grupo, a cópia só precisa do texto */
+.saindo.grupo {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+#total-enviadas,
+#total-pontos {
+  font-variant-numeric: tabular-nums;
+}
+
+.numero-girando {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+}
+
+.rolos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.rolos span {
+  flex: 1;
+  height: max-content;
+}
+
+/* Os algarismos ficam só no desenho. O leitor de tela lê o número final */
+.rolos span::before {
+  content: attr(data-numeros);
+  display: block;
+  color: var(--texto);
+  text-align: center;
+  white-space: pre;
+}
+
+#total-pontos .rolos span::before {
+  color: #a3355a;
 }

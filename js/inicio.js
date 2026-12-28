@@ -60,7 +60,7 @@ function mostrarEnviadas() {
     return semana.total;
   }));
 
-  totalEnviadas.textContent = total;
+  girarNumero(totalEnviadas, total); // está no movimento.js
   fraseSemana.textContent =
     (total === 1 ? "vaga enviada" : "vagas enviadas") + ", " + nestaSemana + " nesta semana";
 

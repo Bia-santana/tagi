@@ -96,7 +96,19 @@ function criarItemLembrete(lembrete) {
   caixinha.checked = lembrete.concluido;
   caixinha.addEventListener("change", function () {
     lembrete.concluido = caixinha.checked;
-    guardarLembretes();
+    caixinha.classList.toggle("recem-marcada", lembrete.concluido); // o CSS desenha o certinho
+    avisoErro.hidden = salvarDados(); // guarda na hora
+
+    // Espera o certinho se desenhar antes de mudar o lembrete de grupo
+    const espera = lembrete.concluido && !querMenosMovimento() ? 380 : 0;
+    setTimeout(function () {
+      const comFoco = document.activeElement === caixinha;
+      animarLista(gruposLembretes, "", mostrarLembretes);
+      const item = acharItemLembrete(lembrete.id);
+      if (comFoco && item) {
+        item.querySelector("input").focus({ preventScroll: true });
+      }
+    }, espera);
   });
 
   // Dentro da label, tocar no texto também marca a caixinha
@@ -131,8 +143,16 @@ function criarItemLembrete(lembrete) {
   );
 
   const item = document.createElement("li");
+  item.dataset.id = lembrete.id;
   item.append(marcar, acoes);
   return item;
+}
+
+// Acha na tela o item de um lembrete
+function acharItemLembrete(id) {
+  return Array.from(gruposLembretes.querySelectorAll("li")).find(function (item) {
+    return item.dataset.id === id;
+  });
 }
 
 // Devolve a vaga com esse id, ou undefined se ela não existe mais
@@ -225,11 +245,11 @@ function excluirLembrete(lembrete) {
   if (lembreteEmEdicao === lembrete.id) {
     fecharFormLembrete();
   }
-  guardarLembretes();
+  animarLista(gruposLembretes, lembrete.id, guardarLembretes); // está no movimento.js
 
   oferecerDesfazer("Lembrete excluído: " + lembrete.titulo + ".", function () {
     devolverItem(dados.lembretes, lembrete, posicao);
-    guardarLembretes();
+    animarLista(gruposLembretes, "", guardarLembretes);
   });
 }
 
