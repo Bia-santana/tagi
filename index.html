@@ -293,76 +293,81 @@
         </div>
       </div>
 
-      <!-- O textos.js coloca aqui o modelo já preenchido -->
-      <div class="texto-e-contador">
-        <p id="texto-pronto"></p>
-        <p id="contador"></p>
-      </div>
-      <p id="falta-preencher"></p>
-
-      <button type="button" class="principal" id="copiar-texto">Copiar texto</button>
-      <p id="aviso-copia" class="aviso" role="status"></p>
-
-      <details>
-        <summary>Quer a ajuda de uma IA?</summary>
-        <div id="area-ia">
-          <p>Copie o pedido, abra a sua IA e cole lá. Ele leva os dados do seu perfil que aparecem no texto.</p>
-          <label for="destaque">O que ela deve destacar? (opcional)</label>
-          <input type="text" id="destaque" maxlength="200" placeholder="Ex.: gosto de ajudar as pessoas">
-          <label for="ia-dos-textos">Qual IA você usa?</label>
-          <select id="ia-dos-textos" class="escolher-ia"></select>
-          <div class="acoes">
-            <button type="button" id="copiar-pedido">Copiar pedido</button>
-            <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
-          </div>
-          <p id="aviso-pedido" class="aviso" role="status"></p>
-          <p id="pedido-ia" class="pedido"></p>
-          <p>A IA pode errar. Leia tudo e confira se é verdade antes de enviar.</p>
-        </div>
-      </details>
-
-      <details id="area-perfil">
-        <summary>Meu perfil</summary>
-        <form id="form-perfil">
-          <p>Estes dados entram sozinhos nos textos e ficam só neste navegador.</p>
-          <label for="perfil-nome">Nome</label>
-          <input type="text" id="perfil-nome" name="nome" autocomplete="name">
-          <label for="perfil-curso">Curso</label>
-          <input type="text" id="perfil-curso" name="curso">
-          <label for="perfil-cidade">Cidade</label>
-          <input type="text" id="perfil-cidade" name="cidade">
-          <label for="perfil-habilidades">Habilidades</label>
-          <input type="text" id="perfil-habilidades" name="habilidades" placeholder="Ex.: Excel, HTML e atendimento">
-          <label for="perfil-projeto">Um projeto ou experiência</label>
-          <input type="text" id="perfil-projeto" name="projeto" placeholder="Ex.: um site para organizar estudos">
-          <label for="perfil-link">LinkedIn, GitHub ou portfólio</label>
-          <input type="text" id="perfil-link" name="link">
-        </form>
-      </details>
-
-      <details>
-        <summary>Mudar o modelo</summary>
-        <form id="form-modelo">
-          <p>O app troca sozinho [nome], [curso], [cidade], [habilidades], [projeto], [link], [vaga] e [empresa].</p>
-          <label for="titulo-modelo">Nome do modelo</label>
-          <input type="text" id="titulo-modelo" name="titulo" required pattern=".*\S.*" title="Escreva um nome para o modelo">
-          <label for="texto-modelo">Texto</label>
-          <textarea id="texto-modelo" name="texto" rows="8" required></textarea>
-          <div class="acoes">
-            <button type="submit">Salvar mudanças</button>
-            <button type="submit" id="salvar-novo-modelo">Salvar como novo</button>
-            <button type="button" id="excluir-modelo">Excluir modelo</button>
-          </div>
-        </form>
-      </details>
-
-      <details>
-        <summary>O site tem limite de caracteres?</summary>
+      <div class="colunas">
         <div>
-          <label for="limite">Limite</label>
-          <input type="number" id="limite" min="1" placeholder="Ex.: 500">
+          <!-- O textos.js coloca aqui o modelo já preenchido -->
+          <div class="texto-e-contador">
+            <p id="texto-pronto"></p>
+            <p id="contador"></p>
+          </div>
+          <p id="falta-preencher"></p>
+
+          <button type="button" class="principal" id="copiar-texto">Copiar texto</button>
+          <p id="aviso-copia" class="aviso" role="status"></p>
         </div>
-      </details>
+        <div>
+          <details>
+            <summary>Quer a ajuda de uma IA?</summary>
+            <div id="area-ia">
+              <p>Copie o pedido, abra a sua IA e cole lá. Ele leva os dados do seu perfil que aparecem no texto.</p>
+              <label for="destaque">O que ela deve destacar? (opcional)</label>
+              <input type="text" id="destaque" maxlength="200" placeholder="Ex.: gosto de ajudar as pessoas">
+              <label for="ia-dos-textos">Qual IA você usa?</label>
+              <select id="ia-dos-textos" class="escolher-ia"></select>
+              <div class="acoes">
+                <button type="button" id="copiar-pedido">Copiar pedido</button>
+                <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <p id="aviso-pedido" class="aviso" role="status"></p>
+              <p id="pedido-ia" class="pedido"></p>
+              <p>A IA pode errar. Leia tudo e confira se é verdade antes de enviar.</p>
+            </div>
+          </details>
+
+          <details id="area-perfil">
+            <summary>Meu perfil</summary>
+            <form id="form-perfil">
+              <p>Estes dados entram sozinhos nos textos e ficam só neste navegador.</p>
+              <label for="perfil-nome">Nome</label>
+              <input type="text" id="perfil-nome" name="nome" autocomplete="name">
+              <label for="perfil-curso">Curso</label>
+              <input type="text" id="perfil-curso" name="curso">
+              <label for="perfil-cidade">Cidade</label>
+              <input type="text" id="perfil-cidade" name="cidade">
+              <label for="perfil-habilidades">Habilidades</label>
+              <input type="text" id="perfil-habilidades" name="habilidades" placeholder="Ex.: Excel, HTML e atendimento">
+              <label for="perfil-projeto">Um projeto ou experiência</label>
+              <input type="text" id="perfil-projeto" name="projeto" placeholder="Ex.: um site para organizar estudos">
+              <label for="perfil-link">LinkedIn, GitHub ou portfólio</label>
+              <input type="text" id="perfil-link" name="link">
+            </form>
+          </details>
+
+          <details>
+            <summary>Mudar o modelo</summary>
+            <form id="form-modelo">
+              <p>O app troca sozinho [nome], [curso], [cidade], [habilidades], [projeto], [link], [vaga] e [empresa].</p>
+              <label for="titulo-modelo">Nome do modelo</label>
+              <input type="text" id="titulo-modelo" name="titulo" required pattern=".*\S.*" title="Escreva um nome para o modelo">
+              <label for="texto-modelo">Texto</label>
+              <textarea id="texto-modelo" name="texto" rows="8" required></textarea>
+              <div class="acoes">
+                <button type="submit">Salvar mudanças</button>
+                <button type="submit" id="salvar-novo-modelo">Salvar como novo</button>
+                <button type="button" id="excluir-modelo">Excluir modelo</button>
+              </div>
+            </form>
+          </details>
+
+          <details>
+            <summary>O site tem limite de caracteres?</summary>
+            <div>
+              <label for="limite">Limite</label>
+              <input type="number" id="limite" min="1" placeholder="Ex.: 500">
+            </div>
+          </details>
+        </div>
+      </div>
     </section>
 
     <!-- Não tem botão no menu. O data-menu diz qual botão fica marcado -->
@@ -427,52 +432,55 @@
         <button type="button" id="aba-recrutador" aria-pressed="false">Com IA</button>
       </div>
 
-      <div id="area-perguntas">
-        <!-- O treino.js coloca aqui a pergunta da vez -->
-        <div class="pergunta">
-          <h2 id="texto-pergunta"></h2>
-          <p id="tempo" role="timer"></p>
-          <div class="barra"><span id="barra-tempo"></span></div>
-          <div class="acoes">
-            <button type="button" class="principal" id="botao-tempo">Começar</button>
-            <button type="button" id="zerar-tempo">Zerar</button>
-            <button type="button" id="outra-pergunta">Outra pergunta</button>
-          </div>
-        </div>
-        <p id="aviso-tempo" class="aviso" role="status"></p>
-
+      <div id="area-perguntas" class="colunas">
         <div>
-          <label for="resposta">Anote os pontos da sua resposta</label>
-          <textarea id="resposta" rows="4" placeholder="Ex.: curso, um projeto e por que esta área"></textarea>
-        </div>
-
-        <div id="area-historia-da-pergunta">
-          <label for="historia-da-pergunta">Usar uma das minhas histórias</label>
-          <select id="historia-da-pergunta"></select>
-          <div id="historia-escolhida" class="historia"></div>
-        </div>
-
-        <div>
-          <h2 id="titulo-notas">Como foi?</h2>
-          <div class="acoes" id="notas" role="group" aria-labelledby="titulo-notas">
-            <button type="button">Travei</button>
-            <button type="button">Foi ok</button>
-            <button type="button">Mandei bem</button>
+          <!-- O treino.js coloca aqui a pergunta da vez -->
+          <div class="pergunta">
+            <h2 id="texto-pergunta"></h2>
+            <p id="tempo" role="timer"></p>
+            <div class="barra"><span id="barra-tempo"></span></div>
+            <div class="acoes">
+              <button type="button" class="principal" id="botao-tempo">Começar</button>
+              <button type="button" id="zerar-tempo">Zerar</button>
+              <button type="button" id="outra-pergunta">Outra pergunta</button>
+            </div>
           </div>
+          <p id="aviso-tempo" class="aviso" role="status"></p>
         </div>
-        <p id="aviso-nota" class="aviso" role="status"></p>
-
-        <details>
-          <summary>Todas as perguntas</summary>
+        <div>
           <div>
-            <form id="form-pergunta">
-              <label for="nova-pergunta">Adicionar uma pergunta</label>
-              <input type="text" id="nova-pergunta" name="texto" required maxlength="200" pattern=".*\S.*" title="Escreva a pergunta">
-              <button type="submit">Adicionar</button>
-            </form>
-            <ul id="lista-perguntas"></ul>
+            <label for="resposta">Anote os pontos da sua resposta</label>
+            <textarea id="resposta" rows="4" placeholder="Ex.: curso, um projeto e por que esta área"></textarea>
           </div>
-        </details>
+
+          <div id="area-historia-da-pergunta">
+            <label for="historia-da-pergunta">Usar uma das minhas histórias</label>
+            <select id="historia-da-pergunta"></select>
+            <div id="historia-escolhida" class="historia"></div>
+          </div>
+
+          <div>
+            <h2 id="titulo-notas">Como foi?</h2>
+            <div class="acoes" id="notas" role="group" aria-labelledby="titulo-notas">
+              <button type="button">Travei</button>
+              <button type="button">Foi ok</button>
+              <button type="button">Mandei bem</button>
+            </div>
+          </div>
+          <p id="aviso-nota" class="aviso" role="status"></p>
+
+          <details>
+            <summary>Todas as perguntas</summary>
+            <div>
+              <form id="form-pergunta">
+                <label for="nova-pergunta">Adicionar uma pergunta</label>
+                <input type="text" id="nova-pergunta" name="texto" required maxlength="200" pattern=".*\S.*" title="Escreva a pergunta">
+                <button type="submit">Adicionar</button>
+              </form>
+              <ul id="lista-perguntas"></ul>
+            </div>
+          </details>
+        </div>
       </div>
 
       <div id="area-historias" hidden>
@@ -502,28 +510,32 @@
         <ul id="lista-historias"></ul>
       </div>
 
-      <div id="area-recrutador" hidden>
-        <p>A sua IA faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
+      <div id="area-recrutador" class="colunas" hidden>
         <div>
-          <label for="vaga-do-treino">Entrevista para qual vaga?</label>
-          <select id="vaga-do-treino"></select>
-          <label for="ia-do-treino">Qual IA você usa?</label>
-          <select id="ia-do-treino" class="escolher-ia"></select>
-          <div class="acoes">
-            <button type="button" id="copiar-entrevista" class="principal">Copiar pedido</button>
-            <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
-          </div>
-          <p id="aviso-entrevista" class="aviso" role="status"></p>
-        </div>
-        <p>Depois de abrir, cole o pedido na conversa e envie.</p>
-        <details>
-          <summary>Ver o pedido</summary>
+          <p>A sua IA faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
           <div>
-            <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
-            <p id="pedido-entrevista" class="pedido"></p>
+            <label for="vaga-do-treino">Entrevista para qual vaga?</label>
+            <select id="vaga-do-treino"></select>
+            <label for="ia-do-treino">Qual IA você usa?</label>
+            <select id="ia-do-treino" class="escolher-ia"></select>
+            <div class="acoes">
+              <button type="button" id="copiar-entrevista" class="principal">Copiar pedido</button>
+              <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <p id="aviso-entrevista" class="aviso" role="status"></p>
           </div>
-        </details>
-        <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
+          <p>Depois de abrir, cole o pedido na conversa e envie.</p>
+        </div>
+        <div>
+          <details>
+            <summary>Ver o pedido</summary>
+            <div>
+              <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
+              <p id="pedido-entrevista" class="pedido"></p>
+            </div>
+          </details>
+          <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
+        </div>
       </div>
 
       <dialog id="confirmar-treino" aria-labelledby="titulo-excluir-treino">

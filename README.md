@@ -38,7 +38,7 @@ O nome vem de "es**tági**o" 🐸
 | 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟢 Pronta |
 | 3 | Lembretes, com destaque para os atrasados | 🟢 Pronta |
 | 4 | Textos de apresentação prontos para copiar e busca em sites de vagas | 🟢 Pronta |
-| 5 | Treino de entrevista com perguntas sorteadas e cronômetro | 🟡 Em andamento |
+| 5 | Treino de entrevista com perguntas sorteadas e cronômetro | 🟢 Pronta |
 | 6 | Resumo na tela inicial e backup dos dados | ⚪ A fazer |
 | 7 | Testes no celular e publicação do site | ⚪ A fazer |
 

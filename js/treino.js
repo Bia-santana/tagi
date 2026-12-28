@@ -66,8 +66,10 @@ function criarPergunta(texto, propria) {
 // 3. Escolhe qual pergunta aparece agora.
 //    perguntas é a lista das que ainda faltam nesta rodada
 function sortearPergunta(perguntas) {
-  // BEATRIZ FAZ: por enquanto, vem sempre a primeira da lista
-  const posicao = 0;
+  // Math.random() dá um número de 0 até quase 1. Multiplicar pelo tamanho da
+  // lista espalha esse número por ela, e Math.floor() tira a parte quebrada.
+  // Com 10 perguntas, o resultado vai de 0 a 9
+  const posicao = Math.floor(Math.random() * perguntas.length);
   return perguntas[posicao];
 }
 

@@ -890,12 +890,9 @@ details > div {
 }
 
 /* Treino: a pergunta da vez, com o cronômetro */
-#area-perguntas,
-#area-historias,
-#area-recrutador {
+#area-historias {
   display: grid;
   gap: 20px;
-  max-width: 640px;
 }
 
 .pergunta {
@@ -1010,4 +1007,99 @@ details > div {
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
+}
+
+/* Conteúdo em duas partes: uma embaixo da outra no celular */
+.colunas,
+.colunas > div {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+@media (min-width: 900px) {
+  /* Lado a lado no computador */
+  .colunas {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  #nova-historia {
+    justify-self: start;
+  }
+
+  #lista-historias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+}
+
+/* Telas largas: o menu ocupa a lateral e o conteúdo usa o resto da largura */
+@media (min-width: 1200px) {
+  body {
+    display: block;
+    padding-left: 232px; /* espaço do menu */
+  }
+
+  .topo,
+  .menu {
+    position: fixed;
+    left: 0;
+    width: 232px;
+    background: #f4f9f5;
+    border: 0;
+    border-right: 1px solid var(--linha);
+  }
+
+  .topo {
+    top: 0;
+    height: 72px;
+    padding: 0 24px;
+  }
+
+  .menu {
+    top: 72px;
+    bottom: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 12px;
+  }
+
+  .menu button {
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  main {
+    max-width: 1560px;
+    padding: 40px 48px 56px;
+  }
+
+  .tela {
+    gap: 24px;
+  }
+
+  #resumo {
+    max-width: none;
+  }
+
+  #lista-vagas {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  }
+
+  /* Cada grupo de lembretes vira uma coluna */
+  #grupos-lembretes {
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    align-items: start;
+    max-width: none;
+  }
+}
+
+/* Dentro das colunas, a largura já tem limite */
+.colunas .texto-e-contador,
+.colunas details {
+  max-width: none;
 }
