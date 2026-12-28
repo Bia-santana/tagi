@@ -28,6 +28,24 @@ function ordenarPorData(lembretes) {
   });
 }
 
+// Escreve a data do jeito que a gente fala: "Hoje", "Amanhã" ou "Quinta, 31/12"
+function dizerData(data) {
+  const umDia = 24 * 60 * 60 * 1000;
+  const dias = Math.round((new Date(data + "T12:00") - new Date(dataDeHoje() + "T12:00")) / umDia);
+  const nomes = { "-1": "Ontem", 0: "Hoje", 1: "Amanhã" };
+  if (nomes[dias]) {
+    return nomes[dias];
+  }
+
+  const [ano, mes, dia] = data.split("-");
+  const curta = dia + "/" + mes + (ano === dataDeHoje().slice(0, 4) ? "" : "/" + ano);
+  if (dias > 1 && dias < 7) {
+    const semana = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    return semana[new Date(data + "T12:00").getDay()] + ", " + curta;
+  }
+  return curta;
+}
+
 // 5. Coloca cada lembrete em um grupo
 function separarLembretes(hoje) {
   const grupos = { atrasados: [], hoje: [], proximos: [], concluidos: [] };
@@ -112,7 +130,7 @@ function criarItemLembrete(lembrete) {
   });
 
   // Dentro da label, tocar no texto também marca a caixinha
-  const quando = formatarData(lembrete.data) + (lembrete.hora ? ", às " + lembrete.hora : "");
+  const quando = dizerData(lembrete.data) + (lembrete.hora ? ", às " + lembrete.hora : "");
   const texto = document.createElement("span");
   texto.append(criarElemento("strong", lembrete.titulo), criarElemento("span", quando));
 
@@ -126,6 +144,7 @@ function criarItemLembrete(lembrete) {
 
   const acoes = document.createElement("div");
   acoes.className = "acoes";
+  acoes.hidden = true; // aparece ao tocar nos três pontinhos
   if (!lembrete.concluido) {
     acoes.append(
       criarBotao("Agenda", lembrete.titulo, function () {
@@ -144,8 +163,23 @@ function criarItemLembrete(lembrete) {
 
   const item = document.createElement("li");
   item.dataset.id = lembrete.id;
-  item.append(marcar, acoes);
+  item.append(marcar, criarBotaoOpcoes(lembrete.titulo, acoes), acoes);
   return item;
+}
+
+// Os três pontinhos mostram e escondem os botões do lembrete
+function criarBotaoOpcoes(titulo, acoes) {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "pontinhos";
+  botao.setAttribute("aria-label", "Opções de " + titulo);
+  botao.setAttribute("aria-expanded", "false");
+  botao.append(criarIcone("pontinhos")); // está no candidaturas.js
+  botao.addEventListener("click", function () {
+    acoes.hidden = !acoes.hidden;
+    botao.setAttribute("aria-expanded", String(!acoes.hidden));
+  });
+  return botao;
 }
 
 // Acha na tela o item de um lembrete

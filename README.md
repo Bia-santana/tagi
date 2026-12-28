@@ -25,7 +25,8 @@ O nome vem de "es**tági**o" 🐸
 - Lembretes na agenda do celular, pelo Google Agenda ou por um arquivo que serve para as outras
 - Checagem de anúncio: mostra sinais comuns em golpes de vaga falsa, sem prometer que a vaga é segura
 - Comparação do anúncio com o perfil: o que a pessoa já tem, o que falta e um lembrete para estudar
-- Currículo com prévia na hora, para salvar em PDF
+- Currículo com prévia na hora, para salvar em PDF, e um aviso do que ainda falta
+- Rascunho da vaga: quem sai no meio do cadastro continua de onde parou
 - Leitura do e-mail da empresa, que sugere a nova etapa e só muda com a sua confirmação
 - Textos prontos com os dados do perfil e da vaga, contador de caracteres e botão de copiar
 - Pedidos prontos para usar a sua própria IA (ChatGPT, Gemini ou Claude) nos textos e no treino, sem enviar nada sozinho
@@ -48,7 +49,7 @@ O nome vem de "es**tági**o" 🐸
 | Etapa | O que entra | Situação |
 | :---: | --- | --- |
 | 1 | Base do app: telas, menu e cores | 🟢 Pronta |
-| 2 | Candidaturas: cadastrar, editar, excluir e filtrar | 🟢 Pronta |
+| 2 | Vagas: cadastrar, editar, excluir e filtrar | 🟢 Pronta |
 | 3 | Lembretes, com destaque para os atrasados | 🟢 Pronta |
 | 4 | Textos de apresentação prontos para copiar e busca em sites de vagas | 🟢 Pronta |
 | 5 | Treino de entrevista com perguntas sorteadas e cronômetro | 🟢 Pronta |
@@ -99,6 +100,7 @@ tagi/
 │   ├── historico.js     o botão voltar vai para a tela anterior
 │   ├── semresposta.js   avisa quais vagas estão paradas
 │   ├── candidaturas.js  o cadastro de vagas
+│   ├── rascunho.js      guarda a vaga que ainda não foi salva
 │   ├── lembretes.js     os lembretes, em ordem de data
 │   ├── agenda.js        leva o lembrete para a agenda do celular
 │   ├── retorno.js       lê o e-mail colado e sugere a etapa

@@ -95,6 +95,13 @@
     <symbol id="icone-maleta" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol>
     <symbol id="icone-sino" viewBox="0 0 24 24"><path d="M6 16v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
     <symbol id="icone-lapis" viewBox="0 0 24 24"><path d="M5 20l1-4L16.5 5.5a2 2 0 0 1 3 3L9 19zM14 8l3 3"/></symbol>
+    <symbol id="icone-relogio" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2"/></symbol>
+    <symbol id="icone-pontinhos" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+    <symbol id="icone-aparelho" viewBox="0 0 24 24"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/></symbol>
+    <symbol id="icone-sair" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-8 8"/></symbol>
+    <symbol id="icone-carta" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol>
+    <symbol id="icone-cadeado" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icone-estrela" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></symbol>
     <symbol id="icone-folha" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
     <symbol id="icone-balao" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 9h8M8 12h5"/></symbol>
     <symbol id="icone-pessoa" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0"/></symbol>
@@ -251,7 +258,7 @@
     </section>
 
     <section class="tela" id="candidaturas" hidden>
-      <h1>Candidaturas</h1>
+      <h1>Vagas</h1>
 
       <p id="aviso-vagas" class="aviso" role="status"></p>
 
@@ -342,6 +349,11 @@
           </svg>
         </div>
 
+        <div id="aviso-rascunho" hidden>
+          <p>Trouxe o que você já tinha escrito.</p>
+          <button type="button" id="descartar-rascunho">Começar do zero</button>
+        </div>
+
         <label for="vaga">Vaga</label>
         <input type="text" id="vaga" name="vaga" required pattern=".*\S.*" title="Escreva o nome da vaga">
 
@@ -377,30 +389,38 @@
           <input data-atalhos="passado" type="date" id="data-envio" name="dataEnvio" required>
         </div>
 
-        <label for="modelo">Modelo</label>
-        <div class="escolha">
-          <select id="modelo" name="modelo">
-            <option value="">Não sei</option>
-            <option>Remoto</option>
-            <option>Híbrido</option>
-            <option>Presencial</option>
-          </select>
-        </div>
+        <!-- Tudo aqui é opcional, então começa fechado -->
+        <details id="mais-detalhes">
+          <summary>
+            <span><strong>Mais detalhes</strong> <small>Modelo, bolsa, link e contato, se quiser</small></span>
+          </summary>
+          <div>
+            <label for="modelo">Modelo</label>
+            <div class="escolha">
+              <select id="modelo" name="modelo">
+                <option value="">Não sei</option>
+                <option>Remoto</option>
+                <option>Híbrido</option>
+                <option>Presencial</option>
+              </select>
+            </div>
 
-        <label for="bolsa">Bolsa em reais (opcional)</label>
-        <input type="number" id="bolsa" name="bolsa" min="0" step="0.01">
+            <label for="bolsa">Bolsa em reais</label>
+            <input type="number" id="bolsa" name="bolsa" min="0" step="0.01">
 
-        <label for="link">Link do anúncio (opcional)</label>
-        <input type="url" id="link" name="link" placeholder="https://">
+            <label for="link">Link do anúncio</label>
+            <input type="url" id="link" name="link" placeholder="https://">
 
-        <label for="contato-nome">Quem cuida da vaga (opcional)</label>
-        <input type="text" id="contato-nome" name="contatoNome" maxlength="80" autocomplete="off" placeholder="Nome do recrutador ou recrutadora">
+            <label for="contato-nome">Quem cuida da vaga</label>
+            <input type="text" id="contato-nome" name="contatoNome" maxlength="80" autocomplete="off" placeholder="Nome do recrutador ou recrutadora">
 
-        <label for="contato-link">LinkedIn ou e-mail dessa pessoa (opcional)</label>
-        <input type="text" id="contato-link" name="contatoLink" inputmode="email" maxlength="300" autocomplete="off" pattern="\s*(https?:\/\/\S+|[^\s@]+@[^\s@]+\.[^\s@]+)\s*" title="Cole o link completo, com https://, ou um e-mail">
+            <label for="contato-link">LinkedIn ou e-mail dessa pessoa</label>
+            <input type="text" id="contato-link" name="contatoLink" inputmode="email" maxlength="300" autocomplete="off" pattern="\s*(https?:\/\/\S+|[^\s@]+@[^\s@]+\.[^\s@]+)\s*" title="Cole o link completo, com https://, ou um e-mail">
 
-        <label for="observacoes">Observações (opcional)</label>
-        <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+          </div>
+        </details>
 
         <!-- Só aparece ao criar uma vaga, e começa desmarcada -->
         <label id="area-acompanhar" class="marcar">
@@ -423,7 +443,7 @@
 
       <!-- As duas abas da lista. O número de vagas entra pelo JavaScript -->
       <div class="abas" role="group" aria-label="Escolher a lista">
-        <button type="button" id="aba-andamento" aria-pressed="true">Candidaturas</button>
+        <button type="button" id="aba-andamento" aria-pressed="true">Em andamento</button>
         <button type="button" id="aba-nao-avancou" aria-pressed="false">Não avançou</button>
       </div>
 
@@ -696,34 +716,83 @@
 
     <section class="tela" id="privacidade" data-menu="inicio" hidden>
       <h1>Privacidade</h1>
-      <div class="leitura">
-        <h2>O que o Tagi guarda</h2>
-        <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno e o contato de quem cuida dela, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos e os prêmios das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
+      <p>O resumo está em cada linha. Toque para ler tudo.</p>
 
-        <h2>Onde fica</h2>
-        <p data-com-conta hidden>Sem conta, só neste navegador, neste aparelho. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
-        <p data-com-conta hidden>Se você entrar com Google, uma cópia de tudo o que está nesta lista vai para o Firebase, um serviço do Google, em um servidor em São Paulo. O Google também informa ao Tagi seu nome, e-mail e foto; o app mostra o e-mail e usa o primeiro nome no perfil. O Tagi nunca recebe a sua senha. As regras do banco só deixam cada pessoa abrir os próprios dados pelo app. Quem administra o Tagi tem acesso técnico ao banco, mas não usa seus dados para mais nada.</p>
-        <p data-com-conta hidden>Ao sair da conta, os dados saem deste aparelho e continuam na conta.</p>
-        <p data-sem-conta>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
+      <div class="lista-de-opcoes">
+        <details>
+          <summary>
+            <svg class="icone" aria-hidden="true"><use href="#icone-folha"/></svg>
+            <span><strong>O que o Tagi guarda</strong> <small>Só o que você digita ou marca no app</small></span>
+          </summary>
+          <div>
+              <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno e o contato de quem cuida dela, a vaga que você começou a escrever e não salvou, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos e os prêmios das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
+          </div>
+        </details>
 
-        <h2>Quando algo sai daqui</h2>
-        <p>Só quando você escolhe. O pedido para a IA leva os dados que aparecem nele, e a busca de vagas leva a área e o lugar para o site que você abrir. O botão Google Agenda leva o nome do lembrete, o dia, a hora e a vaga. Cada site tem as próprias regras de privacidade.</p>
+        <details>
+          <summary>
+            <svg class="icone" aria-hidden="true"><use href="#icone-aparelho"/></svg>
+            <span><strong>Onde fica</strong> <small data-sem-conta>Só neste navegador</small><small data-com-conta hidden>Neste navegador ou na sua conta</small></span>
+          </summary>
+          <div>
+              <p data-com-conta hidden>Sem conta, só neste navegador, neste aparelho. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
+              <p data-com-conta hidden>Se você entrar com Google, uma cópia de tudo o que está nesta lista, menos a vaga que ainda não foi salva, vai para o Firebase, um serviço do Google, em um servidor em São Paulo. O Google também informa ao Tagi seu nome, e-mail e foto; o app mostra o e-mail e usa o primeiro nome no perfil. O Tagi nunca recebe a sua senha. As regras do banco só deixam cada pessoa abrir os próprios dados pelo app. Quem administra o Tagi tem acesso técnico ao banco, mas não usa seus dados para mais nada.</p>
+              <p data-com-conta hidden>Ao sair da conta, os dados saem deste aparelho e continuam na conta.</p>
+              <p data-sem-conta>Só neste navegador, neste aparelho. O Tagi não tem cadastro e não envia seus dados para nenhum lugar. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
+          </div>
+        </details>
 
-        <h2>O microfone</h2>
-        <p>Só liga quando você toca em "Responder por voz". O Tagi não grava nem guarda o áudio. Quem transforma a fala em texto é o navegador, e alguns, como o Chrome, enviam o áudio para os servidores da empresa deles. Se preferir, responda escrevendo.</p>
+        <details>
+          <summary>
+            <svg class="icone" aria-hidden="true"><use href="#icone-sair"/></svg>
+            <span><strong>Quando algo sai daqui</strong> <small>Só quando você escolhe</small></span>
+          </summary>
+          <div>
+              <p>Só quando você escolhe. O pedido para a IA leva os dados que aparecem nele, e a busca de vagas leva a área e o lugar para o site que você abrir. O botão Google Agenda leva o nome do lembrete, o dia, a hora e a vaga. Cada site tem as próprias regras de privacidade.</p>
+          </div>
+        </details>
 
-        <h2>O e-mail e o anúncio que você cola</h2>
-        <p>O texto é lido só no aparelho e não fica salvo.</p>
+        <details>
+          <summary>
+            <svg class="icone" aria-hidden="true"><use href="#icone-microfone"/></svg>
+            <span><strong>O microfone</strong> <small>Só liga quando você toca</small></span>
+          </summary>
+          <div>
+              <p>Só liga quando você toca em "Responder por voz". O Tagi não grava nem guarda o áudio. Quem transforma a fala em texto é o navegador, e alguns, como o Chrome, enviam o áudio para os servidores da empresa deles. Se preferir, responda escrevendo.</p>
+          </div>
+        </details>
 
-        <h2>O que não escrever</h2>
-        <p>Senhas, CPF, dados do banco e nomes de clientes, pacientes ou colegas.</p>
+        <details>
+          <summary>
+            <svg class="icone" aria-hidden="true"><use href="#icone-carta"/></svg>
+            <span><strong>O e-mail e o anúncio que você cola</strong> <small>O app lê no aparelho e não salva</small></span>
+          </summary>
+          <div>
+              <p>O texto é lido só no aparelho e não fica salvo.</p>
+          </div>
+        </details>
 
+        <details>
+          <summary>
+            <svg class="icone" aria-hidden="true"><use href="#icone-cadeado"/></svg>
+            <span><strong>O que não escrever</strong> <small>Senhas, CPF e dados do banco</small></span>
+          </summary>
+          <div>
+              <p>Senhas, CPF, dados do banco e nomes de clientes, pacientes ou colegas.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="quadro">
         <h2>Como apagar</h2>
         <p>O botão abaixo apaga tudo o que o Tagi guardou neste navegador<span data-com-conta hidden> e, se você entrou, também na sua conta do Tagi. Sua conta Google não muda</span>. As cópias que você baixou continuam no aparelho, e você pode apagar por lá.</p>
         <div class="acoes">
           <button type="button" id="apagar-tudo">Apagar todos os meus dados</button>
-          <button type="button" data-tela="inicio">Voltar para o Início</button>
         </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" data-tela="inicio">Voltar para o Início</button>
       </div>
 
       <dialog id="confirmar-apagar" aria-labelledby="titulo-apagar">
@@ -862,44 +931,71 @@
     <section class="tela" id="curriculo" data-menu="apresentacoes" hidden>
       <h1>Currículo</h1>
       <p>Preencha e veja a folha pronta na mesma hora. O que ficar vazio não aparece.</p>
+      <div id="progresso-curriculo">
+        <p role="status"></p>
+        <div class="barra" aria-hidden="true"><span></span></div>
+      </div>
+      <button type="button" id="ver-folha">Ver a folha pronta</button>
 
       <div class="colunas">
-        <form id="form-curriculo">
-          <h2>Contato</h2>
-          <label for="cv-nome">Nome</label>
-          <input type="text" id="cv-nome" name="nome" autocomplete="name">
-          <label for="cv-cidade">Cidade</label>
-          <input type="text" id="cv-cidade" name="cidade">
-          <label for="cv-email">E-mail</label>
-          <input type="email" id="cv-email" name="email" autocomplete="email">
-          <label for="cv-telefone">Telefone</label>
-          <input type="tel" id="cv-telefone" name="telefone" autocomplete="tel">
-          <label for="cv-link">LinkedIn, GitHub ou portfólio</label>
-          <input type="text" id="cv-link" name="link">
-          <p>Não precisa de CPF, RG, foto nem endereço completo.</p>
+        <form id="form-curriculo" class="lista-de-opcoes">
+          <!-- O mesmo name faz uma parte fechar quando outra abre -->
+          <details name="partes-do-curriculo" open>
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-pessoa"/></svg>
+              <span><strong>Contato</strong> <small id="falta-contato"></small></span>
+            </summary>
+            <div>
+              <label for="cv-nome">Nome</label>
+              <input type="text" id="cv-nome" name="nome" autocomplete="name">
+              <label for="cv-cidade">Cidade</label>
+              <input type="text" id="cv-cidade" name="cidade">
+              <label for="cv-email">E-mail</label>
+              <input type="email" id="cv-email" name="email" autocomplete="email">
+              <label for="cv-telefone">Telefone</label>
+              <input type="tel" id="cv-telefone" name="telefone" autocomplete="tel">
+              <label for="cv-link">LinkedIn, GitHub ou portfólio</label>
+              <input type="text" id="cv-link" name="link">
+              <p>Não precisa de CPF, RG, foto nem endereço completo.</p>
+            </div>
+          </details>
 
-          <h2>Sobre você</h2>
-          <label for="cv-objetivo">Objetivo</label>
-          <textarea id="cv-objetivo" name="objetivo" rows="2" placeholder="Ex.: Estágio em suporte de TI"></textarea>
-          <label for="cv-curso">Curso</label>
-          <input type="text" id="cv-curso" name="curso">
-          <label for="cv-faculdade">Faculdade ou escola</label>
-          <input type="text" id="cv-faculdade" name="faculdade">
-          <label for="cv-formatura">Período ou previsão de formatura</label>
-          <input type="text" id="cv-formatura" name="formatura" placeholder="Ex.: 3º semestre, formatura em 2028">
-          <label for="cv-habilidades">Habilidades</label>
-          <input type="text" id="cv-habilidades" name="habilidades" placeholder="Ex.: Excel, HTML e atendimento">
+          <details name="partes-do-curriculo">
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-estrela"/></svg>
+              <span><strong>Sobre você</strong> <small id="falta-sobre"></small></span>
+            </summary>
+            <div>
+              <label for="cv-objetivo">Objetivo</label>
+              <textarea id="cv-objetivo" name="objetivo" rows="2" placeholder="Ex.: Estágio em suporte de TI"></textarea>
+              <label for="cv-curso">Curso</label>
+              <input type="text" id="cv-curso" name="curso">
+              <label for="cv-faculdade">Faculdade ou escola</label>
+              <input type="text" id="cv-faculdade" name="faculdade">
+              <label for="cv-formatura">Período ou previsão de formatura</label>
+              <input type="text" id="cv-formatura" name="formatura" placeholder="Ex.: 3º semestre, formatura em 2028">
+              <label for="cv-habilidades">Habilidades</label>
+              <input type="text" id="cv-habilidades" name="habilidades" placeholder="Ex.: Excel, HTML e atendimento">
+            </div>
+          </details>
 
-          <h2>O que você já fez</h2>
-          <p>Escreva um item por linha.</p>
-          <label for="cv-experiencias">Experiências, trabalho voluntário ou monitoria</label>
-          <textarea id="cv-experiencias" name="experiencias" rows="4" placeholder="Ex.: Atendente na Loja Sol, 2025. Ajudei clientes e organizei o estoque."></textarea>
-          <label for="cv-projetos">Projetos</label>
-          <textarea id="cv-projetos" name="projetos" rows="3"></textarea>
-          <label for="cv-cursos">Cursos e certificados</label>
-          <textarea id="cv-cursos" name="cursos" rows="3"></textarea>
-          <label for="cv-idiomas">Idiomas</label>
-          <textarea id="cv-idiomas" name="idiomas" rows="2" placeholder="Ex.: Inglês, leitura intermediária"></textarea>
+          <details name="partes-do-curriculo">
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-maleta"/></svg>
+              <span><strong>O que você já fez</strong> <small id="falta-fez"></small></span>
+            </summary>
+            <div>
+              <p>Escreva um item por linha.</p>
+              <label for="cv-experiencias">Experiências, trabalho voluntário ou monitoria</label>
+              <textarea id="cv-experiencias" name="experiencias" rows="4" placeholder="Ex.: Atendente na Loja Sol, 2025. Ajudei clientes e organizei o estoque."></textarea>
+              <label for="cv-projetos">Projetos</label>
+              <textarea id="cv-projetos" name="projetos" rows="3"></textarea>
+              <label for="cv-cursos">Cursos e certificados</label>
+              <textarea id="cv-cursos" name="cursos" rows="3"></textarea>
+              <label for="cv-idiomas">Idiomas</label>
+              <textarea id="cv-idiomas" name="idiomas" rows="2" placeholder="Ex.: Inglês, leitura intermediária"></textarea>
+            </div>
+          </details>
         </form>
 
         <div>
@@ -1001,7 +1097,7 @@
           <img src="imagens/tagi.svg" alt="" width="72" height="72">
           <p>Nenhuma história ainda. Comece por um problema que você resolveu.</p>
         </div>
-        <ul id="lista-historias"></ul>
+        <ul id="lista-historias" class="lista-de-opcoes"></ul>
       </div>
 
       <div id="area-recrutador" hidden>
@@ -1018,9 +1114,14 @@
           <div class="quadro">
             <!-- 1. Antes de começar -->
             <div id="voz-inicio">
-              <h2>Entrevista por voz com o Tagi</h2>
-              <p>São 5 perguntas. O Tagi lê cada uma em voz alta, e você responde falando ou escrevendo.</p>
-              <p>No fim, você pode levar as respostas para a sua IA avaliar. Elas não ficam salvas no app.</p>
+              <div class="fala-do-tagi">
+                <img src="imagens/tagi.svg" alt="" width="64" height="64">
+                <div>
+                  <h2>Entrevista por voz</h2>
+                  <p>Eu faço 5 perguntas em voz alta. Você fala ou escreve.</p>
+                </div>
+              </div>
+              <p>As respostas não ficam salvas no app.</p>
               <button type="button" id="comecar-voz" class="principal">Começar entrevista</button>
             </div>
 
@@ -1069,27 +1170,34 @@
             </div>
           </div>
 
-          <div class="quadro">
-            <h2>Ou converse direto com a sua IA</h2>
-            <p>Ela faz o papel de recrutador: pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
-            <label for="ia-do-treino">Qual IA você usa?</label>
-            <div class="escolha">
-              <select id="ia-do-treino" class="escolher-ia"></select>
-            </div>
-            <div class="acoes">
-              <button type="button" id="copiar-entrevista">Copiar pedido</button>
-              <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
-            </div>
-            <p id="aviso-entrevista" class="aviso" role="status"></p>
-            <p>Depois de abrir, cole o pedido na conversa e envie.</p>
+          <div class="lista-de-opcoes">
             <details>
-              <summary>Ver o pedido</summary>
+              <summary>
+                <svg class="icone" aria-hidden="true"><use href="#icone-balao"/></svg>
+                <span><strong>Treinar com a sua IA</strong> <small>Ela faz o papel de recrutador</small></span>
+              </summary>
               <div>
-                <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
-                <p id="pedido-entrevista" class="pedido"></p>
+                <p>Ela pergunta uma coisa por vez e, no fim, diz o que melhorar.</p>
+                <label for="ia-do-treino">Qual IA você usa?</label>
+                <div class="escolha">
+                  <select id="ia-do-treino" class="escolher-ia"></select>
+                </div>
+                <div class="acoes">
+                  <button type="button" id="copiar-entrevista">Copiar pedido</button>
+                  <a class="abrir-ia" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+                <p id="aviso-entrevista" class="aviso" role="status"></p>
+                <p>Depois de abrir, cole o pedido na conversa e envie.</p>
+                <details>
+                  <summary>Ver o pedido</summary>
+                  <div>
+                    <p>Ele leva a vaga e, do seu perfil, só curso, habilidades e projeto.</p>
+                    <p id="pedido-entrevista" class="pedido"></p>
+                  </div>
+                </details>
+                <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
               </div>
             </details>
-            <p>A IA pode errar. Use as dicas como apoio, e responda sempre com a verdade.</p>
           </div>
         </div>
       </div>
@@ -1118,7 +1226,10 @@
 
     <section class="tela" id="tutorial" hidden>
       <h1>Tutorial</h1>
-      <p>O Tagi mostra cada parte do app, uma ideia por vez. Nada do que você salvou muda.</p>
+      <div class="fala-do-tagi">
+        <img src="imagens/tagi.svg" alt="" width="64" height="64">
+        <p>Eu mostro cada parte do app, uma ideia por vez. Nada do que você salvou muda.</p>
+      </div>
       <button type="button" class="principal" id="continuar-tutorial" hidden></button>
       <h2>Escolha o que quer ver</h2>
       <ul id="lista-assuntos"></ul>
@@ -1280,6 +1391,7 @@
   <script src="js/etapa.js"></script>
   <script src="js/semresposta.js"></script>
   <script src="js/candidaturas.js"></script>
+  <script src="js/rascunho.js"></script>
   <script src="js/agenda.js"></script>
   <script src="js/lembretes.js"></script>
   <script src="js/retorno.js"></script>

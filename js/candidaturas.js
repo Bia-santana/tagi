@@ -1,4 +1,4 @@
-// Candidaturas: adicionar, listar, editar e excluir vagas
+// Vagas: adicionar, listar, editar e excluir vagas
 
 // 1. Partes da página que vamos usar
 const lista = document.querySelector("#lista-vagas");
@@ -15,6 +15,7 @@ const abaNaoAvancou = document.querySelector("#aba-nao-avancou");
 const sobreNaoAvancou = document.querySelector("#sobre-nao-avancou");
 const areaMotivo = document.querySelector("#area-motivo");
 const areaAcompanhar = document.querySelector("#area-acompanhar");
+const maisDetalhes = document.querySelector("#mais-detalhes");
 const avisoVagas = document.querySelector("#aviso-vagas");
 const botaoMais = document.querySelector("#botao-mais");
 const maisAcoes = document.querySelector("#mais-acoes");
@@ -23,7 +24,7 @@ const maisAcoes = document.querySelector("#mais-acoes");
 //    Quando é null, o formulário está criando uma vaga nova
 let idEmEdicao = null;
 
-// Qual aba está aberta: false é Candidaturas, true é Não avançou
+// Qual aba está aberta: false é Em andamento, true é Não avançou
 let vendoNaoAvancou = false;
 
 // 3. Devolve só as vagas da etapa escolhida no filtro.
@@ -65,12 +66,12 @@ function abrirAba(naoAvancou) {
 // 4. Desenha a lista na tela a partir dos dados salvos
 function mostrarVagas() {
   const grupos = separarVagas();
-  // O filtro por etapa só vale para a aba Candidaturas
+  // O filtro por etapa só vale para a aba Em andamento
   const vagas = vendoNaoAvancou
     ? grupos.naoAvancou
     : filtrarPorEtapa(grupos.andamento, filtro.value);
 
-  abaAndamento.textContent = "Candidaturas (" + grupos.andamento.length + ")";
+  abaAndamento.textContent = "Em andamento (" + grupos.andamento.length + ")";
   abaNaoAvancou.textContent = "Não avançou (" + grupos.naoAvancou.length + ")";
   abaAndamento.setAttribute("aria-pressed", !vendoNaoAvancou);
   abaNaoAvancou.setAttribute("aria-pressed", vendoNaoAvancou);
@@ -103,6 +104,17 @@ function criarElemento(tipo, texto, classe) {
     elemento.className = classe;
   }
   return elemento;
+}
+
+// Cria um ícone. Os desenhos ficam no começo do index.html
+function criarIcone(nome) {
+  const icone = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icone.setAttribute("class", "icone");
+  icone.setAttribute("aria-hidden", "true");
+  const desenho = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  desenho.setAttribute("href", "#icone-" + nome);
+  icone.append(desenho);
+  return icone;
 }
 
 function criarBotao(texto, nomeDaVaga, aoClicar) {
@@ -268,12 +280,18 @@ function abrirFormulario(vaga) {
     formulario.elements.contatoNome.value = vaga.contatoNome || "";
     formulario.elements.contatoLink.value = vaga.contatoLink || "";
     formulario.elements.observacoes.value = vaga.observacoes;
+    avisoRascunho.hidden = true;
   } else {
     idEmEdicao = null;
     tituloFormulario.textContent = "Nova vaga";
     formulario.elements.dataEnvio.value = dataDeHoje();
+    trazerRascunho(); // está no rascunho.js
   }
 
+  // Já começa aberto se houver algo preenchido lá dentro
+  maisDetalhes.open = Array.from(maisDetalhes.querySelectorAll("input, select, textarea")).some(function (campo) {
+    return campo.value;
+  });
   areaAcompanhar.hidden = Boolean(vaga); // só para vaga nova
   avisar("");
   mostrarMotivo();
@@ -364,6 +382,9 @@ async function salvarFormulario(evento) {
 
   // Tudo já está salvo. Só comemora se o navegador deixou guardar
   if (avisoErro.hidden) {
+    if (!idEmEdicao) {
+      apagarRascunho();
+    }
     await comemorarVagaSalva();
   }
   fecharFormulario();
@@ -408,6 +429,16 @@ function datasDaVaga(etapaNova, vagaAntiga) {
 function limparLink(link) {
   return /^https?:\/\//i.test(link.trim()) ? link.trim() : "";
 }
+
+// Quem copia "site.com/vaga" sem o começo não precisa digitar o https://
+function completarLink(evento) {
+  const texto = evento.target.value.trim();
+  if (/^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/.test(texto)) {
+    evento.target.value = "https://" + texto;
+  }
+}
+formulario.elements.link.addEventListener("change", completarLink);
+formulario.elements.contatoLink.addEventListener("change", completarLink);
 
 // O contato pode ser um site ou um e-mail. Qualquer outra coisa fica de fora
 function limparContato(texto) {

@@ -4,6 +4,8 @@
 const formCurriculo = document.querySelector("#form-curriculo");
 const folha = document.querySelector("#folha");
 const avisoCurriculo = document.querySelector("#aviso-curriculo");
+const fraseProgresso = document.querySelector("#progresso-curriculo p");
+const barraProgresso = document.querySelector("#progresso-curriculo .barra span");
 
 // 1. Estes campos são os mesmos do perfil, então valem para os textos também.
 //    Os outros ficam em dados.curriculo
@@ -91,6 +93,38 @@ function desenharFolha() {
   criarParte("Habilidades", separarLinhas(cv.habilidades));
   criarParte("Cursos e certificados", separarLinhas(cv.cursos));
   criarParte("Idiomas", separarLinhas(cv.idiomas));
+  mostrarProgresso();
+}
+
+// Mostra o que falta em cada parte e quantas já estão prontas.
+// Pronta é ter o básico. O resto é opcional
+function mostrarProgresso() {
+  function vazio(nome) {
+    return !formCurriculo.elements[nome].value.trim();
+  }
+
+  const semExperiencia = ["experiencias", "projetos", "cursos", "idiomas"].every(vazio);
+  const faltas = {
+    contato: [vazio("nome") && "nome", vazio("email") && vazio("telefone") && "e-mail ou telefone"],
+    sobre: [vazio("objetivo") && "objetivo", vazio("curso") && "curso"],
+    fez: [semExperiencia && "um projeto, curso ou experiência"],
+  };
+
+  let prontas = 0;
+  Object.entries(faltas).forEach(function ([parte, lista]) {
+    const falta = lista.filter(Boolean); // tira os que já foram preenchidos
+    if (falta.length === 0) {
+      prontas = prontas + 1;
+    }
+    document.querySelector("#falta-" + parte).textContent =
+      falta.length === 0 ? "Pronta" : "Falta " + falta.join(" e ");
+  });
+
+  const frase = prontas === 3 ? "Seu currículo está pronto para salvar" : prontas + " de 3 partes prontas";
+  if (fraseProgresso.textContent !== frase) {
+    fraseProgresso.textContent = frase; // só quando muda, para o leitor de tela não repetir
+  }
+  barraProgresso.style.width = (prontas / 3) * 100 + "%";
 }
 
 // 6. O nome do arquivo PDF vem do título da página, então trocamos só na hora
@@ -98,7 +132,7 @@ function baixarCurriculo() {
   const nome = formCurriculo.elements.nome.value.trim();
   if (!nome) {
     avisoCurriculo.textContent = "Escreva pelo menos o seu nome antes de salvar.";
-    formCurriculo.elements.nome.focus();
+    focarNoCampo(formCurriculo.elements.nome); // está no avisos.js
     return;
   }
   avisoCurriculo.textContent = "";
@@ -113,6 +147,9 @@ window.addEventListener("afterprint", function () {
 formCurriculo.addEventListener("input", guardarCurriculo);
 formCurriculo.addEventListener("submit", function (evento) {
   evento.preventDefault(); // já está salvo
+});
+document.querySelector("#ver-folha").addEventListener("click", function () {
+  document.querySelector("#folha").scrollIntoView({ behavior: querMenosMovimento() ? "auto" : "smooth" });
 });
 document.querySelector("#baixar-curriculo").addEventListener("click", baixarCurriculo);
 

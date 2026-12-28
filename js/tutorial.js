@@ -14,6 +14,7 @@ const botaoProximoGuia = document.querySelector("#proximo-guia");
 const ASSUNTOS = [
   {
     id: "rapido",
+    icone: "relogio",
     nome: "Tour rápido",
     passos: [
       { tela: "inicio", alvo: "#saudacao", texto: "Oi, eu sou o Tagi! Aqui no Início você vê um resumo da sua busca por estágio." },
@@ -28,6 +29,7 @@ const ASSUNTOS = [
   },
   {
     id: "vagas",
+    icone: "maleta",
     nome: "Vagas",
     passos: [
       { tela: "candidaturas", alvo: "#nova-vaga", texto: "Toque em Adicionar vaga e preencha o que souber. Só o nome da vaga, a empresa e a data são importantes no começo." },
@@ -39,6 +41,7 @@ const ASSUNTOS = [
   },
   {
     id: "lembretes",
+    icone: "sino",
     nome: "Lembretes",
     passos: [
       { tela: "lembretes", alvo: "#novo-lembrete", texto: "No celular, os lembretes ficam no sino do topo. Dê um nome, escolha o dia e, se quiser, ligue o lembrete a uma vaga." },
@@ -47,6 +50,7 @@ const ASSUNTOS = [
   },
   {
     id: "textos",
+    icone: "lapis",
     nome: "Textos prontos",
     passos: [
       { tela: "apresentacoes", alvo: "#area-perfil summary", texto: "Comece pelo seu perfil. Nome, curso e habilidades entram sozinhos em todos os textos." },
@@ -58,6 +62,7 @@ const ASSUNTOS = [
   },
   {
     id: "treino",
+    icone: "microfone",
     nome: "Treino de entrevista",
     passos: [
       { tela: "treino", alvo: "#botao-tempo", texto: "Toque em Começar e responda em voz alta, como na entrevista." },
@@ -68,6 +73,7 @@ const ASSUNTOS = [
   },
   {
     id: "metas",
+    icone: "bandeira",
     nome: "Jogo das metas",
     passos: [
       { tela: "metas", alvo: "#lagoa", texto: "Cada vaga, treino ou estudo libera uma caçada de 20 segundos. Você toca nas mosquinhas, e eu pego com a língua." },
@@ -78,6 +84,7 @@ const ASSUNTOS = [
   },
   {
     id: "dados",
+    icone: "folha",
     nome: "Guardar meus dados",
     passos: [
       { tela: "inicio", alvo: "#area-dados h2", texto: "O que você salva fica só neste navegador, não na internet. Se você limpar o navegador ou trocar de aparelho, não vai junto." },
@@ -118,10 +125,12 @@ function mostrarAssuntos() {
     const jaViu = dados.tutorial.vistos.includes(assunto.id);
     const botao = document.createElement("button");
     botao.type = "button";
-    botao.append(
+    const texto = document.createElement("span");
+    texto.append(
       criarElemento("strong", assunto.nome),
       criarElemento("small", assunto.passos.length + " passos" + (jaViu ? ", já visto" : ""))
     );
+    botao.append(criarIcone(assunto.icone), texto); // está no candidaturas.js
     botao.addEventListener("click", function () {
       comecarAssunto(assunto, 0);
     });

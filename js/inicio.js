@@ -105,11 +105,9 @@ function mostrarProximoLembrete() {
     return;
   }
 
-  let dia = formatarData(proximo.data);
-  if (proximo.data === hoje) {
-    dia = "Hoje";
-  } else if (estaAtrasado(proximo, hoje)) {
-    dia = "Atrasado, era " + dia;
+  let dia = dizerData(proximo.data); // está no lembretes.js
+  if (estaAtrasado(proximo, hoje)) {
+    dia = "Atrasado, era " + formatarData(proximo.data);
   }
   const vaga = buscarVaga(proximo.candidaturaId);
 

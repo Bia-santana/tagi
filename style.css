@@ -753,10 +753,16 @@ main .salva button.principal::before {
   min-height: 44px;
 }
 
-/* Lembretes: uma linha separa um do outro */
+/* Lembretes: um quadro para cada grupo, e uma linha separa um do outro */
 #grupos-lembretes {
   display: grid;
-  gap: 24px;
+  gap: 16px;
+}
+
+.grupo {
+  padding: 16px 16px 4px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
 }
 
 .grupo ul {
@@ -776,7 +782,7 @@ main .salva button.principal::before {
 
 .grupo label {
   display: flex;
-  flex: 1 1 220px;
+  flex: 1 1 200px;
   gap: 12px;
   cursor: pointer;
 }
@@ -795,18 +801,36 @@ main .salva button.principal::before {
 }
 
 .grupo .acoes {
-  margin: 0 0 0 36px; /* alinha com o texto, depois da caixinha */
+  flex-basis: 100%;
+  margin: 4px 0 4px 36px; /* alinha com o texto, depois da caixinha */
+}
+
+.pontinhos {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pontinhos .icone {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--texto-suave);
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 
 /* Hoje e atrasados ganham cor, porque pedem atenção */
-.grupo.hoje,
-.grupo.atrasados {
-  padding: 16px 16px 4px;
-  border-radius: 14px;
+.grupo.hoje {
+  border-color: var(--verde);
   background: var(--verde);
 }
 
 .grupo.atrasados {
+  border-color: var(--rosa);
   background: var(--rosa);
 }
 
@@ -932,18 +956,25 @@ details > div {
 }
 
 #lista-sites a {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   align-content: center;
   min-height: 60px;
   height: 100%;
   padding: 8px 16px;
   border: 1px solid var(--borda-vaga);
   border-radius: 12px;
+  /* A setinha diz que o site abre em outra aba */
+  background: url("imagens/abrir.svg") no-repeat right 10px center;
   color: var(--texto);
   font-weight: 700;
+  text-decoration: none;
+  padding-right: 34px;
 }
 
 #lista-sites small {
+  flex-basis: 100%;
   color: var(--texto-suave);
   font-weight: 400;
 }
@@ -1049,11 +1080,20 @@ details > div {
   font-weight: 600;
 }
 
-/* Histórias: uma linha separa uma da outra */
-#lista-historias li {
-  padding: 20px 0;
-  border-top: 1px solid var(--linha);
-  overflow-wrap: anywhere;
+/* Histórias: cada uma abre para mostrar as três partes */
+#lista-historias {
+  max-width: 720px;
+  padding: 4px 16px;
+}
+
+#lista-historias:empty {
+  display: none;
+}
+
+#lista-historias summary small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 #lista-historias dl,
@@ -1113,11 +1153,7 @@ details > div {
     justify-self: start;
   }
 
-  #lista-historias {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 32px;
-  }
+
 }
 
 /* Telas largas: o menu ocupa a lateral e o conteúdo usa o resto da largura */
@@ -2182,13 +2218,27 @@ main #mapa-folhas .dica {
 
 #lista-assuntos button {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 60px;
-  padding: 8px 16px;
+  min-height: 64px;
+  padding: 10px 14px;
   text-align: left;
+}
+
+#lista-assuntos button::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  background: url("imagens/seta.svg") no-repeat center;
+  transform: rotate(-90deg);
+}
+
+#lista-assuntos strong,
+#lista-assuntos small {
+  display: block;
 }
 
 #lista-assuntos small {
@@ -2734,13 +2784,26 @@ main .salva button.principal {
 
 /* Currículo */
 #form-curriculo {
-  display: grid;
-  gap: 4px;
-  align-content: start;
+  align-self: start;
 }
 
-#form-curriculo h2:not(:first-child) {
-  margin-top: 16px;
+#form-curriculo details > div {
+  gap: 4px;
+}
+
+#ver-folha {
+  justify-self: start;
+}
+
+#folha {
+  scroll-margin-top: 80px; /* o topo do app não cobre a folha */
+}
+
+@media (min-width: 900px) {
+  /* No computador, a folha já aparece ao lado */
+  #ver-folha {
+    display: none;
+  }
 }
 
 #folha {
@@ -2779,6 +2842,8 @@ main .salva button.principal {
   #barra-desfazer,
   #curriculo > h1,
   #curriculo > p,
+  #ver-folha,
+  #progresso-curriculo,
   #form-curriculo,
   #curriculo .acoes,
   #aviso-curriculo,
@@ -3393,7 +3458,7 @@ button:active {
   border-radius: 14px;
 }
 
-#apresentacoes .lista-de-opcoes {
+.colunas > .lista-de-opcoes {
   gap: 0;
 }
 
@@ -3427,9 +3492,33 @@ button:active {
   padding: 12px 0;
 }
 
+/* O primeiro item não precisa de linha em cima */
+.lista-de-opcoes > details:first-child,
+.lista-de-opcoes > li:first-child > details {
+  border-top: 0;
+}
+
+.lista-de-opcoes summary > span {
+  min-width: 0; /* deixa o texto comprido quebrar ou encurtar */
+  overflow-wrap: anywhere;
+}
+
 .lista-de-opcoes strong,
-.lista-de-opcoes small {
+.lista-de-opcoes small,
+#mais-detalhes strong,
+#mais-detalhes small {
   display: block;
+}
+
+#mais-detalhes {
+  margin: 8px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+#mais-detalhes small {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .lista-de-opcoes strong {
@@ -3444,7 +3533,8 @@ button:active {
   font-weight: 500;
 }
 
-.lista-de-opcoes .icone {
+.lista-de-opcoes .icone,
+#lista-assuntos .icone {
   flex: none;
   width: 40px;
   height: 40px;
@@ -3843,4 +3933,48 @@ button:active {
 
 #total-pontos .rolos span::before {
   color: #a3355a;
+}
+
+/* As partes ocupam o quadro inteiro, e um quadro fechado não estica */
+.lista-de-opcoes details {
+  max-width: none;
+}
+
+#area-recrutador .colunas,
+#area-recrutador.colunas {
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  #rever-abertura {
+    justify-self: start;
+  }
+}
+
+/* Rascunho da vaga */
+#aviso-rascunho:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: var(--verde-suave);
+}
+
+#aviso-rascunho p {
+  color: var(--texto);
+}
+
+/* Progresso do currículo */
+#progresso-curriculo {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+}
+
+#progresso-curriculo p {
+  color: var(--texto);
+  font-weight: 700;
 }

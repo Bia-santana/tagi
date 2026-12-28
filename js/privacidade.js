@@ -13,8 +13,9 @@ async function apagarTudo() {
       return;
     }
   }
-  // Só o que está na chave do Tagi é apagado. O resto do navegador não muda
+  // Só o que é do Tagi é apagado. O resto do navegador não muda
   localStorage.removeItem(CHAVE);
+  apagarRascunho();
   location.reload(); // sem nada salvo, o app começa do zero
 }
 

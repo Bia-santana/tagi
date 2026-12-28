@@ -37,9 +37,23 @@ document.addEventListener("invalid", function (evento) {
 
   // Leva para o primeiro campo com problema
   if (campo === campo.form.querySelector("input:invalid, select:invalid, textarea:invalid")) {
-    campo.focus();
+    focarNoCampo(campo);
   }
 }, true);
+
+// O campo pode estar em uma parte fechada. Ela abre com uma animação de 0,25 s,
+// e o campo só aceita o foco depois dela
+function focarNoCampo(campo) {
+  const parte = campo.closest("details");
+  const espera = parte && !parte.open ? 300 : 0;
+  if (parte) {
+    parte.open = true;
+  }
+  setTimeout(function () {
+    campo.focus({ preventScroll: true });
+    campo.scrollIntoView({ block: "center" });
+  }, espera);
+}
 
 document.addEventListener("input", function (evento) {
   tirarAviso(evento.target);

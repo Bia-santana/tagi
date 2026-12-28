@@ -280,8 +280,19 @@ function criarCartaoHistoria(historia) {
     })
   );
 
+  // Fechada, a história mostra só o nome e o começo
+  const nome = document.createElement("span");
+  nome.append(criarElemento("strong", historia.titulo), criarElemento("small", historia.aconteceu));
+  const cabecalho = document.createElement("summary");
+  cabecalho.append(criarIcone("balao"), nome);
+
+  const conteudo = document.createElement("div");
+  conteudo.append(criarPartes(historia), acoes);
+  const parte = document.createElement("details");
+  parte.append(cabecalho, conteudo);
+
   const cartao = document.createElement("li");
-  cartao.append(criarElemento("h2", historia.titulo), criarPartes(historia), acoes);
+  cartao.append(parte);
   return cartao;
 }
 

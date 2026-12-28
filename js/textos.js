@@ -217,22 +217,11 @@ function mostrarFalta(campos) {
         if (eDaVaga) {
           abrirEscolha(vagaDoTexto); // está no escolha.js
         } else {
-          abrirCampoDoPerfil(nome);
+          focarNoCampo(formPerfil.elements[nome]); // está no avisos.js
         }
       })
     );
   });
-}
-
-function abrirCampoDoPerfil(nome) {
-  // A parte abre com uma animação de 0,25 s, e o campo só aceita o foco depois dela
-  const espera = areaPerfil.open ? 0 : 300;
-  areaPerfil.open = true;
-  setTimeout(function () {
-    const campo = formPerfil.elements[nome];
-    campo.focus({ preventScroll: true });
-    campo.scrollIntoView({ block: "center" });
-  }, espera);
 }
 
 function mostrarPedido() {

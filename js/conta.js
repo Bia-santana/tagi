@@ -292,6 +292,7 @@ async function sair() {
     conta = null;
     localStorage.removeItem(CHAVE_CONTA);
     localStorage.removeItem(CHAVE);
+    apagarRascunho();
     location.reload();
   } catch (erro) {
     mostrarConta(explicarErro(erro));
