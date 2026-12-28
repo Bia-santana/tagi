@@ -77,10 +77,12 @@ document.querySelector("#entendi-privacidade").addEventListener("click", functio
   document.querySelector("#ver-privacidade").focus();
 });
 
-// 5. Da abertura para a entrada, com um sapinho só: ele pula do nome para o caminho,
-//    um "a" entra no lugar dele, e o sol, as colinas e o painel sobem
+// 5. Da abertura para a entrada, com o mesmo sapinho o tempo todo: ele sai do nome,
+//    pula em duas colinas e cai de volta no nome, que já foi para o lugar final
 let animacoesDaEntrada = [];
-let esperaDoPulo = null;
+let esperasDaEntrada = [];
+
+const TEMPO_AGACHADO = 130; // em milissegundos, antes de cada pulo
 
 function animar(elemento, quadros, duracao, espera, ritmo) {
   const animacao = elemento.animate(quadros, {
@@ -92,120 +94,201 @@ function animar(elemento, quadros, duracao, espera, ritmo) {
   animacoesDaEntrada.push(animacao);
 }
 
+function depoisDe(tempo, acao) {
+  esperasDaEntrada.push(setTimeout(acao, tempo));
+}
+
+// Onde estão os pés do sapinho em uma caixa da tela, e a largura dele
+function medirSapinho(caixa) {
+  return { x: caixa.x + caixa.width * 0.45, y: caixa.y + caixa.height * 0.92, largura: caixa.width };
+}
+
 function passarParaEntrada() {
   const cena = entrada.querySelector(".cenario");
   const painel = entrada.querySelector(".painel-entrada");
   const nomeFinal = entrada.querySelector(".nome-entrada");
-  const sapinho = entrada.querySelector(".caminhante");
   const nome = abertura.querySelector(".letreiro");
-  const vao = abertura.querySelector(".vao");
-  const salto = abertura.querySelector(".salto");
+  const sapinho = abertura.querySelector(".salto svg");
   const noComputador = innerWidth >= 900;
 
   // Mede tudo antes de mexer
   const de = nome.getBoundingClientRect();
   const para = nomeFinal.getBoundingClientRect();
-  const letra = salto.getBoundingClientRect();
-  const escala = cena.getScreenCTM(); // converte pixels da tela em medidas do desenho
-  const distancia = innerHeight - cena.getBoundingClientRect().height * 0.45;
-  const deBaixo = [{ transform: "translateY(" + distancia / escala.a + "px)" }, { transform: "none" }];
-
-  const a = document.createElement("span");
-  a.className = "a-de-letra";
-  a.textContent = "a";
-  vao.append(a);
+  const caixaDoPainel = painel.getBoundingClientRect();
+  const caixaDoSapinho = sapinho.getBoundingClientRect();
+  const escala = cena.getScreenCTM(); // converte medidas do desenho em pixels da tela
   const tamanho = parseFloat(getComputedStyle(nomeFinal).fontSize) / parseFloat(getComputedStyle(nome).fontSize);
-  const aproxima = a.offsetWidth - vao.offsetWidth; // o "a" é mais estreito que o sapinho
+  const inicio = medirSapinho(caixaDoSapinho);
+  const vaoFinal = nomeFinal.querySelector(".vao").getBoundingClientRect();
+  const vaoInicial = abertura.querySelector(".vao").getBoundingClientRect();
+  const fim = {
+    x: vaoFinal.x + (inicio.x - vaoInicial.x) * tamanho,
+    y: vaoFinal.y + (inicio.y - vaoInicial.y) * tamanho,
+    largura: inicio.largura * tamanho,
+  };
+
+  function colina(x, y, largura) {
+    return { x: x * escala.a + escala.e, y: y * escala.d + escala.f, largura: largura * escala.a };
+  }
 
   abertura.classList.add("transparente");
   entrada.classList.add("chegando");
   nomeFinal.style.visibility = "hidden";
-  sapinho.style.visibility = "hidden";
 
-  // O sapinho abaixa para pegar impulso, e o cenário começa a subir
-  animar(salto.firstElementChild, [{ transform: "none" }, { transform: "scale(1.16, 0.8)" }], 170);
-  animar(entrada.querySelector(".sol"), deBaixo, 1050);
-  animar(entrada.querySelector(".terra"), deBaixo, 950, 130);
-  animar(entrada.querySelector(".nuvens"), [{ opacity: 0 }, { opacity: 1 }], 500, 650);
+  // O cenário e o painel chegam antes do primeiro pouso
+  const distancia = innerHeight - cena.getBoundingClientRect().height * 0.45;
+  const deBaixo = [{ transform: "translateY(" + distancia / escala.a + "px)" }, { transform: "none" }];
+  const descida = innerHeight - Math.min(caixaDoPainel.top, innerHeight * 0.55);
+  animar(entrada.querySelector(".sol"), deBaixo, 900);
+  animar(entrada.querySelector(".terra"), deBaixo, 680, 40);
+  animar(entrada.querySelector(".nuvens"), [{ opacity: 0 }, { opacity: 1 }], 500, 500);
   animar(painel, [
-    { transform: noComputador ? "translateX(100%)" : "translateY(" + distancia + "px)" },
+    { transform: noComputador ? "translateX(100%)" : "translateY(" + descida + "px)" },
     { transform: "none" },
-  ], 950, 130);
-
-  // O nome desliza para o lugar dele, já com o "a" de letra
-  animar(nome, [
-    { transform: "none" },
-    { transform: "translate(" + (para.x - de.x) + "px, " + (para.y - de.y) + "px) scale(" + tamanho + ")" },
-  ], 900, 200);
-  animar(a, [{ transform: "scale(0)" }, { transform: "scale(1.1)", offset: 0.7 }, { transform: "none" }], 320, 260, "ease-out");
-  abertura.querySelectorAll(".letra-g, .letra-i").forEach(function (outra) {
-    animar(outra, [{ transform: "none" }, { transform: "translateX(" + aproxima + "px)" }], 360, 260);
-  });
-
-  // O formulário aparece por último, uma parte de cada vez
+  ], 760, 60);
   entrada.querySelectorAll(".aos-poucos").forEach(function (parte, posicao) {
     animar(parte, [
       { opacity: 0, transform: "translateY(10px)" },
       { opacity: 1, transform: "none" },
-    ], 320, 850 + posicao * 70, "ease-out");
+    ], 320, 560 + posicao * 50, "ease-out");
   });
 
-  esperaDoPulo = setTimeout(function () {
-    salto.style.visibility = "hidden";
-    sapinho.style.visibility = "";
-    animar(sapinho, quadrosDoPulo(letra, escala, noComputador), 1100, 0, "linear");
+  // O nome desliza para o lugar dele, com o espaço do sapinho aberto
+  animar(nome, [
+    { transform: "none" },
+    { transform: "translate(" + (para.x - de.x) + "px, " + (para.y - de.y) + "px) scale(" + tamanho + ")" },
+  ], 800, 180);
 
-    esperaDoPulo = setTimeout(function () {
-      nomeFinal.style.visibility = "";
-      abertura.hidden = true; // o nome já chegou, e o formulário pode ser usado
-      esperaDoPulo = setTimeout(terminarEntrada, 420);
-    }, 960);
-  }, 170);
+  // O sapinho sai de dentro do nome para poder andar pela tela inteira
+  sapinho.classList.add("viajante");
+  sapinho.style.width = caixaDoSapinho.width + "px";
+  abertura.append(sapinho);
+
+  // No celular, ele vem do fundo para a frente. No computador, vai da frente para o fundo
+  const pulos = noComputador
+    ? [
+        { ate: colina(108, 303, 78), altura: 0.26, tempo: 560 },
+        { ate: colina(212, 263, 54), altura: 0.12, tempo: 480 },
+        { ate: fim, altura: 0.24, tempo: 560 },
+      ]
+    : [
+        { ate: colina(214, 264, 82), altura: 0.16, tempo: 560 },
+        { ate: colina(88, 308, 106), altura: 0.13, tempo: 520 },
+        { ate: fim, altura: 0.17, tempo: 640 },
+      ];
+  const total = fazerPulos(sapinho, inicio, pulos, noComputador);
+
+  // Caiu no lugar do "a": as letras sentem o peso, e a entrada assume
+  depoisDe(total - TEMPO_AGACHADO, function () {
+    abertura.querySelectorAll(".letra-t, .letra-g, .letra-i").forEach(function (letra) {
+      const lado = letra.matches(".letra-t") ? -1 : 1;
+      animar(letra, [
+        { transform: "none" },
+        { transform: "translate(" + lado * 0.035 + "em, -0.1em) rotate(" + lado * 3 + "deg)", offset: 0.4 },
+        { transform: "none" },
+      ], 320, 0, "ease-out");
+    });
+  });
+  depoisDe(total + 280, fecharAbertura);
 }
 
-// O caminho do pulo: começa no lugar e no tamanho da letra e termina na cena.
-// 146 e 362 são os pés do sapinho no desenho, e 108 é a altura dele
-function quadrosDoPulo(letra, escala, noComputador) {
-  const x = (letra.x + letra.width * 0.43 - escala.e) / escala.a - 146;
-  const y = (letra.y + letra.height * 0.93 - escala.f) / escala.d - 362;
-  const tamanho = (letra.height * 0.86) / escala.d / 108;
-  const altura = (innerHeight * (noComputador ? 0.36 : 0.14)) / escala.d;
+// Junta os três pulos em uma animação só e troca a pose das pernas na hora certa
+function fazerPulos(sapinho, inicio, pulos, noComputador) {
+  const base = medirSapinho(sapinho.getBoundingClientRect());
   const quadros = [];
+  let agora = 0;
+  let de = inicio;
 
-  for (let passo = 0; passo <= 20; passo++) {
-    const tempo = passo / 20;
-    const suave = tempo * tempo * (3 - 2 * tempo); // devagar no começo e no fim
-    const avanco = noComputador ? suave : (suave + tempo) / 2;
-    const arco = altura * 4 * tempo * (1 - tempo); // zero nas pontas e máximo no meio
-    const estica = Math.abs(1 - 2 * tempo);
-    const atual = tamanho + (1 - tamanho) * avanco;
+  // Um quadro: onde estão os pés, o tamanho, o quanto ele estica e a inclinação
+  function quadro(tempo, x, y, largura, esticaX, esticaY, giro) {
+    const escala = largura / base.largura;
     quadros.push({
-      offset: tempo * 0.8,
+      tempo: tempo,
       transform:
-        "translate(" + x * (1 - avanco) + "px, " + (y * (1 - avanco) - arco) + "px) " +
-        "scale(" + atual * (1 - 0.07 * estica) + ", " + atual * (1 + 0.08 * estica) + ")",
+        "translate(" + (x - base.x) + "px, " + (y - base.y) + "px) rotate(" + giro + "deg) " +
+        "scale(" + escala * esticaX + ", " + escala * esticaY + ")",
     });
   }
 
-  // Cai, amassa e volta
-  quadros.push(
-    { offset: 0.87, transform: "scale(1.14, 0.82)" },
-    { offset: 0.94, transform: "scale(0.96, 1.05)" },
-    { offset: 1, transform: "none" }
-  );
-  return quadros;
+  quadro(0, de.x, de.y, de.largura, 1, 1, 0);
+  pulos.forEach(function (pulo, numero) {
+    const ate = pulo.ate;
+    const origem = de;
+    const lado = Math.sign(ate.x - origem.x) || 1;
+    // A cabeça não pode sair pelo alto da tela
+    const espaco = (origem.y + ate.y) / 2 - Math.max(origem.largura, ate.largura) - 6;
+    const altura = Math.max(24, Math.min(innerHeight * pulo.altura, espaco));
+
+    // Olha para onde vai, agacha, pula e pousa
+    depoisDe(agora, function () {
+      olharPara(sapinho, ate.x - origem.x, ate.y - origem.y);
+    });
+    agora += TEMPO_AGACHADO;
+    quadro(agora, origem.x, origem.y, origem.largura, 1.16, 0.8, 0);
+    depoisDe(agora, function () {
+      sapinho.classList.add("no-ar");
+    });
+    for (let passo = 1; passo <= 14; passo++) {
+      const parte = passo / 14;
+      const avanco = andarDeLado(parte, numero, noComputador);
+      const arco = altura * 4 * parte * (1 - parte); // zero nas pontas e máximo no meio
+      const estica = Math.abs(1 - 2 * parte);
+      quadro(
+        agora + pulo.tempo * parte,
+        origem.x + (ate.x - origem.x) * avanco,
+        origem.y + (ate.y - origem.y) * parte * (parte + 1) / 2 - arco,
+        origem.largura + (ate.largura - origem.largura) * parte,
+        1 - 0.09 * estica,
+        1 + 0.11 * estica,
+        lado * 7 * Math.sin(Math.PI * parte)
+      );
+    }
+    agora += pulo.tempo;
+    depoisDe(agora, function () {
+      sapinho.classList.remove("no-ar");
+    });
+    de = ate;
+  });
+
+  // Amassa no último pouso e volta ao normal
+  depoisDe(agora, function () {
+    olharPara(sapinho, 0, 0);
+  });
+  quadro(agora + TEMPO_AGACHADO * 0.35, de.x, de.y, de.largura, 1.18, 0.78, 0);
+  agora += TEMPO_AGACHADO;
+  quadro(agora, de.x, de.y, de.largura, 1, 1, 0);
+
+  // offset é a posição do quadro na animação, de 0 a 1
+  animar(sapinho, quadros.map(function (cada) {
+    return { offset: Math.min(1, cada.tempo / agora), transform: cada.transform };
+  }), agora, 0, "linear");
+  return agora;
+}
+
+// No computador, ele sobe antes de ir para o lado e desce reto no fim, para não cobrir o "T"
+function andarDeLado(parte, numero, noComputador) {
+  if (!noComputador || numero === 1) {
+    return parte;
+  }
+  return numero === 0 ? parte * parte : 1 - (1 - parte) * (1 - parte);
+}
+
+function olharPara(sapinho, x, y) {
+  const distancia = Math.hypot(x, y) || 1;
+  sapinho.style.setProperty("--olho-x", (x / distancia) * 8 + "px");
+  sapinho.style.setProperty("--olho-y", (y / distancia) * 6 + "px");
 }
 
 // Deixa tudo no lugar final. Também roda quando a pessoa pula a abertura
 function terminarEntrada() {
-  clearTimeout(esperaDoPulo);
+  esperasDaEntrada.forEach(clearTimeout);
   animacoesDaEntrada.forEach(function (animacao) {
     animacao.cancel();
   });
+  esperasDaEntrada = [];
   animacoesDaEntrada = [];
   entrada.classList.remove("chegando");
   entrada.querySelector(".nome-entrada").style.visibility = "";
-  entrada.querySelector(".caminhante").style.visibility = "";
 }
 
 // A última letra balança quando o sapinho cai. Quando ela para, é a hora de passar para a entrada
