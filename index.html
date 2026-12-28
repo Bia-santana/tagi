@@ -149,6 +149,22 @@
 
       <!-- O inicio.js preenche estes quadros com os dados salvos -->
       <div class="colunas">
+        <!-- O que pede atenção vem primeiro no celular -->
+        <div id="atencao">
+          <div class="quadro" id="quadro-proximo">
+            <h2>Próximo lembrete</h2>
+            <p id="titulo-proximo"></p>
+            <p id="quando-proximo"></p>
+            <button type="button" data-tela="lembretes">Ver lembretes</button>
+          </div>
+
+          <div class="quadro" id="quadro-paradas" hidden>
+            <h2>Sem resposta</h2>
+            <ul id="lista-paradas"></ul>
+            <button type="button" id="mais-paradas" data-tela="candidaturas"></button>
+          </div>
+        </div>
+
         <div>
           <div class="quadro" id="sem-enviadas">
             <h2>Sua primeira vaga</h2>
@@ -172,19 +188,6 @@
         </div>
 
         <div>
-          <div class="quadro" id="quadro-paradas" hidden>
-            <h2>Sem resposta</h2>
-            <ul id="lista-paradas"></ul>
-            <button type="button" id="mais-paradas" data-tela="candidaturas"></button>
-          </div>
-
-          <div class="quadro">
-            <h2>Próximo lembrete</h2>
-            <p id="titulo-proximo"></p>
-            <p id="quando-proximo"></p>
-            <button type="button" data-tela="lembretes">Ver lembretes</button>
-          </div>
-
           <div class="quadro">
             <h2>Treino de entrevista</h2>
             <p id="frase-treino"></p>
@@ -250,9 +253,13 @@
 
       <div class="acoes-da-tela">
         <button type="button" class="principal" id="nova-vaga">Adicionar vaga</button>
-        <button type="button" id="recebi-email">Recebi um e-mail</button>
-        <button type="button" data-tela="buscar">Buscar vagas</button>
-        <button type="button" id="abrir-alerta" data-tela="alerta">Checar anúncio</button>
+        <button type="button" id="botao-mais" aria-expanded="false" aria-controls="mais-acoes">Mais</button>
+        <!-- No computador, estes ficam sempre à vista -->
+        <div id="mais-acoes">
+          <button type="button" id="recebi-email">Recebi um e-mail</button>
+          <button type="button" data-tela="buscar">Buscar vagas</button>
+          <button type="button" id="abrir-alerta" data-tela="alerta">Checar anúncio</button>
+        </div>
       </div>
 
       <!-- Cole o e-mail da empresa, e o retorno.js sugere a nova etapa -->
@@ -432,15 +439,6 @@
       </div>
       <ul id="lista-vagas"></ul>
 
-      <dialog id="confirmar-exclusao" aria-labelledby="titulo-excluir">
-        <h2 id="titulo-excluir">Excluir esta vaga?</h2>
-        <p id="nome-excluir"></p>
-        <p>Não dá para desfazer.</p>
-        <div class="acoes">
-          <button type="button" id="nao-excluir">Cancelar</button>
-          <button type="button" id="sim-excluir" class="principal">Excluir</button>
-        </div>
-      </dialog>
     </section>
 
     <section class="tela" id="lembretes" hidden>
@@ -495,15 +493,6 @@
         <p>O arquivo serve para iPhone, Outlook e outras agendas.</p>
       </dialog>
 
-      <dialog id="confirmar-lembrete" aria-labelledby="titulo-excluir-lembrete">
-        <h2 id="titulo-excluir-lembrete">Excluir este lembrete?</h2>
-        <p id="nome-lembrete"></p>
-        <p>Não dá para desfazer.</p>
-        <div class="acoes">
-          <button type="button" id="nao-excluir-lembrete">Cancelar</button>
-          <button type="button" id="sim-excluir-lembrete" class="principal">Excluir</button>
-        </div>
-      </dialog>
     </section>
 
     <section class="tela" id="apresentacoes" hidden>
@@ -535,7 +524,7 @@
             <p id="texto-pronto"></p>
             <p id="contador"></p>
           </div>
-          <p id="falta-preencher"></p>
+          <div id="falta-preencher"></div>
 
           <button type="button" class="principal" id="copiar-texto">Copiar texto</button>
           <p id="aviso-copia" class="aviso" role="status"></p>
@@ -1104,7 +1093,7 @@
         <h2 id="titulo-escolha"></h2>
         <button type="button" data-fechar>Fechar</button>
       </div>
-      <div id="opcoes-escolha"></div>
+      <div id="opcoes-escolha" class="opcoes"></div>
       <div id="escolha-sem-vaga" hidden>
         <p>Você ainda não cadastrou nenhuma vaga. Quando cadastrar, ela aparece aqui.</p>
         <button type="button" id="escolha-cadastrar">Cadastrar uma vaga</button>
@@ -1112,6 +1101,15 @@
     </dialog>
 
     <!-- Calendário e relógio, também um de cada para todas as telas -->
+    <!-- O que a empresa respondeu, aberta pelo cartão da vaga -->
+    <dialog id="janela-resposta" class="janela-tagi" aria-labelledby="titulo-resposta">
+      <div class="topo-escolha">
+        <h2 id="titulo-resposta"></h2>
+        <button type="button" data-fechar>Fechar</button>
+      </div>
+      <div id="opcoes-resposta" class="opcoes"></div>
+    </dialog>
+
     <dialog id="janela-data" class="janela-tagi" aria-labelledby="titulo-data">
       <div class="topo-escolha">
         <h2 id="titulo-data"></h2>
@@ -1166,6 +1164,12 @@
       </div>
     </dialog>
 
+    <!-- Aparece por alguns segundos depois de excluir ou mudar a etapa -->
+    <div id="barra-desfazer" hidden>
+      <p id="texto-desfazer"></p>
+      <button type="button" id="botao-desfazer" aria-describedby="texto-desfazer">Desfazer</button>
+    </div>
+
     <!-- O cartão que explica cada passo do tutorial. O tutorial.js preenche -->
     <aside id="guia" aria-label="Tutorial" hidden>
       <img src="imagens/tagi.svg" alt="" width="52" height="52">
@@ -1194,6 +1198,8 @@
   <script src="js/dados.js"></script>
   <script src="js/resumo.js"></script>
   <script src="js/cadastro.js"></script>
+  <script src="js/desfazer.js"></script>
+  <script src="js/etapa.js"></script>
   <script src="js/semresposta.js"></script>
   <script src="js/candidaturas.js"></script>
   <script src="js/agenda.js"></script>
@@ -1215,6 +1221,7 @@
   <script src="js/privacidade.js"></script>
   <script src="js/tagi.js"></script>
   <script src="js/tutorial.js"></script>
+  <script src="js/historico.js"></script>
   <script src="js/app.js"></script>
   <script src="js/inicio.js"></script>
   <script src="js/conta.js"></script>

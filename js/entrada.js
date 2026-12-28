@@ -226,7 +226,7 @@ function fazerPulos(sapinho, inicio, pulos, noComputador) {
 
     // Olha para onde vai, agacha, pula e pousa
     depoisDe(agora, function () {
-      olharPara(sapinho, ate.x - origem.x, ate.y - origem.y);
+      moverOlhos(sapinho, ate.x - origem.x, ate.y - origem.y);
     });
     agora += TEMPO_AGACHADO;
     quadro(agora, origem.x, origem.y, origem.largura, 1.16, 0.8, 0);
@@ -257,7 +257,7 @@ function fazerPulos(sapinho, inicio, pulos, noComputador) {
 
   // Amassa no último pouso e volta ao normal
   depoisDe(agora, function () {
-    olharPara(sapinho, 0, 0);
+    moverOlhos(sapinho, 0, 0);
   });
   quadro(agora + TEMPO_AGACHADO * 0.35, de.x, de.y, de.largura, 1.18, 0.78, 0);
   agora += TEMPO_AGACHADO;
@@ -278,7 +278,7 @@ function andarDeLado(parte, numero, noComputador) {
   return numero === 0 ? parte * parte : 1 - (1 - parte) * (1 - parte);
 }
 
-function olharPara(sapinho, x, y) {
+function moverOlhos(sapinho, x, y) {
   const distancia = Math.hypot(x, y) || 1;
   sapinho.style.setProperty("--olho-x", (x / distancia) * 8 + "px");
   sapinho.style.setProperty("--olho-y", (y / distancia) * 6 + "px");

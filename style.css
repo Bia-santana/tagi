@@ -2125,6 +2125,7 @@ main .salva button.principal {
   .topo,
   .menu,
   #guia,
+  #barra-desfazer,
   #curriculo > h1,
   #curriculo > p,
   #form-curriculo,
@@ -2231,12 +2232,12 @@ main .salva button.principal {
   font-size: 18px;
 }
 
-#opcoes-escolha {
+.opcoes {
   display: grid;
   gap: 4px;
 }
 
-#opcoes-escolha button {
+.opcoes button {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2253,16 +2254,16 @@ main .salva button.principal {
   overflow-wrap: anywhere;
 }
 
-#opcoes-escolha button:hover {
+.opcoes button:hover {
   background: var(--verde-suave);
 }
 
 /* A opção escolhida: verde e com o sinal de certo */
-#opcoes-escolha [aria-current] {
+.opcoes [aria-current] {
   background: var(--verde);
 }
 
-#opcoes-escolha [aria-current]::after {
+.opcoes [aria-current]::after {
   content: "";
   flex: none;
   width: 14px;
@@ -2292,7 +2293,7 @@ main .salva button.principal {
     background: none;
   }
 
-  #opcoes-escolha button {
+  .opcoes button {
     min-height: 44px;
     padding: 8px 12px;
   }
@@ -2785,4 +2786,207 @@ button:active {
 #lista-falta div {
   display: flex;
   gap: 8px;
+}
+
+/* Vagas: no celular, as ações menos usadas ficam em "Mais" */
+#mais-acoes {
+  display: none;
+  flex-basis: 100%;
+}
+
+#mais-acoes.aberto {
+  display: grid;
+  gap: 8px;
+}
+
+.acoes-da-tela #botao-mais {
+  flex: none;
+}
+
+.sem-novidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+/* Cartões e resumo menores no celular, para a primeira vaga aparecer logo */
+@media (max-width: 899px) {
+  #candidaturas {
+    gap: 12px;
+  }
+
+  #resumo {
+    gap: 6px;
+  }
+
+  #resumo h2 {
+    font-size: 16px;
+  }
+
+  #barras {
+    margin: 4px 0;
+  }
+
+  #barras li {
+    gap: 2px;
+  }
+
+  #barras strong {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  #frase-entrevistas {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .filtro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vaga {
+    gap: 2px;
+    padding-bottom: 12px;
+  }
+
+  .caminho {
+    margin-bottom: 8px;
+    padding: 36px 8px 6px;
+  }
+
+  .caminho li::before {
+    width: 40px;
+    height: 12px;
+    margin-bottom: 2px;
+  }
+
+  .caminho img {
+    bottom: 26px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .vaga dl {
+    gap: 0 16px;
+    margin: 4px 0 0;
+    font-size: 14px;
+  }
+
+  .vaga dl div {
+    display: flex;
+    gap: 4px;
+  }
+
+  .vaga dt {
+    font-size: 14px;
+  }
+
+  .vaga .acoes button,
+  .sem-novidade button {
+    padding: 8px 11px;
+  }
+
+  /* Sem nada marcado, o sino do topo já basta */
+  #quadro-proximo.sem-lembrete {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  #botao-mais {
+    display: none;
+  }
+
+  #mais-acoes,
+  #mais-acoes.aberto {
+    display: contents; /* os botões entram na mesma linha do primeiro */
+  }
+
+  /* Início: o que pede atenção fica no alto da coluna da direita */
+  #inicio .colunas {
+    grid-template-rows: auto 1fr;
+  }
+
+  #atencao {
+    grid-area: 1 / 2;
+  }
+
+  #atencao + div {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  #atencao + div + div {
+    margin-top: -12px; /* o mesmo espaço que existe entre os quadros */
+  }
+}
+
+/* Textos: o que falta preencher */
+#falta-preencher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#falta-preencher:empty {
+  display: none;
+}
+
+/* Desfazer: fica acima do menu */
+#barra-desfazer {
+  position: fixed;
+  right: 12px;
+  bottom: 76px;
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 14px;
+  background: var(--verde);
+}
+
+#barra-desfazer[hidden] {
+  display: none;
+}
+
+#barra-desfazer p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--texto);
+}
+
+#barra-desfazer button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.com-desfazer main {
+  padding-bottom: 130px;
+}
+
+@media (min-width: 900px) {
+  #barra-desfazer {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    max-width: 480px;
+  }
 }

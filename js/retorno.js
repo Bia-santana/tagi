@@ -172,11 +172,7 @@ function confirmarEtapa(evento) {
     return;
   }
 
-  vaga.ultimaEtapa = descobrirUltimaEtapa(etapa, vaga);
-  vaga.novidadeEm = dataDeHoje(); // a empresa respondeu, mesmo que a etapa seja a mesma
-  vaga.mensagemEm = "";
-  vaga.etapa = etapa;
-  vaga.motivo = etapa === "Não avançou" ? campos.motivoEmail.value : "";
+  mudarEtapa(vaga, etapa, campos.motivoEmail.value); // está no etapa.js
 
   let aviso = "Pronto! " + vaga.vaga + " agora está em " + etapa + ".";
   if (!areaQuando.hidden && campos.dataEmail.value) {

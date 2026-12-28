@@ -16,12 +16,12 @@ const sobreNaoAvancou = document.querySelector("#sobre-nao-avancou");
 const areaMotivo = document.querySelector("#area-motivo");
 const areaAcompanhar = document.querySelector("#area-acompanhar");
 const avisoVagas = document.querySelector("#aviso-vagas");
-const janelaExcluir = document.querySelector("#confirmar-exclusao");
+const botaoMais = document.querySelector("#botao-mais");
+const maisAcoes = document.querySelector("#mais-acoes");
 
-// 2. Guarda o id da vaga que está sendo editada ou excluída.
+// 2. Guarda o id da vaga que está sendo editada.
 //    Quando é null, o formulário está criando uma vaga nova
 let idEmEdicao = null;
-let idParaExcluir = null;
 
 // Qual aba está aberta: false é Candidaturas, true é Não avançou
 let vendoNaoAvancou = false;
@@ -156,6 +156,7 @@ function criarDetalhe(nome, valor) {
 function criarCartao(vaga) {
   const cartao = document.createElement("li");
   cartao.className = "vaga";
+  cartao.dataset.id = vaga.id; // o etapa.js usa para achar o cartão
   if (vaga.etapa === "Aprovada") {
     cartao.classList.add("aprovada");
   }
@@ -174,7 +175,13 @@ function criarCartao(vaga) {
 
   const parada = estaSemResposta(vaga); // está no semresposta.js
   if (parada) {
-    cartao.append(criarElemento("p", "Sem novidade há " + diasSemNovidade(vaga) + " dias", "motivo"));
+    const aviso = document.createElement("div");
+    aviso.className = "sem-novidade";
+    aviso.append(
+      criarElemento("p", "Parada há " + diasSemNovidade(vaga) + " dias", "motivo"),
+      criarBotaoRetorno(vaga)
+    );
+    cartao.append(aviso);
   }
 
   // Só mostramos os detalhes que foram preenchidos
@@ -212,11 +219,15 @@ function criarCartao(vaga) {
       abrirFormulario(vaga);
     }),
     criarBotao("Excluir", vaga.vaga, function () {
-      pedirConfirmacao(vaga);
+      excluirVaga(vaga);
     })
   );
-  if (parada) {
-    acoes.prepend(criarBotaoRetorno(vaga));
+  // Aprovada e Não avançou são o fim do caminho
+  if (vaga.etapa !== "Aprovada" && vaga.etapa !== "Não avançou") {
+    const resposta = criarBotao("Recebi resposta", vaga.vaga, function () {
+      perguntarResposta(vaga, resposta); // está no etapa.js
+    });
+    acoes.prepend(resposta);
   }
   cartao.append(acoes);
 
@@ -383,29 +394,32 @@ function guardarEMostrar() {
   mostrarVagas();
 }
 
-// 8. Excluir: primeiro pergunta, depois apaga
-function pedirConfirmacao(vaga) {
-  idParaExcluir = vaga.id;
-  document.querySelector("#nome-excluir").textContent =
-    vaga.vaga + ", " + vaga.empresa;
-  janelaExcluir.showModal();
-}
-
-function excluirVaga() {
-  dados.candidaturas = dados.candidaturas.filter(function (item) {
-    return item.id !== idParaExcluir;
-  });
+// 8. Exclui na hora e oferece desfazer por alguns segundos
+function excluirVaga(vaga) {
+  const posicao = dados.candidaturas.indexOf(vaga);
+  dados.candidaturas.splice(posicao, 1);
 
   // Se a vaga excluída estava aberta no formulário, fechamos
-  if (idEmEdicao === idParaExcluir) {
+  if (idEmEdicao === vaga.id) {
     idEmEdicao = null;
     formulario.hidden = true;
     botaoNova.hidden = false;
   }
 
-  janelaExcluir.close();
   guardarEMostrar();
   mostrarLembretes(); // os lembretes desta vaga ficam sem o nome dela
+
+  oferecerDesfazer("Vaga excluída: " + vaga.vaga + ".", function () {
+    devolverItem(dados.candidaturas, vaga, posicao);
+    guardarEMostrar();
+    mostrarLembretes();
+  });
+}
+
+// No celular, as ações menos usadas ficam atrás do botão "Mais"
+function abrirMaisAcoes(abrir) {
+  maisAcoes.classList.toggle("aberto", abrir);
+  botaoMais.setAttribute("aria-expanded", abrir);
 }
 
 // 9. Liga cada botão à sua função
@@ -415,9 +429,11 @@ botaoNova.addEventListener("click", function () {
 formulario.addEventListener("submit", salvarFormulario);
 formulario.elements.etapa.addEventListener("change", mostrarMotivo);
 document.querySelector("#cancelar-form").addEventListener("click", fecharFormulario);
-document.querySelector("#sim-excluir").addEventListener("click", excluirVaga);
-document.querySelector("#nao-excluir").addEventListener("click", function () {
-  janelaExcluir.close();
+botaoMais.addEventListener("click", function () {
+  abrirMaisAcoes(botaoMais.getAttribute("aria-expanded") === "false");
+});
+maisAcoes.addEventListener("click", function () {
+  abrirMaisAcoes(false); // fecha depois de escolher
 });
 filtro.addEventListener("change", mostrarVagas);
 abaAndamento.addEventListener("click", function () {

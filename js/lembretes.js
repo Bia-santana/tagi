@@ -6,11 +6,9 @@ const tituloFormLembrete = document.querySelector("#titulo-form-lembrete");
 const botaoNovoLembrete = document.querySelector("#novo-lembrete");
 const gruposLembretes = document.querySelector("#grupos-lembretes");
 const semLembretes = document.querySelector("#sem-lembretes");
-const janelaExcluirLembrete = document.querySelector("#confirmar-lembrete");
 
 // 2. Guarda o id do lembrete que está sendo editado ou excluído
 let lembreteEmEdicao = null;
-let lembreteParaExcluir = null;
 
 // 3. Descobre se um lembrete está atrasado.
 //    lembrete.data e hoje são textos no formato "2027-01-10"
@@ -128,9 +126,7 @@ function criarItemLembrete(lembrete) {
       abrirFormLembrete(lembrete);
     }),
     criarBotao("Excluir", lembrete.titulo, function () {
-      lembreteParaExcluir = lembrete.id;
-      document.querySelector("#nome-lembrete").textContent = lembrete.titulo;
-      janelaExcluirLembrete.showModal();
+      excluirLembrete(lembrete);
     })
   );
 
@@ -222,15 +218,19 @@ function guardarLembretes() {
   mostrarLembretes();
 }
 
-function excluirLembrete() {
-  dados.lembretes = dados.lembretes.filter(function (item) {
-    return item.id !== lembreteParaExcluir;
-  });
-  if (lembreteEmEdicao === lembreteParaExcluir) {
+// Exclui na hora e oferece desfazer por alguns segundos
+function excluirLembrete(lembrete) {
+  const posicao = dados.lembretes.indexOf(lembrete);
+  dados.lembretes.splice(posicao, 1);
+  if (lembreteEmEdicao === lembrete.id) {
     fecharFormLembrete();
   }
-  janelaExcluirLembrete.close();
   guardarLembretes();
+
+  oferecerDesfazer("Lembrete excluído: " + lembrete.titulo + ".", function () {
+    devolverItem(dados.lembretes, lembrete, posicao);
+    guardarLembretes();
+  });
 }
 
 // 10. Liga cada botão à sua função
@@ -239,10 +239,6 @@ botaoNovoLembrete.addEventListener("click", function () {
 });
 formLembrete.addEventListener("submit", salvarFormLembrete);
 document.querySelector("#cancelar-lembrete").addEventListener("click", fecharFormLembrete);
-document.querySelector("#sim-excluir-lembrete").addEventListener("click", excluirLembrete);
-document.querySelector("#nao-excluir-lembrete").addEventListener("click", function () {
-  janelaExcluirLembrete.close();
-});
 
 // Quando a pessoa volta para o app em outro dia, "Hoje" precisa mudar
 document.addEventListener("visibilitychange", function () {

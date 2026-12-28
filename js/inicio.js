@@ -9,6 +9,7 @@ const fraseSemana = document.querySelector("#frase-semana");
 const semanas = document.querySelector("#semanas");
 const quadroEtapas = document.querySelector("#quadro-etapas");
 const listaEtapas = document.querySelector("#lista-etapas");
+const quadroProximo = document.querySelector("#quadro-proximo");
 const tituloProximo = document.querySelector("#titulo-proximo");
 const quandoProximo = document.querySelector("#quando-proximo");
 const fraseTreino = document.querySelector("#frase-treino");
@@ -97,6 +98,7 @@ function mostrarProximoLembrete() {
     return !lembrete.concluido;
   });
 
+  quadroProximo.classList.toggle("sem-lembrete", !proximo); // no celular, o CSS esconde
   if (!proximo) {
     tituloProximo.textContent = "Nada marcado";
     quandoProximo.textContent = "Anote testes, entrevistas e retornos para não esquecer.";

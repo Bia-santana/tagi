@@ -31,7 +31,7 @@ const ASSUNTOS = [
     nome: "Vagas",
     passos: [
       { tela: "candidaturas", alvo: "#nova-vaga", texto: "Toque em Adicionar vaga e preencha o que souber. Só o nome da vaga, a empresa e a data são importantes no começo." },
-      { tela: "candidaturas", alvo: "#recebi-email", texto: "A empresa respondeu? Cole o e-mail aqui. Eu leio e sugiro a nova etapa, e você confirma." },
+      { tela: "candidaturas", alvo: "#recebi-email", texto: "A empresa mandou um e-mail? Cole aqui. Eu leio e sugiro a nova etapa. Se foi por outro meio, toque em Recebi resposta no cartão da vaga." },
       { tela: "candidaturas", alvo: "#lista-vagas, #sem-vagas:not([hidden])", texto: "Se uma vaga ficar 7 dias sem novidade, eu aviso aqui e no Início. O botão Pedir retorno abre a mensagem pronta." },
       { tela: "candidaturas", alvo: "#candidaturas .abas", texto: "As vagas que não avançaram ficam em outra aba, para não se misturar com as que continuam." },
       { tela: "candidaturas", alvo: "#abrir-alerta", texto: "Desconfiou de um anúncio? Cole aqui, e eu procuro sinais de golpe. Também mostro o que a vaga pede e o que você já tem." },
@@ -150,7 +150,9 @@ function mostrarPasso(passo) {
   botaoVoltarGuia.hidden = passo === 0;
   botaoProximoGuia.textContent = passo === total - 1 ? "Concluir" : "Próximo";
 
-  destacar(document.querySelector(alvo));
+  const parte = document.querySelector(alvo);
+  abrirMaisAcoes(Boolean(parte.closest("#mais-acoes"))); // no celular, elas ficam em "Mais"
+  destacar(parte);
   textoGuia.focus({ preventScroll: true }); // o leitor de tela lê o passo novo
 }
 
@@ -185,9 +187,9 @@ function fecharGuia(terminou) {
   avisoErro.hidden = salvarDados();
 
   tirarDestaque();
+  mostrarTela("tutorial"); // antes de fechar o cartão, para não entrar no histórico
   guia.hidden = true;
   document.body.classList.remove("com-guia");
-  mostrarTela("tutorial");
   document.querySelector("#ajuda").focus();
 }
 

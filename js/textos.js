@@ -113,8 +113,7 @@ function mostrarTextoPronto() {
 
   // Junta os campos que sobraram, sem repetir nenhum
   const sobraram = [...new Set(texto.match(/\[[a-z]+\]/g))];
-  faltaPreencher.textContent =
-    sobraram.length > 0 ? "Falta preencher: " + sobraram.join(", ") + "." : "";
+  mostrarFalta(sobraram);
   avisoCopia.textContent = "";
   mostrarPedido();
   mostrarAreaRetorno(); // está no semresposta.js
@@ -172,6 +171,43 @@ function montarPedido() {
 
   linhas.push("", "Mensagem:", textoPronto.textContent);
   return linhas.join("\n");
+}
+
+// Cada campo que falta vira um botão que leva até o lugar de preencher
+function mostrarFalta(campos) {
+  faltaPreencher.replaceChildren();
+  if (campos.length === 0) {
+    return;
+  }
+  faltaPreencher.append(criarElemento("span", "Falta preencher:"));
+  campos.forEach(function (campo) {
+    const nome = campo.slice(1, -1); // tira os colchetes de "[cidade]"
+    const eDaVaga = nome === "vaga" || nome === "empresa";
+    if (!eDaVaga && !formPerfil.elements[nome]) {
+      faltaPreencher.append(criarElemento("span", campo)); // a pessoa criou este campo
+      return;
+    }
+    faltaPreencher.append(
+      criarBotao(nome, "preencher", function () {
+        if (eDaVaga) {
+          abrirEscolha(vagaDoTexto); // está no escolha.js
+        } else {
+          abrirCampoDoPerfil(nome);
+        }
+      })
+    );
+  });
+}
+
+function abrirCampoDoPerfil(nome) {
+  // A parte abre com uma animação de 0,25 s, e o campo só aceita o foco depois dela
+  const espera = areaPerfil.open ? 0 : 300;
+  areaPerfil.open = true;
+  setTimeout(function () {
+    const campo = formPerfil.elements[nome];
+    campo.focus({ preventScroll: true });
+    campo.scrollIntoView({ block: "center" });
+  }, espera);
 }
 
 function mostrarPedido() {

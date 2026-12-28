@@ -14,7 +14,7 @@ O nome vem de "es**tági**o" 🐸
 
 ## ✨ O que já funciona
 
-- Cadastro de vagas: adicionar, editar e excluir, com confirmação
+- Cadastro de vagas: adicionar, editar, mudar a etapa no cartão e excluir, com a opção de desfazer
 - Vagas salvas no navegador, mesmo depois de fechar a página
 - Filtro por etapa
 - Aba separada para as vagas que não avançaram, com o motivo
@@ -92,6 +92,9 @@ tagi/
 │   ├── abertura.js      a animação de quando o app abre
 │   ├── entrada.js       a primeira tela de quem ainda não usou o app
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
+│   ├── desfazer.js      volta atrás depois de excluir
+│   ├── etapa.js         muda a etapa direto no cartão
+│   ├── historico.js     o botão voltar vai para a tela anterior
 │   ├── semresposta.js   avisa quais vagas estão paradas
 │   ├── candidaturas.js  o cadastro de vagas
 │   ├── lembretes.js     os lembretes, em ordem de data
