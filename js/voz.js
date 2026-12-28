@@ -213,7 +213,7 @@ function terminarEntrevista() {
     tituloFimVoz.textContent = "Nenhuma resposta desta vez";
     fraseFimVoz.textContent = "Tudo bem. Quando quiser, tente de novo e responda só uma.";
   } else {
-    chamarMosquinha(1); // 1 é a missão de treinar entrevista
+    liberarCacada(1); // 1 é a missão de treinar entrevista
     tituloFimVoz.textContent = "Entrevista concluída!";
     fraseFimVoz.textContent =
       "Você respondeu " + respondidas + " de " + perguntasDaEntrevista.length +

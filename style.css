@@ -1308,55 +1308,119 @@ details > div {
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
 }
 
-.folha-do-jogo {
+.folha-do-jogo,
+.poca-do-jogo {
   position: absolute;
   top: 134px;
   left: calc(50% - 75px);
   width: 150px;
 }
 
-#sapinho-do-jogo {
+.poca-do-jogo {
+  top: 146px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e2f5e9;
+}
+
+.sapinho-do-jogo {
   position: absolute;
-  top: 58px;
+  top: 74px;
   left: calc(50% - 46px);
   width: 92px;
   transform-origin: 50% 92%;
+  pointer-events: none;
 }
 
-#lingua {
+.desenho-tagi {
+  display: block;
+  width: 100%;
+  overflow: visible; /* o chapéu e a cauda passam da borda */
+}
+
+.pupila {
+  transition: transform 0.12s ease-out;
+}
+
+.lingua {
   position: absolute;
   height: 8px;
   border-radius: 8px;
   background: #e86f95;
   transform-origin: 0 50%; /* cresce a partir da boca */
+  pointer-events: none;
 }
 
-main .mosquinha {
+.mosquinha {
   position: absolute;
-  width: 52px;
-  min-height: 52px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  animation: voar 2.6s ease-in-out infinite;
-}
-
-.mosquinha svg {
   width: 44px;
-  height: 44px;
 }
 
-.mosquinha.dourada svg > ellipse {
-  fill: #eab13d;
+.desenho-mosquinha {
+  display: block;
+  width: 100%;
 }
 
-.mosquinha .asas {
+/* Os itens da lagoa giram e balançam em volta do próprio pé */
+.item-vivo {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: bater-asas 0.12s linear infinite alternate;
+}
+
+.item-vivo[data-item="luzes"] {
+  transform-origin: 50% 0;
+}
+
+.item-vivo[data-item="peixe"] {
+  transform-origin: 50% 50%;
+}
+
+.asas {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.cauda {
+  transform-box: fill-box;
+  transform-origin: 0 60%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mosquinha {
+    animation: voar 2.6s ease-in-out infinite;
+  }
+
+  .asas {
+    animation: bater-asas 0.12s linear infinite alternate;
+  }
+
+  .cauda {
+    animation: nadar 0.9s ease-in-out infinite alternate;
+  }
+
+  .ondas path {
+    animation: ondular 5s ease-in-out infinite alternate;
+  }
+
+  .item-vivo[data-item="barco"],
+  .item-vivo[data-item="flor"] {
+    animation: balancar 5s ease-in-out infinite alternate;
+  }
+
+  .item-vivo[data-item="pato"] {
+    animation: passear 4.5s ease-in-out infinite alternate;
+  }
+
+  .item-vivo[data-item="luzes"] {
+    animation: ventar 2.2s ease-in-out infinite alternate;
+  }
+
+  .item-vivo[data-item="peixe"] {
+    animation: saltar 8s ease-in-out infinite;
+  }
 }
 
 @keyframes voar {
@@ -1377,16 +1441,82 @@ main .mosquinha {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  main .mosquinha,
-  .mosquinha .asas {
-    animation: none;
+@keyframes nadar {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg) scaleX(0.94);
   }
 }
 
-#aviso-jogo {
+@keyframes ondular {
+  from {
+    transform: translateX(-7px);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes balancar {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: translate(5px, 2px) rotate(3deg);
+  }
+}
+
+@keyframes passear {
+  to {
+    transform: translate(-14px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes ventar {
+  from {
+    transform: skewX(-1.5deg);
+  }
+  to {
+    transform: skewX(2deg);
+  }
+}
+
+@keyframes saltar {
+  0%,
+  76%,
+  100% {
+    transform: none;
+  }
+  86% {
+    transform: translate(9px, -22px) rotate(-8deg);
+  }
+  92% {
+    transform: translate(20px, 2px) rotate(24deg);
+  }
+}
+
+#aviso-jogo,
+#aviso-missoes {
   color: var(--texto);
   font-weight: 600;
+}
+
+#aviso-jogo:empty,
+#aviso-missoes:empty {
+  display: none;
+}
+
+#aviso-jogo:focus,
+#aviso-missoes:focus {
+  outline: 0; /* recebe o foco só para o leitor de tela ler */
+}
+
+.acoes-do-jogo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 #lista-missoes {
@@ -1417,36 +1547,484 @@ main .mosquinha {
   grid-column: 1 / -1;
 }
 
-#lista-enfeites {
+/* No celular é uma coluna só: primeiro as missões e o desafio, depois os prêmios */
+@media (max-width: 899px) {
+  #metas .colunas > div {
+    display: contents;
+  }
+
+  #premios {
+    order: 1;
+  }
+
+  #metas details {
+    order: 2;
+  }
+}
+
+/* O baú da semana */
+#bau {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--verde-suave);
+}
+
+.desenho-bau {
+  flex: none;
+  width: 48px;
+}
+
+#bau div {
+  flex: 1;
+}
+
+#bau strong,
+#bau small,
+#lista-colecao div strong,
+#lista-colecao small {
+  display: block;
+}
+
+/* Os prêmios */
+#saldo,
+#lagoas-feitas {
+  color: #a3355a;
+}
+
+#premios {
+  scroll-margin-top: 80px; /* não fica escondido atrás do topo */
+}
+
+#premios .abas {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lista-de-premios {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
   gap: 8px;
 }
 
-#lista-enfeites button {
+.lista-de-premios button {
   display: grid;
   justify-items: center;
-  align-content: start;
+  align-content: end;
   gap: 4px;
-  padding: 12px 4px;
+  padding: 16px 4px 12px;
+  line-height: 1.2;
 }
 
-#lista-enfeites img {
-  width: 56px;
+.lista-de-premios svg {
+  width: 64px;
+  height: 48px;
 }
 
-#lista-enfeites button[aria-pressed="true"] {
+#lista-enfeites svg {
+  height: 60px;
+  margin-top: 8px;
+}
+
+.lista-de-premios small {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.lista-de-premios button[aria-pressed="true"] {
   border-color: var(--texto);
   background: var(--verde-suave);
 }
 
-#lista-enfeites button:disabled {
+.lista-de-premios button:disabled {
   color: var(--texto-suave);
   cursor: default;
 }
 
-#lista-enfeites button:disabled img {
+.lista-de-premios button:disabled svg,
+#lista-fases .falta svg,
+#lista-colecao .falta svg {
   opacity: 0.4;
+}
+
+#lista-fases {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-fases li {
+  display: grid;
+  flex: 0 1 calc(33.3% - 4px);
+  justify-items: center;
+  padding: 12px 0 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: center;
+}
+
+#lista-fases svg {
+  width: 60px;
+  margin-bottom: 4px;
+}
+
+#lista-fases [aria-current] {
+  background: var(--verde);
+}
+
+#lista-colecao {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-colecao li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+#lista-colecao li + li {
+  border-top: 1px solid var(--linha);
+}
+
+#lista-colecao div {
+  flex: 1;
+}
+
+#lista-colecao svg {
+  flex: none;
+  width: 44px;
+}
+
+@media (min-width: 600px) {
+  #lista-fases li {
+    flex-basis: calc(20% - 4px);
+  }
+}
+
+/* A caçada e as folhas ocupam a tela toda no celular */
+#janela-cacada,
+#janela-folhas {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--verde-suave);
+}
+
+#janela-cacada {
+  padding: 0;
+  overflow: hidden;
+}
+
+#cena-cacada {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none; /* o dedo joga, e não rola a tela */
+  user-select: none;
+  cursor: crosshair;
+}
+
+#cena-cacada:focus {
+  outline: 0;
+}
+
+#cena-cacada:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: -3px;
+}
+
+#cena-cacada.devagar {
+  background: #fff6d6; /* a luz do vaga-lume */
+}
+
+#cena-cacada .sapinho-do-jogo {
+  top: auto;
+  bottom: 40px;
+  left: calc(50% - 56px);
+  width: 112px;
+}
+
+#cena-cacada .folha-do-jogo,
+#cena-cacada .poca-do-jogo {
+  top: auto;
+  bottom: 12px;
+  left: calc(50% - 88px);
+  width: 176px;
+}
+
+#cena-cacada .poca-do-jogo {
+  bottom: 46px;
+  height: 40px;
+}
+
+.mosquinha-voando {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.valor-pego {
+  position: absolute;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--texto);
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.valor-pego.dourada {
+  background: #ffd36b;
+  color: var(--texto);
+}
+
+#placar-cacada {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none; /* o toque passa para a cena */
+}
+
+#placar-cacada button {
+  pointer-events: auto;
+}
+
+#placar-cacada > div:first-child {
+  min-width: 52px;
+  text-align: center;
+}
+
+#placar-cacada .barra {
+  flex: 1;
+  height: 12px;
+  background: white;
+}
+
+#tempo-cacada {
+  transform-origin: 0 50%;
+}
+
+#total-cacada {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+#seguidas-cacada {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+#seguidas-cacada i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+}
+
+#seguidas-cacada .cheia {
+  background: var(--rosa-forte);
+}
+
+#painel-cacada {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  left: 16px;
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 20px;
+  border-radius: 20px;
+  background: white;
+  text-align: center;
+  overflow: auto;
+  transform: translateY(-50%);
+}
+
+#lista-cacada {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+#lista-cacada li {
+  display: grid;
+  justify-items: center;
+}
+
+#lista-cacada svg {
+  width: 44px;
+}
+
+/* O desafio das folhas */
+#janela-folhas {
+  padding: 12px 16px 16px;
+}
+
+#janela-folhas[open] {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+}
+
+#janela-folhas .placar {
+  align-items: center;
+}
+
+#frase-folhas {
+  min-height: 46px; /* a frase muda de tamanho, e o mapa não sai do lugar */
+  color: var(--texto);
+  font-weight: 600;
+}
+
+#mapa-folhas {
+  position: relative;
+  display: grid;
+  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 58dvh, 400px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 20px;
+  background: #c9ead7;
+}
+
+main #mapa-folhas button {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: none;
+  opacity: 1;
+}
+
+#mapa-folhas button svg {
+  width: 92%;
+  opacity: 0.62;
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+}
+
+main #mapa-folhas .pode {
+  border-color: white;
+  background: rgb(255 255 255 / 45%);
+}
+
+main #mapa-folhas .dica {
+  border-color: var(--rosa-forte);
+}
+
+#mapa-folhas .aqui svg,
+#mapa-folhas .pode svg {
+  opacity: 1;
+}
+
+#mapa-folhas .afundou svg {
+  opacity: 0;
+  transform: translateY(12px) scale(0.5);
+}
+
+#mapa-folhas .sapinho-do-jogo {
+  width: 52px;
+}
+
+#acoes-folhas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#proxima-lagoa {
+  width: 100%;
+}
+
+/* Os efeitos do movimento.js */
+.faisca,
+.anel-na-agua,
+.confete {
+  position: absolute;
+  pointer-events: none;
+}
+
+.faisca {
+  width: 9px;
+  height: 9px;
+  margin: -4px;
+  border-radius: 50%;
+}
+
+.anel-na-agua {
+  width: 76px;
+  height: 26px;
+  margin: -13px -38px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.confete {
+  position: fixed;
+  z-index: 50;
+  width: 11px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+@media (min-width: 900px) {
+  #janela-cacada,
+  #janela-folhas {
+    margin: auto;
+    border-radius: 20px;
+  }
+
+  #janela-cacada {
+    width: 760px;
+    height: min(600px, 90vh);
+  }
+
+  #janela-folhas {
+    width: 560px;
+    height: min(680px, 94vh);
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pupila,
+  #mapa-folhas button svg {
+    transition: none;
+  }
 }
 
 #lista-ajustes {

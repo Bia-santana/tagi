@@ -70,9 +70,10 @@ const ASSUNTOS = [
     id: "metas",
     nome: "Jogo das metas",
     passos: [
-      { tela: "metas", alvo: "#lagoa", texto: "Toque na mosquinha, e eu pego com a língua. Cada uma vale 10 pontos, e a dourada vale 20." },
-      { tela: "metas", alvo: "#lista-missoes", texto: "Complete as missões da semana para ganhar mais pontos. Se você descansar, não perde nada." },
-      { tela: "metas", alvo: "#lista-enfeites", texto: "A cada nível, eu ganho um enfeite novo." },
+      { tela: "metas", alvo: "#lagoa", texto: "Cada vaga, treino ou estudo libera uma caçada de 20 segundos. Você toca nas mosquinhas, e eu pego com a língua." },
+      { tela: "metas", alvo: "#lista-missoes li", texto: "Complete as missões da semana para ganhar mais pontos e abrir o baú. Se você descansar, não perde nada." },
+      { tela: "metas", alvo: "#desafio", texto: "Toda semana tem três lagoas novas. Pule por todas as folhas sem deixar nenhuma para trás." },
+      { tela: "metas", alvo: "#premios .abas", texto: "Troque mosquinhas por itens da lagoa. E a cada nível eu cresço: de girino a sapo contratado." },
     ],
   },
   {

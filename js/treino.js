@@ -184,7 +184,7 @@ function marcarNota(nota) {
 
   avisoNota.textContent = RECADOS[nota];
   if (!jaContou) {
-    chamarMosquinha(1); // 1 é a missão de treinar
+    liberarCacada(1); // 1 é a missão de treinar
     jaContou = true;
     avisoNota.textContent += " Chegou uma mosquinha em Metas.";
   }

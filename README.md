@@ -36,7 +36,7 @@ O nome vem de "es**tági**o" 🐸
 - Início com o próximo lembrete, as vagas por semana e por etapa e o atalho para o treino
 - Cópia de segurança (backup) em um arquivo, para não perder os dados ou levar para outro aparelho
 - Página de privacidade, com botão para apagar tudo, e aviso antes de levar dados para uma IA
-- Metas da semana em forma de jogo: cada vaga ou treino vira uma mosquinha para o Tagi pegar
+- Metas da semana em forma de jogo: cada vaga ou treino libera uma caçada às mosquinhas, com uma lagoa para decorar, um desafio por semana e um Tagi que cresce de girino a contratado
 - Tutorial no botão "?", com um tour rápido e seis assuntos, que dá para parar e continuar
 - Abertura animada, em que o sapinho vira a letra "a", com versão mais calma para quem pede menos movimento
 - Navegação entre as telas pelo menu
@@ -93,7 +93,7 @@ tagi/
 │   ├── abertura.js      a animação de quando o app abre
 │   ├── entrada.js       a primeira tela de quem ainda não usou o app
 │   ├── cadastro.js      o sapinho que acompanha o formulário da vaga
-│   ├── movimento.js     as animações das listas e dos números
+│   ├── movimento.js     as animações das listas, dos números e do jogo
 │   ├── desfazer.js      volta atrás depois de excluir
 │   ├── etapa.js         muda a etapa direto no cartão
 │   ├── historico.js     o botão voltar vai para a tela anterior
@@ -110,7 +110,10 @@ tagi/
 │   ├── ia.js            abre a IA que a pessoa já usa
 │   ├── treino.js        as perguntas, o cronômetro e as histórias
 │   ├── voz.js           a entrevista por voz
-│   ├── metas.js         o joguinho das metas
+│   ├── metas.js         as missões, os pontos e os prêmios do jogo
+│   ├── cacada.js        a caçada às mosquinhas, com 20 segundos
+│   ├── folhas.js        o desafio de pular de folha em folha
+│   ├── desenhos.js      os desenhos do jogo
 │   ├── escolha.js       a janela com as opções dos campos de escolha
 │   ├── calendario.js    o calendário e o relógio
 │   ├── avisos.js        os recados embaixo dos campos
@@ -127,7 +130,6 @@ tagi/
 ├── fontes/       a fonte Nunito e a licença dela
 └── imagens/
     ├── capa.svg   a capa deste README
-    ├── enfeites/  o mascote com os prêmios do jogo
     └── tagi.svg   o mascote
 ```
 

@@ -345,7 +345,7 @@ async function salvarFormulario(evento) {
   }
 
   if (!idEmEdicao) {
-    chamarMosquinha(0); // 0 é a missão de enviar candidaturas
+    liberarCacada(0); // 0 é a missão de enviar candidaturas
   }
 
   // Lê a caixinha antes de fechar, porque ela só vale para vaga nova

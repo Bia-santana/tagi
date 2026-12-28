@@ -612,7 +612,7 @@
 
     <section class="tela" id="metas" hidden>
       <h1>Metas da semana</h1>
-      <p>Cada passo na busca vira uma mosquinha. O Tagi adora.</p>
+      <p>Cada passo na busca libera uma caçada às mosquinhas.</p>
 
       <div class="colunas">
         <div>
@@ -624,14 +624,29 @@
             <div class="barra"><span id="barra-nivel"></span></div>
             <p id="frase-premio"></p>
 
-            <div id="lagoa">
-              <svg class="brejo" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M-400 150Q160 118 720 150V200H-400z" fill="#c9ead7"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M42 172h30M250 166h34M226 186h18"/></g><path d="M36 200V112" stroke="#5fae7b" stroke-width="4" stroke-linecap="round"/><rect x="30" y="80" width="12" height="32" rx="6" fill="#a8674f"/><path d="M54 200V134" stroke="#5fae7b" stroke-width="4" stroke-linecap="round"/><rect x="48" y="108" width="12" height="26" rx="6" fill="#a8674f"/><path d="M284 200V122" stroke="#5fae7b" stroke-width="4" stroke-linecap="round"/><rect x="278" y="92" width="12" height="30" rx="6" fill="#a8674f"/></svg>
-              <svg class="folha-do-jogo" viewBox="0 0 120 60" aria-hidden="true"><ellipse cx="60" cy="35" rx="56" ry="22" fill="#4a9d68"/><path d="M60 30L108 17A56 22 0 1 1 82 10z" fill="#6cc48a"/></svg>
-              <img id="sapinho-do-jogo" src="imagens/enfeites/nenhum.svg" alt="Tagi, o sapinho">
-              <div id="lingua" hidden></div>
-              <div id="mosquinhas"></div>
+            <div id="lagoa"></div>
+            <p id="aviso-jogo" role="status" tabindex="-1"></p>
+            <div class="acoes-do-jogo">
+              <button type="button" class="principal" id="cacar">Caçar mosquinhas</button>
+              <button type="button" id="sem-jogar">Ganhar sem jogar</button>
             </div>
-            <p id="aviso-jogo" role="status"></p>
+          </div>
+
+          <div class="quadro" id="premios">
+            <div class="placar">
+              <h2>Prêmios</h2>
+              <strong id="saldo"></strong>
+            </div>
+            <div class="abas" role="group" aria-label="Escolher os prêmios">
+              <button type="button" id="aba-lagoa" aria-pressed="true">Lagoa</button>
+              <button type="button" id="aba-tagi" aria-pressed="false">Tagi</button>
+              <button type="button" id="aba-colecao" aria-pressed="false">Coleção</button>
+            </div>
+            <p id="frase-premios" role="status"></p>
+            <div id="lista-itens" class="lista-de-premios"></div>
+            <ol id="lista-fases" hidden></ol>
+            <div id="lista-enfeites" class="lista-de-premios" hidden></div>
+            <ul id="lista-colecao" hidden></ul>
           </div>
         </div>
 
@@ -639,12 +654,18 @@
           <div class="quadro">
             <h2>Missões</h2>
             <ul id="lista-missoes"></ul>
+            <p id="aviso-missoes" role="status" tabindex="-1"></p>
+            <div id="bau"></div>
             <p>Vagas novas e treinos contam sozinhos. Pode descansar: seus pontos não somem.</p>
           </div>
 
-          <div class="quadro">
-            <h2>Enfeites do Tagi</h2>
-            <div id="lista-enfeites"></div>
+          <div class="quadro" id="desafio">
+            <div class="placar">
+              <h2>Desafio da semana</h2>
+              <strong id="lagoas-feitas"></strong>
+            </div>
+            <p id="frase-desafio"></p>
+            <button type="button" id="jogar-desafio">Jogar</button>
           </div>
 
           <details>
@@ -657,16 +678,13 @@
           </details>
         </div>
       </div>
-
-      <!-- O metas.js copia este desenho para cada mosquinha -->
-      <template id="modelo-mosquinha"><button type="button" class="mosquinha"><svg viewBox="0 0 44 44" aria-hidden="true"><g class="asas" fill="#fff" stroke="#9cc4ae" stroke-width="1.5"><ellipse cx="15" cy="15" rx="9" ry="6" transform="rotate(35 15 15)"/><ellipse cx="29" cy="15" rx="9" ry="6" transform="rotate(-35 29 15)"/></g><ellipse cx="22" cy="25" rx="8" ry="9" fill="#17452c"/><circle cx="18.5" cy="21" r="2.6" fill="#fff"/><circle cx="25.5" cy="21" r="2.6" fill="#fff"/></svg></button></template>
     </section>
 
     <section class="tela" id="privacidade" data-menu="inicio" hidden>
       <h1>Privacidade</h1>
       <div class="leitura">
         <h2>O que o Tagi guarda</h2>
-        <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno e o contato de quem cuida dela, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
+        <p>As vagas, com os dias em que mudaram de etapa ou em que você pediu retorno e o contato de quem cuida dela, os lembretes, os textos, o seu perfil, o seu currículo, com e-mail e telefone se você preencher, as respostas do treino, as suas histórias, os pontos e os prêmios das metas e as partes do tutorial que você já viu. É só o que você digita ou marca no app.</p>
 
         <h2>Onde fica</h2>
         <p data-com-conta hidden>Sem conta, só neste navegador, neste aparelho. Quem usa o mesmo navegador consegue ver o que está salvo, então evite computadores compartilhados.</p>
@@ -1093,6 +1111,44 @@
       <button type="button" id="rever-abertura">Ver a abertura de novo</button>
     </section>
 
+    <!-- A caçada: a cena ocupa a janela toda, e o placar e o painel ficam por cima -->
+    <dialog id="janela-cacada" aria-labelledby="titulo-cacada">
+      <div id="cena-cacada" tabindex="0" role="application" aria-label="Lagoa da caçada. Toque nas mosquinhas, ou use a barra de espaço para pegar a mais próxima."></div>
+      <div id="placar-cacada" hidden>
+        <div>
+          <strong id="total-cacada">0</strong>
+          <div id="seguidas-cacada" aria-hidden="true"></div>
+        </div>
+        <div class="barra"><span id="tempo-cacada"></span></div>
+        <button type="button" id="sair-cacada">Sair</button>
+      </div>
+      <div id="painel-cacada">
+        <h2 id="titulo-cacada"></h2>
+        <p id="frase-cacada"></p>
+        <ul id="lista-cacada"></ul>
+        <button type="button" class="principal" id="comecar-cacada">Começar</button>
+        <button type="button" id="fechar-cacada">Agora não</button>
+      </div>
+    </dialog>
+
+    <!-- O desafio das folhas -->
+    <dialog id="janela-folhas" aria-labelledby="titulo-folhas">
+      <div class="placar">
+        <h2 id="titulo-folhas"></h2>
+        <button type="button" id="sair-folhas">Sair</button>
+      </div>
+      <p id="frase-folhas" role="status"></p>
+      <div id="mapa-folhas"></div>
+      <div>
+        <div id="acoes-folhas">
+          <button type="button" id="voltar-pulo">Voltar um pulo</button>
+          <button type="button" id="dica-folhas">Dica</button>
+          <button type="button" id="recomecar-folhas">Recomeçar</button>
+        </div>
+        <button type="button" class="principal" id="proxima-lagoa" hidden>Próxima lagoa</button>
+      </div>
+    </dialog>
+
     <!-- Fica fora das telas porque Textos e Treino usam a mesma janela -->
     <!-- Opções dos campos de escolha: uma janela só, para todas as telas -->
     <dialog id="janela-escolha" class="janela-tagi" aria-labelledby="titulo-escolha">
@@ -1221,7 +1277,10 @@
   <script src="js/buscar.js"></script>
   <script src="js/treino.js"></script>
   <script src="js/voz.js"></script>
+  <script src="js/desenhos.js"></script>
   <script src="js/metas.js"></script>
+  <script src="js/cacada.js"></script>
+  <script src="js/folhas.js"></script>
   <script src="js/escolha.js"></script>
   <script src="js/calendario.js"></script>
   <script src="js/avisos.js"></script>

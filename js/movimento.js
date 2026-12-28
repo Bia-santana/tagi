@@ -188,3 +188,71 @@ function listarAlgarismos(de, ate, subindo) {
   }
   return lista;
 }
+
+// 4. Os efeitos do jogo das metas. Quem pede menos movimento não vê nenhum deles
+
+// Cria um elemento, anima e tira da página no fim
+function animarEnfeite(area, classe, x, y, cor, quadros, duracao) {
+  const enfeite = criarElemento("div", "", classe);
+  enfeite.setAttribute("aria-hidden", "true");
+  enfeite.style.left = x + "px";
+  enfeite.style.top = y + "px";
+  enfeite.style.background = cor;
+  area.append(enfeite);
+  enfeite.animate(quadros, { duration: duracao, easing: "ease-out", fill: "forwards" }).finished.then(function () {
+    enfeite.remove();
+  });
+}
+
+// Pontinhos que se espalham quando o Tagi pega uma mosquinha
+function soltarFaiscas(area, x, y, cor) {
+  for (let i = 0; i < 7; i = i + 1) {
+    const angulo = (i / 7) * 2 * Math.PI;
+    const distancia = 26 + Math.random() * 18;
+    const fim = `translate(${Math.cos(angulo) * distancia}px, ${Math.sin(angulo) * distancia + 10}px) scale(0.2)`;
+    animarEnfeite(area, "faisca", x, y, cor, [{ transform: "none", opacity: 1 }, { transform: fim, opacity: 0 }], 420);
+  }
+}
+
+// Um anel na água
+function abrirAnel(area, x, y) {
+  const quadros = [{ transform: "scale(0.2)", opacity: 1 }, { transform: "none", opacity: 0 }];
+  animarEnfeite(area, "anel-na-agua", x, y, "none", quadros, 520);
+}
+
+function pularDeAlegria(elemento, vezes) {
+  if (querMenosMovimento()) {
+    return;
+  }
+  elemento.animate(
+    [
+      { transform: "none" },
+      { transform: "scale(1.12, 0.86)" },
+      { transform: "translateY(-24px) scale(0.95, 1.07)" },
+      { transform: "scale(1.08, 0.9)" },
+      { transform: "none" },
+    ],
+    { duration: 380, iterations: vezes, easing: "ease-out" }
+  );
+}
+
+// Papéis verdes e rosas que caem quando a pessoa completa uma missão ou sobe de nível
+const CORES_DO_CONFETE = ["#6cc48a", "#17452c", "#ff9dbb", "#e86f95", "#ffd36b"];
+
+function soltarConfete(quantos) {
+  if (querMenosMovimento()) {
+    return;
+  }
+  for (let i = 0; i < quantos; i = i + 1) {
+    const x = Math.random() * window.innerWidth;
+    const queda = window.innerHeight * (0.7 + Math.random() * 0.4);
+    const giro = Math.random() * 720 - 360;
+    const quadros = [
+      { transform: "none", opacity: 1 },
+      { opacity: 1, offset: 0.7 },
+      { transform: `translate(${Math.random() * 120 - 60}px, ${queda}px) rotate(${giro}deg)`, opacity: 0 },
+    ];
+    const cor = CORES_DO_CONFETE[i % CORES_DO_CONFETE.length];
+    animarEnfeite(document.body, "confete", x, -20 - Math.random() * 120, cor, quadros, 1300 + Math.random() * 700);
+  }
+}
