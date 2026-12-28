@@ -23,6 +23,7 @@ O nome vem de "es**tági**o" 🐸
 - Lembretes em ordem de data, com destaque para hoje e atrasados, ligados ou não a uma vaga
 - Lembretes na agenda do celular, pelo Google Agenda ou por um arquivo que serve para as outras
 - Checagem de anúncio: mostra sinais comuns em golpes de vaga falsa, sem prometer que a vaga é segura
+- Comparação do anúncio com o perfil: o que a pessoa já tem, o que falta e um lembrete para estudar
 - Currículo com prévia na hora, para salvar em PDF
 - Leitura do e-mail da empresa, que sugere a nova etapa e só muda com a sua confirmação
 - Textos prontos com os dados do perfil e da vaga, contador de caracteres e botão de copiar
@@ -97,6 +98,7 @@ tagi/
 │   ├── agenda.js        leva o lembrete para a agenda do celular
 │   ├── retorno.js       lê o e-mail colado e sugere a etapa
 │   ├── alerta.js        procura sinais de golpe em um anúncio
+│   ├── combina.js       compara o anúncio com o perfil
 │   ├── textos.js        preenche, conta e copia os textos
 │   ├── curriculo.js     monta a folha do currículo
 │   ├── buscar.js        monta os links dos sites de vagas

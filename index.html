@@ -770,7 +770,7 @@
 
     <section class="tela" id="alerta" data-menu="candidaturas" hidden>
       <h1>Checar anúncio</h1>
-      <p>Cole o anúncio ou a mensagem que você recebeu. O Tagi procura sinais comuns em golpes de vaga falsa.</p>
+      <p>Cole o anúncio ou a mensagem que você recebeu. O Tagi procura sinais comuns em golpes e compara o que a vaga pede com o seu perfil.</p>
 
       <div class="colunas">
         <div>
@@ -789,6 +789,22 @@
           <!-- O alerta.js escreve aqui o que encontrou -->
           <p id="resultado-alerta" class="aviso" role="status"></p>
           <ul id="lista-sinais"></ul>
+
+          <!-- O combina.js escreve aqui o que a vaga pede -->
+          <div class="quadro" id="area-combina" hidden>
+            <h2>O que a vaga pede</h2>
+            <p id="frase-combina" role="status"></p>
+            <div id="parte-tenho">
+              <h3>Você já tem</h3>
+              <ul id="lista-tenho"></ul>
+            </div>
+            <div id="parte-falta">
+              <h3>Não achei no seu perfil</h3>
+              <ul id="lista-falta"></ul>
+            </div>
+            <p id="aviso-combina" class="aviso" role="status"></p>
+            <p>O Tagi conhece uma lista de palavras, então confira o anúncio também.</p>
+          </div>
 
           <div class="quadro">
             <h2>Confira sempre, mesmo sem sinais</h2>
@@ -1184,6 +1200,7 @@
   <script src="js/lembretes.js"></script>
   <script src="js/retorno.js"></script>
   <script src="js/alerta.js"></script>
+  <script src="js/combina.js"></script>
   <script src="js/textos.js"></script>
   <script src="js/curriculo.js"></script>
   <script src="js/ia.js"></script>

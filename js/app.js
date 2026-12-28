@@ -38,6 +38,9 @@ function mostrarTela(idDaTela) {
   if (idDaTela === "treino") {
     atualizarRecrutador();
   }
+  if (idDaTela === "alerta") {
+    mostrarCombina(); // o perfil pode ter mudado
+  }
   if (idDaTela === "curriculo") {
     mostrarCurriculo();
   }

@@ -2745,3 +2745,44 @@ button:active {
 #lista-paradas button {
   flex: none;
 }
+
+/* O que a vaga pede */
+#area-combina h3 {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+#lista-tenho,
+#lista-falta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-tenho {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#lista-tenho li {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--verde);
+  font-weight: 600;
+}
+
+#lista-falta li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--linha);
+}
+
+#lista-falta div {
+  display: flex;
+  gap: 8px;
+}

@@ -34,7 +34,7 @@ const ASSUNTOS = [
       { tela: "candidaturas", alvo: "#recebi-email", texto: "A empresa respondeu? Cole o e-mail aqui. Eu leio e sugiro a nova etapa, e você confirma." },
       { tela: "candidaturas", alvo: "#lista-vagas, #sem-vagas:not([hidden])", texto: "Se uma vaga ficar 7 dias sem novidade, eu aviso aqui e no Início. O botão Pedir retorno abre a mensagem pronta." },
       { tela: "candidaturas", alvo: "#candidaturas .abas", texto: "As vagas que não avançaram ficam em outra aba, para não se misturar com as que continuam." },
-      { tela: "candidaturas", alvo: "#abrir-alerta", texto: "Desconfiou de um anúncio? Cole aqui, e eu procuro sinais comuns em golpes." },
+      { tela: "candidaturas", alvo: "#abrir-alerta", texto: "Desconfiou de um anúncio? Cole aqui, e eu procuro sinais de golpe. Também mostro o que a vaga pede e o que você já tem." },
     ],
   },
   {
