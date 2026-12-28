@@ -66,8 +66,8 @@
           <input id="nome-da-pessoa" name="nome" maxlength="80" autocomplete="off" placeholder="Seu nome ou apelido" class="aos-poucos">
           <button type="submit" class="principal aos-poucos">Começar</button>
         </form>
-        <button type="button" id="tenho-backup" class="aos-poucos">Já tenho um backup</button>
-        <input type="file" id="arquivo-entrada" accept=".json,application/json" aria-label="Arquivo de backup" hidden>
+        <button type="button" id="tenho-backup" class="aos-poucos">Trazer dados de outro aparelho</button>
+        <input type="file" id="arquivo-entrada" accept=".json,application/json" aria-label="Arquivo com a cópia dos seus dados" hidden>
         <p id="erro-entrada" role="alert"></p>
         <p class="rodape-entrada aos-poucos">Sem conta e sem senha. <button type="button" id="ver-privacidade">Privacidade</button></p>
       </div>
@@ -189,15 +189,16 @@
             <button type="button" data-tela="metas">Ver metas</button>
           </div>
 
-          <div class="quadro">
+          <div class="quadro" id="area-dados">
             <h2>Seus dados</h2>
-            <p>Eles ficam só neste navegador. Baixe um backup para não perder.</p>
+            <p>Suas vagas e textos ficam só neste navegador. Se você limpar o navegador ou trocar de aparelho, eles não vão junto. Por isso, guarde uma cópia.</p>
             <div class="acoes">
-              <button type="button" id="baixar-backup">Baixar backup</button>
-              <button type="button" id="escolher-backup">Recuperar</button>
+              <button type="button" id="baixar-backup">Baixar uma cópia</button>
+              <button type="button" id="escolher-backup">Usar uma cópia</button>
+              <button type="button" id="como-funciona-backup">Como funciona?</button>
               <button type="button" data-tela="privacidade">Privacidade</button>
             </div>
-            <input type="file" id="arquivo-backup" accept=".json,application/json" aria-label="Arquivo de backup" hidden>
+            <input type="file" id="arquivo-backup" accept=".json,application/json" aria-label="Arquivo com a cópia dos seus dados" hidden>
             <p id="aviso-backup" class="aviso" role="status"></p>
           </div>
         </div>
@@ -652,7 +653,7 @@
         <p>Senhas, CPF, dados do banco e nomes de clientes, pacientes ou colegas.</p>
 
         <h2>Como apagar</h2>
-        <p>O botão abaixo apaga tudo o que o Tagi guardou neste navegador. Os arquivos de backup que você baixou continuam no aparelho, e você pode apagar por lá.</p>
+        <p>O botão abaixo apaga tudo o que o Tagi guardou neste navegador. As cópias que você baixou continuam no aparelho, e você pode apagar por lá.</p>
         <div class="acoes">
           <button type="button" id="apagar-tudo">Apagar todos os meus dados</button>
           <button type="button" data-tela="inicio">Voltar para o Início</button>
@@ -662,7 +663,7 @@
       <dialog id="confirmar-apagar" aria-labelledby="titulo-apagar">
         <h2 id="titulo-apagar">Apagar todos os seus dados?</h2>
         <p>Vagas, lembretes, textos, perfil, currículo, respostas, histórias e pontos serão apagados. Não dá para desfazer.</p>
-        <p>Se quiser guardar uma cópia, cancele e baixe o backup no Início.</p>
+        <p>Se quiser guardar uma cópia, cancele e toque em Baixar uma cópia, no Início.</p>
         <div class="acoes">
           <button type="button" id="nao-apagar">Cancelar</button>
           <button type="button" id="sim-apagar" class="principal">Apagar tudo</button>

@@ -1,4 +1,5 @@
-// Backup: baixa os dados em um arquivo e recupera depois
+// Backup é uma cópia de segurança: baixa os dados em um arquivo e recupera depois.
+// Na tela, usamos a palavra "cópia", que é mais fácil de entender
 
 // 1. Partes da página que vamos usar
 const avisoBackup = document.querySelector("#aviso-backup");
@@ -17,11 +18,11 @@ function baixarBackup() {
   // O navegador só baixa a partir de um link, então criamos um e clicamos nele
   const link = document.createElement("a");
   link.href = URL.createObjectURL(arquivo);
-  link.download = "tagi-backup-" + dataDeHoje() + ".json";
+  link.download = "tagi-copia-" + dataDeHoje() + ".json";
   link.click();
   URL.revokeObjectURL(link.href);
 
-  avisoBackup.textContent = "Pronto! Procure o arquivo " + link.download + " nos seus downloads.";
+  avisoBackup.textContent = "Pronto! O arquivo " + link.download + " foi para os downloads. Guarde em um lugar só seu.";
 }
 
 // 3. Confere se cada item da lista tem os textos de que o app precisa.
@@ -130,7 +131,7 @@ async function abrirBackup() {
   arquivoBackup.value = ""; // permite escolher o mesmo arquivo de novo
 
   if (!dadosDoArquivo) {
-    avisoBackup.textContent = "Este arquivo não é um backup do Tagi. Nada mudou.";
+    avisoBackup.textContent = "Este arquivo não é uma cópia do Tagi. Nada mudou. O nome dele costuma começar com tagi-copia.";
     return;
   }
 

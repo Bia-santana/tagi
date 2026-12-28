@@ -23,6 +23,7 @@ const ASSUNTOS = [
       { tela: "apresentacoes", alvo: ".texto-e-contador", texto: "Os textos já vêm prontos. É só escolher a vaga, conferir e copiar." },
       { tela: "treino", alvo: ".pergunta", texto: "Treine uma pergunta por vez, com 2 minutos para responder em voz alta." },
       { tela: "metas", alvo: "#lagoa", texto: "Cada vaga ou treino vira uma mosquinha. Toque nela para eu pegar e ganhar pontos!" },
+      { tela: "inicio", alvo: "#area-dados", texto: "Tudo fica só neste navegador. De vez em quando, baixe uma cópia aqui para não perder suas vagas." },
     ],
   },
   {
@@ -75,10 +76,13 @@ const ASSUNTOS = [
   },
   {
     id: "dados",
-    nome: "Seus dados",
+    nome: "Guardar meus dados",
     passos: [
-      { tela: "inicio", alvo: "#baixar-backup", texto: "Tudo fica só neste navegador. Baixe um backup de vez em quando para não perder." },
-      { tela: "inicio", alvo: "#escolher-backup", texto: "Trocou de aparelho? Recupere o arquivo do backup por aqui." },
+      { tela: "inicio", alvo: "#area-dados p", texto: "O que você salva fica só neste navegador, não na internet. Se você limpar o navegador ou trocar de aparelho, não vai junto." },
+      { tela: "inicio", alvo: "#baixar-backup", texto: "Para não perder, baixe uma cópia. É um arquivo com tudo o que está no Tagi hoje. Baixe outra quando adicionar coisas novas." },
+      { tela: "inicio", alvo: "#baixar-backup", texto: "O arquivo vai para os downloads e tem seus dados pessoais. Guarde em um lugar só seu, como o seu Drive." },
+      { tela: "inicio", alvo: "#escolher-backup", texto: "Trocou de aparelho? Leve o arquivo para ele, abra o Tagi, toque aqui e escolha o arquivo. Tudo volta como estava na cópia." },
+      { tela: "inicio", alvo: "#escolher-backup", texto: "A cópia entra no lugar do que está no app, sem juntar os dois. Eu mostro o que vai mudar e pergunto antes." },
       { tela: "privacidade", alvo: "#apagar-tudo", texto: "Se quiser, dá para apagar tudo de uma vez." },
     ],
   },
@@ -206,6 +210,11 @@ botaoContinuar.addEventListener("click", function () {
   const parou = dados.tutorial.parou;
   const assunto = buscarAssunto(parou.assunto);
   comecarAssunto(assunto, Math.min(parou.passo, assunto.passos.length - 1));
+});
+
+// "Como funciona?", ao lado dos botões da cópia, abre a explicação direto
+document.querySelector("#como-funciona-backup").addEventListener("click", function () {
+  comecarAssunto(buscarAssunto("dados"), 0);
 });
 
 // Mostra a abertura e a entrada outra vez. Os dados salvos não mudam

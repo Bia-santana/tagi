@@ -44,7 +44,7 @@ formEntrada.addEventListener("submit", function (evento) {
   mostrarTela("inicio");
 });
 
-// 4. Já tenho um backup: lê o arquivo e recarrega com os dados dele
+// 4. Trazer dados de outro aparelho: lê o arquivo e recarrega com os dados dele
 botaoTenhoBackup.addEventListener("click", function () {
   arquivoDaEntrada.click();
 });
@@ -57,7 +57,7 @@ arquivoDaEntrada.addEventListener("change", async function () {
   const lidos = lerBackup(await arquivo.text());
   arquivoDaEntrada.value = "";
   if (!lidos) {
-    erroDaEntrada.textContent = "Este arquivo não é um backup do Tagi. Escolha outro.";
+    erroDaEntrada.textContent = "Este arquivo não é uma cópia do Tagi. Procure o que começa com tagi-copia.";
     return;
   }
   Object.assign(dados, lidos);

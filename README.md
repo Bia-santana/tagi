@@ -31,7 +31,7 @@ O nome vem de "es**tági**o" 🐸
 - Entrevista por voz: o Tagi lê a pergunta, a pessoa responde falando e o texto aparece para conferir. Onde o navegador não entende fala, dá para escrever
 - Banco de histórias reais para usar nas respostas
 - Início com o próximo lembrete, as vagas por semana e por etapa e o atalho para o treino
-- Backup em um arquivo, para baixar e recuperar os dados
+- Cópia de segurança (backup) em um arquivo, para não perder os dados ou levar para outro aparelho
 - Página de privacidade, com botão para apagar tudo, e aviso antes de levar dados para uma IA
 - Metas da semana em forma de jogo: cada vaga ou treino vira uma mosquinha para o Tagi pegar
 - Tutorial no botão "?", com um tour rápido e seis assuntos, que dá para parar e continuar
