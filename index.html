@@ -95,6 +95,10 @@
     <symbol id="icone-maleta" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol>
     <symbol id="icone-sino" viewBox="0 0 24 24"><path d="M6 16v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
     <symbol id="icone-lapis" viewBox="0 0 24 24"><path d="M5 20l1-4L16.5 5.5a2 2 0 0 1 3 3L9 19zM14 8l3 3"/></symbol>
+    <symbol id="icone-folha" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="icone-balao" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 9h8M8 12h5"/></symbol>
+    <symbol id="icone-pessoa" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="icone-regua" viewBox="0 0 24 24"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></symbol>
     <symbol id="icone-microfone" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 12a6 6 0 0 0 12 0M12 18v3"/></symbol>
   </svg>
 
@@ -504,27 +508,20 @@
     <section class="tela" id="apresentacoes" hidden>
       <h1>Textos prontos</h1>
 
-      <div class="acoes-da-tela">
-        <button type="button" id="abrir-curriculo" data-tela="curriculo">Fazer meu currículo</button>
-      </div>
+      <p>Escolha o tipo e a vaga. O seu perfil preenche o resto.</p>
 
-      <div class="escolhas">
-        <div>
-          <label for="escolher-modelo">Tipo de texto</label>
-          <div class="escolha">
-            <select id="escolher-modelo"></select>
-          </div>
-        </div>
-        <div>
-          <label for="vaga-do-texto">Para a vaga</label>
-          <div class="escolha" data-vagas>
-            <select id="vaga-do-texto"></select>
-          </div>
-        </div>
-      </div>
+      <!-- O textos.js coloca aqui um botão para cada tipo de texto -->
+      <div id="tipos-de-texto" role="group" aria-label="Tipo de texto"></div>
 
       <div class="colunas">
-        <div>
+        <div class="quadro" id="quadro-do-texto">
+          <div>
+            <label for="vaga-do-texto">Para a vaga</label>
+            <div class="escolha" data-vagas>
+              <select id="vaga-do-texto"></select>
+            </div>
+          </div>
+
           <!-- O textos.js coloca aqui o modelo já preenchido -->
           <div class="texto-e-contador">
             <p id="texto-pronto"></p>
@@ -536,16 +533,24 @@
           <p id="aviso-copia" class="aviso" role="status"></p>
 
           <!-- Aparece quando a vaga escolhida está sem resposta -->
-          <div id="area-retorno" class="quadro" hidden>
+          <div id="area-retorno" hidden>
             <p id="frase-retorno"></p>
             <a id="link-retorno" target="_blank" rel="noopener noreferrer" hidden></a>
             <button type="button" id="ja-mandei">Já mandei a mensagem</button>
           </div>
           <p id="aviso-retorno" class="aviso" role="status"></p>
         </div>
-        <div>
+        <div class="lista-de-opcoes">
+          <button type="button" id="abrir-curriculo" data-tela="curriculo">
+            <svg class="icone" aria-hidden="true"><use href="#icone-folha"/></svg>
+            <span><strong>Fazer meu currículo</strong> <small>Monte e salve em PDF</small></span>
+          </button>
+
           <details>
-            <summary>Quer a ajuda de uma IA?</summary>
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-balao"/></svg>
+              <span><strong>Quer a ajuda de uma IA?</strong> <small>Copie o pedido e cole na sua</small></span>
+            </summary>
             <div id="area-ia">
               <p>Copie o pedido, abra a sua IA e cole lá. Ele leva os dados do seu perfil que aparecem no texto.</p>
               <label for="destaque">O que ela deve destacar? (opcional)</label>
@@ -565,7 +570,10 @@
           </details>
 
           <details id="area-perfil">
-            <summary>Meu perfil</summary>
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-pessoa"/></svg>
+              <span><strong>Meu perfil</strong> <small>Os dados que entram nos textos</small></span>
+            </summary>
             <form id="form-perfil">
               <p>Estes dados entram sozinhos nos textos e ficam só neste navegador.</p>
               <label for="perfil-nome">Nome</label>
@@ -584,7 +592,10 @@
           </details>
 
           <details>
-            <summary>Mudar o modelo</summary>
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-lapis"/></svg>
+              <span><strong>Mudar o modelo</strong> <small>Edite, crie ou exclua um texto</small></span>
+            </summary>
             <form id="form-modelo">
               <p>O app troca sozinho [nome], [curso], [cidade], [habilidades], [projeto], [link], [vaga] e [empresa].</p>
               <label for="titulo-modelo">Nome do modelo</label>
@@ -600,7 +611,10 @@
           </details>
 
           <details>
-            <summary>O site tem limite de caracteres?</summary>
+            <summary>
+              <svg class="icone" aria-hidden="true"><use href="#icone-regua"/></svg>
+              <span><strong>O site tem limite de caracteres?</strong> <small>Eu aviso quando passar</small></span>
+            </summary>
             <div>
               <label for="limite">Limite</label>
               <input type="number" id="limite" min="1" placeholder="Ex.: 500">

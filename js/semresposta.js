@@ -98,15 +98,14 @@ function pedirRetorno(vaga) {
   }
 
   mostrarTela("apresentacoes");
-  escolherModelo.value = "acompanhamento";
   vagaDoTexto.value = vaga.id;
-  mostrarModelo();
+  escolherModelo("acompanhamento"); // está no textos.js
 }
 
 // 6. Embaixo do texto, a pessoa conta que já mandou. O app não envia nada
 function mostrarAreaRetorno() {
   const vaga = buscarVaga(vagaDoTexto.value);
-  const mostrar = escolherModelo.value === "acompanhamento" && vaga && estaSemResposta(vaga);
+  const mostrar = idDoModelo === "acompanhamento" && vaga && estaSemResposta(vaga);
   areaRetorno.hidden = !mostrar;
   avisoRetorno.textContent = "";
   if (!mostrar) {

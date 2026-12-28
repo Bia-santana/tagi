@@ -50,7 +50,7 @@ const ASSUNTOS = [
     nome: "Textos prontos",
     passos: [
       { tela: "apresentacoes", alvo: "#area-perfil summary", texto: "Comece pelo seu perfil. Nome, curso e habilidades entram sozinhos em todos os textos." },
-      { tela: "apresentacoes", alvo: "#apresentacoes .escolhas", texto: "Depois, escolha o tipo de texto e a vaga." },
+      { tela: "apresentacoes", alvo: "#tipos-de-texto [aria-pressed='true']", texto: "Depois, escolha o tipo de texto. Logo abaixo, escolha a vaga." },
       { tela: "apresentacoes", alvo: "#copiar-texto", texto: "Leia, confira o que falta preencher e copie." },
       { tela: "apresentacoes", alvo: "#apresentacoes details", texto: "Quer melhorar o texto? Copie o pedido e cole na IA que você já usa." },
       { tela: "apresentacoes", alvo: "#abrir-curriculo", texto: "Aqui você monta seu currículo e salva em PDF. Os dados do perfil já entram sozinhos." },

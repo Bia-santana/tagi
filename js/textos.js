@@ -1,7 +1,7 @@
 // Textos: preenche os modelos com os dados do perfil e da vaga
 
 // 1. Partes da página que vamos usar
-const escolherModelo = document.querySelector("#escolher-modelo");
+const tiposDeTexto = document.querySelector("#tipos-de-texto");
 const vagaDoTexto = document.querySelector("#vaga-do-texto");
 const textoPronto = document.querySelector("#texto-pronto");
 const contador = document.querySelector("#contador");
@@ -46,6 +46,8 @@ const MODELOS_INICIAIS = [
   },
 ];
 
+let idDoModelo = ""; // qual tipo de texto está escolhido agora
+
 // Na primeira vez, copiamos os modelos para a pessoa poder mudar cada um
 if (dados.apresentacoes.length === 0) {
   dados.apresentacoes = structuredClone(MODELOS_INICIAIS);
@@ -72,23 +74,46 @@ function preencherTexto(texto, vaga) {
 
 function modeloEscolhido() {
   return dados.apresentacoes.find(function (modelo) {
-    return modelo.id === escolherModelo.value;
+    return modelo.id === idDoModelo;
   });
+}
+
+// Troca o tipo de texto e marca o botão certo
+function escolherModelo(id) {
+  idDoModelo = id;
+  mostrarTipos();
+  mostrarModelo();
+}
+
+// Um botão para cada tipo. O escolhido fica verde
+function mostrarTipos() {
+  tiposDeTexto.replaceChildren();
+  dados.apresentacoes.forEach(function (modelo) {
+    const botao = criarElemento("button", modelo.titulo);
+    botao.type = "button";
+    botao.setAttribute("aria-pressed", modelo.id === idDoModelo);
+    botao.addEventListener("click", function () {
+      escolherModelo(modelo.id);
+      // Os botões foram refeitos, então o foco volta para o que foi tocado
+      const escolhido = tiposDeTexto.querySelector('[aria-pressed="true"]');
+      escolhido.focus({ preventScroll: true });
+    });
+    tiposDeTexto.append(botao);
+  });
+
+  // No celular os botões rolam de lado: deixa o escolhido à vista
+  const escolhido = tiposDeTexto.querySelector('[aria-pressed="true"]');
+  tiposDeTexto.scrollLeft = escolhido.offsetLeft - tiposDeTexto.offsetLeft - 48;
 }
 
 // 5. Atualiza a tela inteira: as listas e o texto pronto
 function mostrarTextos() {
-  const modeloAntes = escolherModelo.value;
   const vagaAntes = vagaDoTexto.value;
 
-  escolherModelo.replaceChildren();
-  dados.apresentacoes.forEach(function (modelo) {
-    escolherModelo.append(new Option(modelo.titulo, modelo.id));
-  });
-  escolherModelo.value = modeloAntes;
   if (!modeloEscolhido()) {
-    escolherModelo.selectedIndex = 0;
+    idDoModelo = dados.apresentacoes[0].id;
   }
+  mostrarTipos();
 
   preencherVagas(vagaDoTexto, "Nenhuma"); // está no lembretes.js
   vagaDoTexto.value = buscarVaga(vagaAntes) ? vagaAntes : "";
@@ -243,8 +268,7 @@ function salvarModelo(evento) {
   if (evento.submitter && evento.submitter.id === "salvar-novo-modelo") {
     const novo = { id: crypto.randomUUID(), ...respostas };
     dados.apresentacoes.push(novo);
-    escolherModelo.append(new Option(novo.titulo, novo.id));
-    escolherModelo.value = novo.id;
+    idDoModelo = novo.id;
   } else {
     Object.assign(modeloEscolhido(), respostas);
   }
@@ -262,14 +286,13 @@ function excluirModelo() {
   }
 
   dados.apresentacoes = dados.apresentacoes.filter(function (modelo) {
-    return modelo.id !== escolherModelo.value;
+    return modelo.id !== idDoModelo;
   });
   avisoErro.hidden = salvarDados();
   mostrarTextos();
 }
 
 // 9. Liga cada campo e botão à sua função
-escolherModelo.addEventListener("change", mostrarModelo);
 vagaDoTexto.addEventListener("change", mostrarTextoPronto);
 campoLimite.addEventListener("input", mostrarTextoPronto);
 destaque.addEventListener("input", mostrarPedido);

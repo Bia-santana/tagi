@@ -886,9 +886,32 @@ details {
 }
 
 summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 14px 0;
   font-weight: 700;
   cursor: pointer;
+  list-style: none; /* tira o triângulo preto do navegador */
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A setinha do Tagi, que vira quando a parte abre */
+summary::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  background: url("imagens/seta.svg") no-repeat center;
+  transition: transform 0.25s ease-out;
+}
+
+details[open] > summary::after {
+  transform: rotate(180deg);
 }
 
 details > form,
@@ -3322,6 +3345,135 @@ button:active {
   }
 }
 
+/* Textos: os tipos de texto em botões. No celular, eles rolam de lado */
+#tipos-de-texto {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 4px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#tipos-de-texto button {
+  flex: none;
+  padding-inline: 12px;
+  border-radius: 22px;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+#tipos-de-texto button[aria-pressed="true"] {
+  border-color: #9fd4b0;
+  background: var(--verde);
+  color: var(--texto);
+  font-weight: 700;
+}
+
+#quadro-do-texto {
+  gap: 16px;
+}
+
+#quadro-do-texto .aviso:empty {
+  display: none;
+}
+
+#area-retorno {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+
+/* Lista de opções: cada linha tem um desenho, um nome e uma explicação curta */
+.lista-de-opcoes {
+  padding: 4px 16px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+}
+
+#apresentacoes .lista-de-opcoes {
+  gap: 0;
+}
+
+#apresentacoes .colunas {
+  align-items: start; /* cada quadro só com a altura que precisa */
+}
+
+.lista-de-opcoes > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.lista-de-opcoes > button::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  background: url("imagens/seta.svg") no-repeat center;
+  transform: rotate(-90deg); /* aponta para o lado, porque leva a outra tela */
+}
+
+.lista-de-opcoes summary {
+  padding: 12px 0;
+}
+
+.lista-de-opcoes strong,
+.lista-de-opcoes small {
+  display: block;
+}
+
+.lista-de-opcoes strong {
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lista-de-opcoes small {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lista-de-opcoes .icone {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--verde-suave);
+  fill: none;
+  stroke: #2f7a50;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .lista-de-opcoes > button:hover strong,
+  .lista-de-opcoes summary:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (min-width: 600px) {
+  #tipos-de-texto {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 4px 0;
+  }
+}
+
 /* Barra de rolagem fina e verde, só em aparelhos com mouse */
 @media (hover: hover) and (pointer: fine) {
   html {
@@ -3335,6 +3487,7 @@ button:active {
   button,
   .menu .icone,
   #lista-sites a,
+  summary::after,
   details::details-content {
     transition: none;
   }
