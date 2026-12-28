@@ -18,8 +18,10 @@ const QUANTAS_SEMANAS = 6;
 // 2. Conta quantas vagas estão em uma etapa agora.
 //    etapa é um texto, como "Teste"
 function contarNaEtapa(etapa) {
-  // BEATRIZ FAZ: por enquanto não conta, e o quadro das etapas fica escondido
-  return null;
+  // O filter separa as vagas dessa etapa, e o length diz quantas são
+  return dados.candidaturas.filter(function (vaga) {
+    return vaga.etapa === etapa;
+  }).length;
 }
 
 // 3. Em que dia começou a semana? A conta vai de segunda a domingo.
@@ -85,7 +87,7 @@ function mostrarEtapas() {
     item.append(criarElemento("span", etapa), criarElemento("strong", contarNaEtapa(etapa)));
     listaEtapas.append(item);
   });
-  quadroEtapas.hidden = dados.candidaturas.length === 0 || contarNaEtapa("Enviada") === null;
+  quadroEtapas.hidden = dados.candidaturas.length === 0;
 }
 
 // 6. O próximo lembrete é o primeiro da ordem que ainda não foi concluído

@@ -26,7 +26,7 @@ O nome vem de "es**tági**o" 🐸
 - Busca de estágio em seis sites de vagas, com a área e o lugar já preenchidos
 - Treino de entrevista com cronômetro de 2 minutos, anotações e perguntas próprias
 - Banco de histórias reais para usar nas respostas
-- Início com o próximo lembrete, as vagas enviadas por semana e o atalho para o treino
+- Início com o próximo lembrete, as vagas por semana e por etapa e o atalho para o treino
 - Backup em um arquivo, para baixar e recuperar os dados
 - Página de privacidade, com botão para apagar tudo, e aviso antes de levar dados para uma IA
 - Metas da semana em forma de jogo: cada vaga ou treino vira uma mosquinha para o Tagi pegar
@@ -43,7 +43,7 @@ O nome vem de "es**tági**o" 🐸
 | 3 | Lembretes, com destaque para os atrasados | 🟢 Pronta |
 | 4 | Textos de apresentação prontos para copiar e busca em sites de vagas | 🟢 Pronta |
 | 5 | Treino de entrevista com perguntas sorteadas e cronômetro | 🟢 Pronta |
-| 6 | Resumo na tela inicial e backup dos dados | 🟡 Em andamento |
+| 6 | Resumo na tela inicial e backup dos dados | 🟢 Pronta |
 | 7 | Testes no celular e publicação do site | ⚪ A fazer |
 
 ## 🛠️ Feito com
